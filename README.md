@@ -1,51 +1,73 @@
-# DwnRace
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="DwnRace icon" />
+</p>
 
-A light, modern cyan-accented Android browser & media downloader based on [Firedown](https://github.com/solarizeddev/firedown) `v1.2.16` (MIT license).
+<h1 align="center">DwnRace</h1>
 
-## What changed from Firedown
-- **App name & branding:** Renamed to **DwnRace**, with a new cyan speed-chevron vector icon, adaptive launcher icons, splash screen, TV banners, and `dwnrace://p2p` deep-link scheme.
-- **Package ID:** Changed `applicationId` to `com.dwnrace.app` so DwnRace installs alongside Firedown without conflicts. (`namespace` stays `com.solarized.firedown` so JNI/Room/Hilt bindings remain intact.)
-- **Theme:** Defaulted to **Light** theme (`MODE_NIGHT_NO`) with a crisp light slate-white canvas (`#F6FAFC`) and high-contrast **cyan** accent palette (`#007E8F` primary, `#6BE4F2` FAB container, `#D2F3F8` secondary containers, plus a matching dark-cyan night palette if you switch themes in Settings).
-- **Decoupled servers:** Disabled automatic update checks and detached `api.firedown.app` / `www.firedown.app` / `solarizeddev/firedown` status endpoints so your fork does not hit Firedown's servers. You can plug in your own URLs in `app/src/main/java/com/solarized/firedown/Preferences.java` if desired.
-- **All core features kept:** GeckoView browser engine, media capture & downloader, FFmpeg tools (GIF maker, audio extract, frame save, archive tools), encrypted local Safe Folder, WebDAV/S3/folder backup, P2P direct share, DoH DNS, uBlock Origin support, and PiP playback.
+<p align="center">
+  A clean, fast, light-themed Android browser and media downloader with a modern cyan aesthetic.
+</p>
 
-## Building with GitHub Actions
+<p align="center">
+  <a href="https://github.com/RaceAnime/dwnrace/releases/latest">
+    <img src="https://img.shields.io/github/v/release/RaceAnime/dwnrace?color=008B9C&label=Download" alt="Latest release" />
+  </a>
+  <a href="https://github.com/RaceAnime/dwnrace/actions/workflows/build.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/RaceAnime/dwnrace/build.yml?branch=main&color=008B9C&label=Build" alt="Build status" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-008B9C.svg" alt="MIT License" />
+  </a>
+</p>
 
-This repo includes [`.github/workflows/build.yml`](.github/workflows/build.yml), which fetches the pinned public prebuilts (`firedown-ffmpeg` and `firedown-geckoview`), builds the APK, signs it, and uploads `DwnRace-release.apk` + `SHA256SUMS` as workflow artifacts (and creates a GitHub Release automatically on `v*` tag pushes).
+---
 
-### 1. Push to GitHub
+## Download & Install
+
+1. Open the [**Releases**](https://github.com/RaceAnime/dwnrace/releases/latest) page.
+2. Download **`DwnRace-release.apk`** (arm64-v8a, Android 8.0 / API 26+).
+3. Open the APK on your device and allow installs from your browser or file manager if prompted.
+4. *(Optional)* Verify the file integrity against **`SHA256SUMS`** attached to the release.
+
+## Highlights
+
+- **Light, Modern Design** — Ships in Light mode by default with an airy `#F6FAFC` canvas, crisp cyan accents (`#007E8F` / `#6BE4F2`), custom speed-chevron branding, and a matching dark-cyan palette if you switch themes in Settings.
+- **Full Browser Engine** — Powered by GeckoView with tabs, bookmarks, history, private browsing, picture-in-picture video playback, DNS-over-HTTPS, and Firefox/Mozilla add-on support (including uBlock Origin).
+- **Smart Media Downloader** — Detects streaming video and audio directly as you browse, with quality selection, background downloading, and resume support.
+- **Built-in Media Tools** — Powered by FFmpeg for extracting audio, creating GIFs, saving video frames, and handling archives without leaving the app.
+- **Safe Folder & Encrypted Backup** — Keep private files locked locally, or back up encrypted downloads to a folder you choose, WebDAV server, or S3-compatible bucket.
+- **Direct P2P Share** — Send files directly between devices using `dwnrace://p2p` links or QR codes.
+- **Independent Install** — Uses its own package ID (`com.dwnrace.app`) and stores downloads in `Download/DwnRace`.
+
+## Privacy
+
+- **No ads, no Firebase, no Play Services, and no built-in telemetry.**
+- GeckoView's crash-reporter libraries are stripped at build time.
+- Automatic background update checks and external sync/telemetry endpoints are **disabled by default** in this build. You can optionally configure your own endpoints in `app/src/main/java/com/solarized/firedown/Preferences.java`.
+
+## Building from Source
+
+DwnRace builds automatically via [GitHub Actions](.github/workflows/build.yml) on every push to `main` and publishes a GitHub Release whenever a `v*` tag is pushed.
+
 ```bash
-git init
-git add .
-git commit -m "Initial DwnRace release"
-git branch -M main
-git remote add origin https://github.com/<RaceAnime>/dwnrace.git
-git push -u origin main
+git clone https://github.com/RaceAnime/dwnrace.git
+cd dwnrace
 ```
 
-Also replace `RaceAnime` placeholders in `app/src/main/res/values/strings.xml` (`settings_solarized_support`, `settings_sync_help_url`, `share_app_url`) with your GitHub username.
+- **Automated build:** Push to `main` and grab the APK artifact from **Actions → Build DwnRace APK**.
+- **Release build:** Tag and push (e.g., `git tag v1.0.1 && git push origin v1.0.1`) to publish a new release with `DwnRace-release.apk` and `SHA256SUMS`.
+- **Optional persistent signing:** Add these repository secrets under **Settings → Secrets and variables → Actions** so future builds can upgrade cleanly over previous installs:
+  - `KEYSTORE_BASE64`
+  - `KEYSTORE_PASSWORD`
+  - `KEY_ALIAS`
+  - `KEY_PASSWORD`
 
-### 2. Download the APK
-Open your repository on GitHub → **Actions** → latest **Build DwnRace APK** run → download the `DwnRace-release-apk` artifact.
+Without those secrets, CI signs builds with a temporary debug key so the APK is still immediately installable.
 
-To publish a release automatically:
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+## Acknowledgments & License
 
-### 3. Persistent Release Signing (recommended for updates)
-Without secrets, GitHub Actions signs each APK with a temporary debug keystore so it installs right away, **but** Android won't let you install a newer build over an older one unless the signing key stays the same.
+DwnRace is an open-source downstream project built on [**Firedown**](https://github.com/solarizeddev/firedown) (`v1.2.16`) by **Solarized**, whose MIT-licensed codebase provides the core browser, media capture, FFmpeg, and backup architecture. Native engine prebuilts are fetched from the public [`firedown-geckoview`](https://github.com/solarizeddev/firedown-geckoview) and [`firedown-ffmpeg`](https://github.com/solarizeddev/firedown-ffmpeg) releases.
 
-To use your own persistent keystore, generate one locally (`keytool -genkeypair -v -keystore dwnrace.jks -keyalg RSA -keysize 2048 -validity 10000 -alias dwnrace`), base64-encode it, and add these 4 **Repository Secrets** (Settings → Secrets and variables → Actions):
-- `KEYSTORE_BASE64`
-- `KEYSTORE_PASSWORD`
-- `KEY_ALIAS`
-- `KEY_PASSWORD`
+Original copyright and license notices are preserved untouched in [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
-## Privacy and Security
-- No ads, no Firebase, no Play Services, and GeckoView's crash reporter libs remain excluded.
-- Automatic update checks and backend calls to `api.firedown.app` are disabled out of the box.
-
-## License & Attribution
-DwnRace is a fork of [Firedown](https://github.com/solarizeddev/firedown) `v1.2.16` by Solarized, released under the **MIT License**. Original `LICENSE` and `NOTICE` files are preserved untouched in this repository.
+Licensed under the **MIT License**.
