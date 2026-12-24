@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d Dateien gelöscht</item>
+        <item quantity="one">%1$d Datei gelöscht</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d Dateien verschoben</item>
+        <item quantity="one">%1$d Datei verschoben</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Die Dateien konnten nicht verschoben werden. %1$s</item>
+        <item quantity="one">Die Datei konnte nicht verschoben werden. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="other">%1$dh</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d kürzlich geschlossener Tab</item>
+        <item quantity="other">%d kürzlich geschlossene Tabs</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d Tab heute archiviert</item>
+        <item quantity="other">%d Tabs heute archiviert</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d Tab diese Woche archiviert</item>
+        <item quantity="other">%d Tabs diese Woche archiviert</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d Tab diesen Monat archiviert</item>
+        <item quantity="other">%d Tabs diesen Monat archiviert</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d Element gespeichert</item>
+        <item quantity="other">%d Elemente gespeichert</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d Datei gespeichert</item>
+        <item quantity="other">%d Dateien gespeichert</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d privater Tab geöffnet</item>
+        <item quantity="other">%d private Tabs geöffnet</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Geteilt · noch %d Minute offen.</item>
+        <item quantity="other">Geteilt · noch %d Minuten offen.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d erlaubt</item>
+        <item quantity="other">%d erlaubt</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d blockiert</item>
+        <item quantity="other">%d blockiert</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Auf %1$d von %2$d Website erlaubt</item>
+        <item quantity="other">Auf %1$d von %2$d Websites erlaubt</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Auf %d Website erlaubt</item>
+        <item quantity="other">Auf %d Websites erlaubt</item>
+    </plurals>
+</resources>

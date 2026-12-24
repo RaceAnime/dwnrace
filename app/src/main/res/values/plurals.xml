@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d files deleted</item>
+        <item quantity="zero">%1$d files deleted</item>
+        <item quantity="one">%1$d file deleted</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d files moved</item>
+        <item quantity="zero">%1$d files moved</item>
+        <item quantity="one">%1$d file moved</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">"Couldn't move files. %1$s"</item>
+        <item quantity="zero">"Couldn't move files. %1$s"</item>
+        <item quantity="one">"Couldn't move file. %1$s"</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%dh</item>
+        <item quantity="other">%dh</item>
+    </plurals>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d recently closed tab</item>
+        <item quantity="other">%d recently closed tabs</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d tab archived today</item>
+        <item quantity="other">%d tabs archived today</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d tab archived this week</item>
+        <item quantity="other">%d tabs archived this week</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d tab archived this month</item>
+        <item quantity="other">%d tabs archived this month</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d private tab open</item>
+        <item quantity="other">%d private tabs open</item>
+    </plurals>
+    <!-- Subtitle on the home Safe Folder card. Renders only when
+         the saved-item count is > 0. -->
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d item saved</item>
+        <item quantity="other">%d items saved</item>
+    </plurals>
+    <!-- Subtitle on the home Downloads card. Combined with the size
+         string via home_downloads_subtitle_with_size when bytes > 0. -->
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d file saved</item>
+        <item quantity="other">%d files saved</item>
+    </plurals>
+    <!-- Subtitle on a collapsible section header in the downloads list,
+         e.g. "14 files". Combined with the total size via " · ". -->
+    <plurals name="downloads_group_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <!-- Send: the link row's state once a link went out; the offer's
+         15-minute lifetime, counting down. -->
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Shared · open for %d more minute.</item>
+        <item quantity="other">Shared · open for %d more minutes.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d allowed</item>
+        <item quantity="other">%d allowed</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d blocked</item>
+        <item quantity="other">%d blocked</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Allowed on %1$d of %2$d website</item>
+        <item quantity="other">Allowed on %1$d of %2$d websites</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Allowed on %d website</item>
+        <item quantity="other">Allowed on %d websites</item>
+    </plurals>
+</resources>

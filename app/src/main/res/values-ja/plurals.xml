@@ -1,0 +1,57 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="one">%1$d 個のファイルを削除しました</item>
+        <item quantity="other">%1$d 個のファイルを削除しました</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="one">%1$d 個のファイルを移動しました</item>
+        <item quantity="other">%1$d 個のファイルを移動しました</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="one">ファイルを移動できませんでした。%1$s</item>
+        <item quantity="other">ファイルを移動できませんでした。%1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="other">%1$d時間</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="other">最近閉じたタブ %d 件</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="other">今日アーカイブされたタブ %d 件</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="other">今週アーカイブされたタブ %d 件</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="other">今月アーカイブされたタブ %d 件</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d 件保存済み</item>
+        <item quantity="other">%d 件保存済み</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d 個のファイル保存済み</item>
+        <item quantity="other">%d 個のファイル保存済み</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="other">プライベートタブを %d 個開いています</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="other">共有済み · あと %d 分有効。</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="other">%d 件許可</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="other">%d 件ブロック</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="other">%2$d 件中 %1$d 件のウェブサイトで許可</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="other">%d 件のウェブサイトで許可</item>
+    </plurals>
+</resources>

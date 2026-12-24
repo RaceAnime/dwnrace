@@ -1,0 +1,30 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">已刪除 %1$d 個檔案</item>
+        <item quantity="one">已刪除 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">已移動 %1$d 個檔案</item>
+        <item quantity="one">已移動 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">無法移動檔案。%1$s</item>
+        <item quantity="one">無法移動檔案。%1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="other">%1$d 小時前</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="other">%d 個最近關閉的分頁</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">已儲存 %d 項</item>
+        <item quantity="other">已儲存 %d 項</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">已儲存 %d 個檔案</item>
+        <item quantity="other">已儲存 %d 個檔案</item>
+    </plurals>
+</resources>

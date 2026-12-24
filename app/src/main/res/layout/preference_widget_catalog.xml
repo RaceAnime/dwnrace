@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The trailing slot of a CatalogPreference row (an add-on in Mozilla's
+  list): a bare grey "+", Firefox for Android's shape, which the
+  BusyPreference spinner replaces while the add-on installs. Grey, not
+  coral: the brand coral is 2.2:1 on the light card, and the screen's one
+  coral control is the installed add-on whose update waits
+  (ReviewPreference). The -8dp end margin puts the glyph 20dp from the
+  card's edge (the 48dp target is 12dp wider than its glyph on each
+  side); CatalogPreference lets the button draw past the widget frame.
+  The slot is a fixed 48dp so the spinner, which replaces the hidden "+",
+  centres where the "+" was: a wrap_content slot shrank to the spinner and
+  the same -8dp pushed it 12dp into the row's edge.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_marginEnd="-8dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/preference_action"
+        style="@style/Widget.Material3.Button.IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:padding="0dp"
+        android:importantForAccessibility="no"
+        app:icon="@drawable/add_24"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="24dp"
+        app:iconTint="?attr/colorOnSurfaceVariant" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/preference_busy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="?attr/brandInk"
+        app:indicatorSize="24dp"
+        app:trackThickness="3dp" />
+
+</FrameLayout>

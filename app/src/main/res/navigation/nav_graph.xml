@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Flat single-graph navigation. Bookmark and History used to live
+    in their own sub-graphs (nav_graph_bookmark / nav_graph_history)
+    pulled in via <include>, with the idea of scoping their inner
+    dialogs. The scoping was cosmetic — every reference to those
+    inner destinations was unscoped — and the indirection actively
+    broke the bookmark-edit flow: NavigationUtils.navigateSafe gates
+    on `currentNode.findNode(destinationId) != null`, and
+    NavGraph.findNode does NOT recurse into nested graphs, so the
+    safety check returned null for the deep destination and the
+    navigate call was silently skipped. Inlining everything makes
+    every destination a direct child of root so findNode sees it.
+
+    "home_to_bookmarks" / "home_to_history" used to target the
+    sub-graph id; with no sub-graph, they target the start
+    destination (web_bookmark / web_history) directly. Same
+    runtime behavior as targeting a sub-graph (Navigation routes
+    to its start destination), one less hop.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/home">
+    <fragment
+        android:id="@+id/home"
+        android:name="com.solarized.firedown.phone.fragments.HomeFragment">
+        <action
+            android:id="@+id/action_home_to_home_incognito"
+            app:destination="@id/home_incognito"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_home_to_bookmarks"
+            app:destination="@id/web_bookmark" />
+        <action
+            android:id="@+id/action_home_to_history"
+            app:destination="@id/web_history" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/home_incognito"
+        android:name="com.solarized.firedown.phone.fragments.HomeIncognitoFragment">
+        <action
+            android:id="@+id/action_home_incognito_to_home"
+            app:destination="@id/home"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_home_incognito_to_bookmarks"
+            app:destination="@id/web_bookmark" />
+        <action
+            android:id="@+id/action_home_incognito_to_history"
+            app:destination="@id/web_history" />
+    </fragment>
+    <fragment
+        android:id="@+id/browser"
+        android:name="com.solarized.firedown.phone.fragments.BrowserFragment">
+        <action
+            android:id="@+id/action_browser_to_bookmarks"
+            app:destination="@id/web_bookmark" />
+        <action
+            android:id="@+id/action_browser_to_history"
+            app:destination="@id/web_history" />
+        <!--
+            Direct entry to the bookmark editor, used by the
+            'Edit bookmark' popup item on the browser. Old flow opened
+            BookmarkActivity with BOOKMARK_EDIT + ITEM_ID extras; new
+            flow passes ITEM_ID as a nav argument and lands directly
+            on the edit destination.
+        -->
+        <action
+            android:id="@+id/action_browser_to_bookmark_edit"
+            app:destination="@id/web_bookmark_edit" />
+    </fragment>
+    <fragment
+        android:id="@+id/tabs"
+        android:name="com.solarized.firedown.phone.fragments.TabsHolderFragment">
+
+        <argument
+            android:name="com.solarized.firedown.OPEN_INCOGNTO"
+            app:argType="boolean"
+            android:defaultValue="false" />
+
+        <!-- Back to regular home, clearing entire back stack -->
+        <action
+            android:id="@+id/action_tabs_to_home"
+            app:destination="@id/home"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+
+        <!-- Back to incognito home, clearing entire back stack -->
+        <action
+            android:id="@+id/action_tabs_to_home_incognito"
+            app:destination="@id/home_incognito"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+
+        <!-- Back to browser, just pop tabs -->
+        <action
+            android:id="@+id/action_tabs_to_browser"
+            app:destination="@id/browser"
+            app:popUpTo="@id/tabs"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/tabs_archive"
+        android:name="com.solarized.firedown.phone.fragments.TabsArchiveFragment" >
+        <action
+            android:id="@+id/action_archive_to_browser"
+            app:destination="@id/browser"
+            app:popUpTo="@id/home"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <!--
+        Bookmark surfaces (inlined from former nav_graph_bookmark.xml).
+        Tapping an entry pops back to home and pushes browser, so the
+        user lands on home → browser. Back from browser → home,
+        matching the old Activity-based flow where BookmarkActivity
+        finished and IntentHandler pushed browser on top of home.
+    -->
+    <fragment
+        android:id="@+id/web_bookmark"
+        android:name="com.solarized.firedown.phone.fragments.WebBookmarkFragment">
+        <!--
+            Carried from the launcher (Home / HomeIncognito / Browser
+            popup) so the list paints itself in incognito tones and the
+            to-browser nav lands on the incognito home / browser. The
+            XML-level popUpTo target stays @id/home; WebBookmarkFragment
+            overrides the NavOptions at nav-time when incognito so the
+            stack unwinds to home_incognito instead.
+        -->
+        <argument
+            android:name="com.solarized.firedown.IS_INCOGNTO"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <action
+            android:id="@+id/action_web_bookmark_to_browser"
+            app:destination="@id/browser"
+            app:popUpTo="@id/home"
+            app:popUpToInclusive="false" />
+    </fragment>
+    <fragment
+        android:id="@+id/web_bookmark_edit"
+        android:name="com.solarized.firedown.phone.fragments.WebBookmarkEditFragment" >
+        <argument
+            android:name="com.solarized.firedown.IS_INCOGNTO"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <!--
+            "Open in browser" action from the edit screen. Mirrors
+            action_web_bookmark_to_browser: pop back to home, push
+            browser, so back from browser lands on home rather than
+            leaving the edit surface on the stack.
+        -->
+        <action
+            android:id="@+id/action_web_bookmark_edit_to_browser"
+            app:destination="@id/browser"
+            app:popUpTo="@id/home"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <!--
+        History surfaces (inlined from former nav_graph_history.xml).
+        Mirrors action_web_bookmark_to_browser: pop back to home,
+        push browser, so back from browser lands on home.
+    -->
+    <fragment
+        android:id="@+id/web_history"
+        android:name="com.solarized.firedown.phone.fragments.WebHistoryFragment">
+        <argument
+            android:name="com.solarized.firedown.IS_INCOGNTO"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <action
+            android:id="@+id/action_web_history_to_browser"
+            app:destination="@id/browser"
+            app:popUpTo="@id/home"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/dialog_new_tabs"
+        android:name="com.solarized.firedown.phone.dialogs.NewTabSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_tabs"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteTabsDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_home_popup"
+        android:name="com.solarized.firedown.phone.dialogs.PopupHomeSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_browser_popup"
+        android:name="com.solarized.firedown.phone.dialogs.PopupBrowserSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_notifications_priming"
+        android:name="com.solarized.firedown.phone.dialogs.NotificationsPrimingSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_rename"
+        android:name="com.solarized.firedown.phone.dialogs.RenameFileDialog" />
+    <dialog
+        android:id="@+id/dialog_file_info"
+        android:name="com.solarized.firedown.phone.dialogs.InfoBottomSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_security_info"
+        android:name="com.solarized.firedown.phone.dialogs.SecurityStateSheetDialogFragment" >
+        <action
+            android:id="@+id/action_security_to_cert"
+            app:popUpTo="@+id/dialog_security_info"
+            app:popUpToInclusive="true"
+            app:destination="@id/dialog_security_cert" />
+        <action
+            android:id="@+id/action_security_to_clear"
+            app:popUpTo="@+id/dialog_security_info"
+            app:popUpToInclusive="true"
+            app:destination="@id/dialog_security_clear" />
+        <!-- Drill-down to the per-page uBlock blocked-host list. Pops the
+             security sheet on the way through, mirroring how
+             action_security_to_cert and action_security_to_clear already
+             work — the user is drilling into one specific concern, the
+             parent sheet is redundant once we're in the detail. Back-press
+             from the detail sheet returns to the browser, not the security
+             sheet. (The ETP-side trackers detail sheet that used to sit
+             beside this one was removed with the per-site tracking switch.) -->
+        <action
+            android:id="@+id/action_security_to_blocked_ads_detail"
+            app:popUpTo="@+id/dialog_security_info"
+            app:popUpToInclusive="true"
+            app:destination="@id/dialog_blocked_ads_detail" />
+        <!-- The site's stored answers (location, data, embedded cookies),
+             each with a Reset. Pops the security sheet like the others. -->
+        <action
+            android:id="@+id/action_security_to_site_permissions"
+            app:popUpTo="@+id/dialog_security_info"
+            app:popUpToInclusive="true"
+            app:destination="@id/dialog_site_permissions" />
+    </dialog>
+    <dialog
+        android:id="@+id/dialog_site_permissions"
+        android:name="com.solarized.firedown.phone.dialogs.SitePermissionsDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_blocked_ads_detail"
+        android:name="com.solarized.firedown.phone.dialogs.BlockedAdsDetailDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_search_engine"
+        android:name="com.solarized.firedown.phone.dialogs.SearchEngineSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_sort"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsSortDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_security_clear"
+        android:name="com.solarized.firedown.phone.dialogs.ClearBrowsingDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_security_cert"
+        android:name="com.solarized.firedown.phone.dialogs.CertDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_browser_content"
+        android:name="com.solarized.firedown.phone.dialogs.BrowserContentDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_browser_download"
+        android:name="com.solarized.firedown.phone.dialogs.BrowserDownloadDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_browser_open_in_app"
+        android:name="com.solarized.firedown.phone.dialogs.OpenInAppSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_drm"
+        android:name="com.solarized.firedown.phone.dialogs.DrmSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_translate"
+        android:name="com.solarized.firedown.phone.dialogs.TranslateSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_addon_actions"
+        android:name="com.solarized.firedown.phone.dialogs.AddonActionsSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_addon_popup"
+        android:name="com.solarized.firedown.phone.dialogs.AddonPopupSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_browser_options"
+        android:name="com.solarized.firedown.phone.dialogs.BrowserOptionHolderSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_files"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteDownloadsDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_save_file"
+        android:name="com.solarized.firedown.phone.dialogs.SaveFileDialog" />
+    <dialog
+        android:id="@+id/dialog_delete_clipboard"
+        android:name="com.solarized.firedown.phone.dialogs.ClipboardDialogFragment" />
+
+    <!--
+        Bookmark / history inner dialogs (inlined from former
+        sub-graphs). dialog_web_options is shared by WebBookmark (edit
+        set) and WebHistory (the ⋮ on a history row — non-edit set plus
+        a "Bookmark page" row), both in this graph.
+    -->
+    <dialog
+        android:id="@+id/dialog_web_options"
+        android:name="com.solarized.firedown.phone.dialogs.WebOptionSheetDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_bookmarks"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteBookmarkDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_history"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteHistoryDialogFragment" />
+
+</navigation>

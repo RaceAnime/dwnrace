@@ -1,0 +1,96 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Удалено %1$d файла.</item>
+        <item quantity="one">Удален %1$d файл.</item>
+        <item quantity="few">Удалено %1$d файла.</item>
+        <item quantity="many">Удалено %1$d файлов.</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">Перемещено %1$d файла.</item>
+        <item quantity="one">Перемещен %1$d файл.</item>
+        <item quantity="few">Перемещено %1$d файла.</item>
+        <item quantity="many">Перемещено %1$d файлов.</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Не удалось переместить файлы. %1$s</item>
+        <item quantity="one">Не удалось переместить файлы. %1$s</item>
+        <item quantity="few">Не удалось переместить файлы. %1$s</item>
+        <item quantity="many">Не удалось переместить файлы. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dч</item>
+        <item quantity="few">%1$dч</item>
+        <item quantity="many">%1$dч</item>
+        <item quantity="other">%1$dч</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d недавно закрытая вкладка</item>
+        <item quantity="few">%d недавно закрытые вкладки</item>
+        <item quantity="many">%d недавно закрытых вкладок</item>
+        <item quantity="other">%d недавно закрытых вкладок</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d вкладка архивирована сегодня</item>
+        <item quantity="few">%d вкладки архивированы сегодня</item>
+        <item quantity="many">%d вкладок архивировано сегодня</item>
+        <item quantity="other">%d вкладок архивировано сегодня</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d вкладка архивирована на этой неделе</item>
+        <item quantity="few">%d вкладки архивированы на этой неделе</item>
+        <item quantity="many">%d вкладок архивировано на этой неделе</item>
+        <item quantity="other">%d вкладок архивировано на этой неделе</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d вкладка архивирована в этом месяце</item>
+        <item quantity="few">%d вкладки архивированы в этом месяце</item>
+        <item quantity="many">%d вкладок архивировано в этом месяце</item>
+        <item quantity="other">%d вкладок архивировано в этом месяце</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">сохранён %d элемент</item>
+        <item quantity="other">сохранено %d элементов</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">сохранён %d файл</item>
+        <item quantity="other">сохранено %d файлов</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d приватная вкладка открыта</item>
+        <item quantity="few">%d приватные вкладки открыты</item>
+        <item quantity="many">%d приватных вкладок открыто</item>
+        <item quantity="other">%d приватной вкладки открыто</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Отправлено · открыто ещё %d минуту.</item>
+        <item quantity="few">Отправлено · открыто ещё %d минуты.</item>
+        <item quantity="many">Отправлено · открыто ещё %d минут.</item>
+        <item quantity="other">Отправлено · открыто ещё %d минуты.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d разрешено</item>
+        <item quantity="few">%d разрешено</item>
+        <item quantity="many">%d разрешено</item>
+        <item quantity="other">%d разрешено</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d заблокировано</item>
+        <item quantity="few">%d заблокировано</item>
+        <item quantity="many">%d заблокировано</item>
+        <item quantity="other">%d заблокировано</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Разрешено на %1$d из %2$d сайта</item>
+        <item quantity="few">Разрешено на %1$d из %2$d сайтов</item>
+        <item quantity="many">Разрешено на %1$d из %2$d сайтов</item>
+        <item quantity="other">Разрешено на %1$d из %2$d сайтов</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Разрешено на %d сайте</item>
+        <item quantity="few">Разрешено на %d сайтах</item>
+        <item quantity="many">Разрешено на %d сайтах</item>
+        <item quantity="other">Разрешено на %d сайтах</item>
+    </plurals>
+</resources>

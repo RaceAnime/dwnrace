@@ -1,0 +1,28 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d ਫ਼ਾਈਲਾਂ ਨੂੰ ਮਿਟਾਇਆ ਗਿਆ</item>
+        <item quantity="one">%1$d ਫ਼ਾਈਲ ਨੂੰ ਮਿਟਾਇਆ ਗਿਆ</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d ਫ਼ਾਈਲਾਂ ਨੂੰ ਲਿਜਾਇਆ ਗਿਆ</item>
+        <item quantity="one">%1$d ਫ਼ਾਈਲ ਨੂੰ ਲਿਜਾਇਆ ਗਿਆ</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">ਫ਼ਾਈਲਾਂ ਨੂੰ ਲਿਜਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। %1$s</item>
+        <item quantity="one">ਫ਼ਾਈਲ ਨੂੰ ਲਿਜਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$d h</item>
+        <item quantity="other">%1$d h</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d ਆਈਟਮ ਸੇਵ ਹੋਈ</item>
+        <item quantity="other">%d ਆਈਟਮਾਂ ਸੇਵ ਹੋਈਆਂ</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d ਫਾਈਲ ਸੇਵ ਹੋਈ</item>
+        <item quantity="other">%d ਫਾਈਲਾਂ ਸੇਵ ਹੋਈਆਂ</item>
+    </plurals>
+</resources>

@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d äskettäin suljettu välilehti</item>
+        <item quantity="other">%d äskettäin suljettua välilehteä</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d välilehti arkistoitu tänään</item>
+        <item quantity="other">%d välilehteä arkistoitu tänään</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d välilehti arkistoitu tässä kuussa</item>
+        <item quantity="other">%d välilehteä arkistoitu tässä kuussa</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d välilehti arkistoitu tällä viikolla</item>
+        <item quantity="other">%d välilehteä arkistoitu tällä viikolla</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d tiedostoa poistettiin</item>
+        <item quantity="one">%1$d tiedosto poistettiin</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d tiedostoa siirrettiin</item>
+        <item quantity="one">%1$d tiedosto siirrettiin</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Tiedostoja ei voitu siirtää. %1$s</item>
+        <item quantity="one">Tiedostoa ei voitu siirtää. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="other">%1$d t</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d tallennettu kohde</item>
+        <item quantity="other">%d tallennettua kohdetta</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d tallennettu tiedosto</item>
+        <item quantity="other">%d tallennettua tiedostoa</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d yksityinen välilehti auki</item>
+        <item quantity="other">%d yksityistä välilehteä auki</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Jaettu · auki vielä %d minuutin.</item>
+        <item quantity="other">Jaettu · auki vielä %d minuuttia.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d sallittu</item>
+        <item quantity="other">%d sallittu</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d estetty</item>
+        <item quantity="other">%d estetty</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Sallittu %1$d/%2$d sivustolla</item>
+        <item quantity="other">Sallittu %1$d/%2$d sivustolla</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Sallittu %d sivustolla</item>
+        <item quantity="other">Sallittu %d sivustolla</item>
+    </plurals>
+</resources>

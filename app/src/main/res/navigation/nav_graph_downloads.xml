@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_downloads"
+    app:startDestination="@id/downloads">
+    <fragment
+        android:id="@+id/downloads"
+        android:name="com.solarized.firedown.phone.fragments.DownloadFragment"
+        android:label="fragment_downloads"
+        tools:layout="@layout/fragment_download">
+    </fragment>
+    <fragment
+        android:id="@+id/gif_maker"
+        android:name="com.solarized.firedown.phone.fragments.GifMakerFragment"
+        android:label="fragment_gif_maker"
+        tools:layout="@layout/fragment_gif_maker" />
+    <fragment
+        android:id="@+id/frame_grabber"
+        android:name="com.solarized.firedown.phone.fragments.FrameGrabberFragment"
+        android:label="fragment_frame_grabber"
+        tools:layout="@layout/fragment_frame_grabber" />
+    <fragment
+        android:id="@+id/storage"
+        android:name="com.solarized.firedown.phone.fragments.StorageFragment"
+        android:label="fragment_storage"
+        tools:layout="@layout/fragment_storage">
+        <action
+            android:id="@+id/action_storage_to_review"
+            app:destination="@id/storage_review_list" />
+    </fragment>
+    <fragment
+        android:id="@+id/storage_review_list"
+        android:name="com.solarized.firedown.phone.fragments.StorageReviewFragment"
+        android:label="fragment_storage_review"
+        tools:layout="@layout/fragment_storage_review" />
+    <fragment
+        android:id="@+id/p2p_send"
+        android:name="com.solarized.firedown.phone.fragments.P2pSendFragment"
+        android:label="fragment_p2p_send"
+        tools:layout="@layout/fragment_p2p_send" />
+    <fragment
+        android:id="@+id/p2p_receive"
+        android:name="com.solarized.firedown.phone.fragments.P2pReceiveFragment"
+        android:label="fragment_p2p_receive"
+        tools:layout="@layout/fragment_p2p_receive" />
+    <!-- A <dialog>, NOT a <fragment>: the scanner shows OVER the send/receive
+         screen, whose view stays (the receiver's nearby visibility and the
+         scan-result handshake are the screen's; the session itself is the
+         controller's and would survive either way). See P2pScanFragment. -->
+    <dialog
+        android:id="@+id/p2p_scan"
+        android:name="com.solarized.firedown.phone.fragments.P2pScanFragment"
+        android:label="fragment_p2p_scan"
+        tools:layout="@layout/fragment_p2p_scan" />
+    <dialog
+        android:id="@+id/dialog_donation_prompt"
+        android:name="com.solarized.firedown.phone.dialogs.DonationPromptSheetDialogFragment"
+        tools:layout="@layout/fragment_dialog_donation_prompt" />
+    <dialog
+        android:id="@+id/dialog_download_sort"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsSortDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_sort"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsSortDialogFragment"
+        tools:layout="@layout/fragment_dialog_download_sort" />
+    <dialog
+        android:id="@+id/dialog_download_options"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsOptionDialogFragment"
+        tools:layout="@layout/fragment_dialog_options"/>
+    <dialog
+        android:id="@+id/dialog_rename"
+        android:name="com.solarized.firedown.phone.dialogs.RenameFileDialog"
+        tools:layout="@layout/fragment_dialog_reame_file" />
+    <dialog
+        android:id="@+id/dialog_file_info"
+        android:name="com.solarized.firedown.phone.dialogs.InfoBottomSheetDialogFragment"
+        tools:layout="@layout/fragment_dialog_download_info" />
+    <dialog
+        android:id="@+id/dialog_enroll"
+        android:name="com.solarized.firedown.phone.dialogs.EnrollDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_cancel_operation"
+        android:name="com.solarized.firedown.phone.dialogs.CancelOperationDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_files"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteDownloadsDialogFragment" />
+</navigation>

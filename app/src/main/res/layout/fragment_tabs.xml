@@ -1,0 +1,13 @@
+<!-- Regular tab list — hosted inside TabsHolderFragment's ViewPager2.
+     No toolbar here; the toolbar lives in fragment_tabs_holder.xml. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.solarized.firedown.ui.LCEERecyclerView
+        android:id="@+id/list_recycler_lcee"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
+</FrameLayout>

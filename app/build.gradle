@@ -1,0 +1,475 @@
+plugins {
+    id 'com.android.application'
+    id 'com.google.dagger.hilt.android'
+}
+
+// A DIAGNOSTIC release build, for problems seen only on a phone that runs
+// release builds: `-Pfiredown.diagnostic=true` (the older
+// `-Pfiredown.geckoNetLog=true` means the same) sets BuildConfig.DIAGNOSTIC,
+// which turns on (1) Gecko's network log: GeckoRuntimeHelper writes MOZ_LOG to
+// Android/data/com.solarized.firedown/files/geckolog/ (adb pulls it), and (2)
+// the app's logcat lines gated on DEBUG || DIAGNOSTIC (the thumbnail loads in
+// GlideHelper), for which the release block below leaves out
+// proguard-strip-logs.pro so android.util.Log survives R8. Such an APK logs
+// every URL visited, so it is never published: uploadReleaseMapping and
+// releaseStatus skip themselves for it (the mapping would replace the shipped
+// build's under the same versionCode).
+def diagnosticBuild = ['firedown.diagnostic', 'firedown.geckoNetLog'].any {
+    (project.findProperty(it) ?: 'false').toString() == 'true'
+}
+if (diagnosticBuild) {
+    logger.warn('firedown.diagnostic=true: this build writes every URL to a log file on the phone ' +
+            'and keeps its logcat lines. The mapping upload and status.json are skipped. Never publish this APK.')
+}
+
+android {
+
+    defaultConfig {
+
+//        packagingOptions {
+//            doNotStrip '**.so'     // ADD THIS! #1
+//        }
+//
+//        externalNativeBuild.cmake {
+//            cppFlags "-Wl,--build-id -g"
+//        }
+
+        externalNativeBuild {
+            // For ndk-build, instead use the ndkBuild block.
+            cmake {
+                // Passes optional arguments to CMake.
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+
+        vectorDrawables.useSupportLibrary = true
+
+        applicationId "com.dwnrace.app"
+        buildConfigField "boolean", "DIAGNOSTIC", "${diagnosticBuild}"
+        minSdkVersion 26
+        targetSdkVersion 36
+        // compileSdk 37 (Android 17): compile against the newer SDK so the AndroidX
+        // that GeckoView 151's POM now supplies resolves cleanly — specifically
+        // androidx.core 1.18.0 (and lifecycle 2.10.0), which the firedown-geckoview
+        // POM-deps injection re-includes for the lite AAR. Those AARs FAIL metadata
+        // checks under compileSdk 36 (core 1.18.0 requires 36.1); 37 satisfies them.
+        // COMPILE-ONLY: targetSdk stays 36, so there is NO Android-17 runtime behavior
+        // change to migrate (behavior changes gate on targetSdk, not compileSdk), and
+        // minSdk stays 26 (same device support). Needs the android-37 platform
+        // installed (sdkmanager "platforms;android-37"); current AGP/Gradle support it.
+        compileSdk = 37
+        compileSdkMinor = 2
+        versionCode 1000
+        versionName "1.0.0"
+
+        ndk {
+            abiFilters  "arm64-v8a"
+        }
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+    }
+
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Every published build strips android.util.Log; the diagnostic
+            // build keeps it (see diagnosticBuild above).
+            if (!diagnosticBuild) {
+                proguardFile 'proguard-strip-logs.pro'
+            }
+        }
+    }
+    testOptions {
+        // Let JVM unit tests run against the stubbed android.jar without each
+        // unmocked framework call (e.g. android.util.Log in a verifier's error
+        // path) throwing "not mocked". Tests still avoid the framework where
+        // they can; this only covers incidental calls on error branches.
+        unitTests.returnDefaultValues = true
+    }
+    sourceSets {
+        // The exported Room schemas (room.schemaLocation) as test assets, so
+        // MigrationTestHelper can build a database at an older version.
+        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+        // The update-patch generator (release tool, not in the APK) for the
+        // JVM tests, so they can make the patches the app's applier reads.
+        test.java.srcDirs += 'src/updatetool/java'
+    }
+    compileOptions {
+        // Flag to enable support for the new language APIs
+
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+    namespace 'com.solarized.firedown'
+    buildFeatures {
+        buildConfig true
+    }
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        noCompress 'ja'
+    }
+    // Strip GeckoView's crash-reporter native libs from the APK. The GeckoView AAR
+    // bundles libcrashhelper.so + libcrashtools.so even though we build with
+    // --disable-crashreporter (verified via `unzip -l` of the AAR — the flag does
+    // NOT drop them; ~10 MB on arm64). We ship no crash reporter (no-telemetry app),
+    // so exclude them. MUST be `jniLibs.excludes` at the `android {}` level: the old
+    // top-level `exclude 'lib/*/…'` form (and anything nested in defaultConfig)
+    // targets Java resources, not native .so files, on AGP 8 — it silently did
+    // nothing, which is why the libs kept shipping.
+    packagingOptions {
+        jniLibs {
+            excludes += ['**/libcrashhelper.so', '**/libcrashtools.so']
+        }
+    }
+    // By default the android plugins ignores folders that start with `_`, but
+    // we need those in web extensions.
+    // See also:
+    //  - https://issuetracker.google.com/issues/36911326
+    //  - https://stackoverflow.com/questions/9206117/how-to-workaround-autoomitting-fiiles-folders-starting-with-underscore-in
+}
+
+ext {
+    geckoviewChannel = "lite"
+    // Locally-built GeckoView from firedown-geckoview, published to mavenLocal
+    // (~/.m2). VERIFIED published coordinate (ls ~/.m2/.../org/mozilla/geckoview/):
+    //   org.mozilla.geckoview:geckoview-default:151.0.20260608154138
+    // - artifactId is `geckoview-default`: a local/unofficial build uses the
+    //   "default" MOZ_UPDATE_CHANNEL (→ `-default` suffix) and
+    //   `--enable-geckoview-lite` drops the `-omni`. Mozilla's OFFICIAL artifact is
+    //   `geckoview`, so pointing the dep at `:geckoview:` is exactly what made
+    //   Gradle pull Mozilla's build from the internet instead of ours.
+    // - version has NO `-SNAPSHOT` (MOZ_BUILD_DATE pins it).
+    // settings.gradle pins org.mozilla.geckoview to mavenLocal EXCLUSIVELY, so this
+    // resolves the in-house patched build (0001–0006), never Mozilla's. To use
+    // Mozilla's official AAR instead, switch the dep back to `:geckoview:` + an
+    // official version and drop that exclusiveContent block.
+    // The version is PINNED IN gradle.properties (firedown.geckoviewVersion) —
+    // one string that is also the firedown-geckoview release tag the fetch hook
+    // in settings.gradle downloads into ~/.m2 when it is missing. Bump it there.
+    geckoviewVersion = providers.gradleProperty("firedown.geckoviewVersion").get()
+}
+
+dependencies {
+
+    // Installs the bundled baseline profile (app/src/main/baseline-prof.txt)
+    // at first launch so ART AOT-compiles the listed hot methods instead of
+    // JITing them during the first cold-start scroll. Pulled transitively by
+    // some AndroidX libs already, but pinned explicitly so the profile path
+    // doesn't silently regress if those transitive deps move.
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+
+    def paging_version = "3.5.3"
+
+    def work_version = "2.12.0"
+
+    // Hilt WorkManager integration
+    implementation "androidx.hilt:hilt-work:1.4.0"
+
+    // Annotation processor for Hilt extensions
+    annotationProcessor "androidx.hilt:hilt-compiler:1.4.0"
+
+    // Hilt
+    implementation "com.google.dagger:hilt-android:2.61"
+    annotationProcessor "com.google.dagger:hilt-compiler:2.61"
+
+    //QR
+    implementation 'com.google.zxing:core:3.5.4'
+
+    // CameraX — only for the P2P share QR scanner (zxing decodes the frames;
+    // no ML Kit / Play Services, keeping de-Googled devices first-class)
+    implementation 'androidx.camera:camera-core:1.7.0'
+    implementation 'androidx.camera:camera-camera2:1.7.0'
+    implementation 'androidx.camera:camera-lifecycle:1.7.0'
+    implementation 'androidx.camera:camera-view:1.7.0'
+
+    implementation("androidx.work:work-runtime:$work_version")
+    // TestListenableWorkerBuilder: runs a Worker directly on a device
+    // (MediaListenerWorkerTest).
+    androidTestImplementation "androidx.work:work-testing:$work_version"
+
+    implementation "androidx.paging:paging-runtime:$paging_version"
+    // ListenableFuturePagingSource (DownloadListPagingSource, Java): Guava
+    // itself already ships with the app (media3).
+    implementation "androidx.paging:paging-guava:$paging_version"
+
+    implementation 'com.github.bumptech.glide:glide:5.0.10'
+    implementation 'com.github.bumptech.glide:recyclerview-integration:5.0.10'
+    // Skip this if you don't want to use integration libraries or configure Glide.
+    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.10'
+
+    implementation "org.mozilla.geckoview:geckoview-default:${geckoviewVersion}"
+
+    // GeckoView's own transitive dependencies are now SUPPLIED BY ITS POM. The
+    // firedown-geckoview build injects them into the published geckoview-default POM
+    // (androidx annotation/collection/core/lifecycle, the media3 set, and snakeyaml),
+    // so the app no longer hand-pins them here — the dep-less-POM workarounds that
+    // used to live in this block (snakeyaml for DebugConfig.fromFile's YAML parse,
+    // androidx.core for WindowCompat.enableEdgeToEdge) are gone. This REQUIRES the
+    // republished AAR (the POM-deps injection landed on firedown-geckoview main); build
+    // against an older dep-less AAR and these resolves vanish (snakeyaml ->
+    // NoClassDefFoundError org.yaml.snakeyaml.LoaderOptions, core drops to ~1.13). The
+    // only GeckoView deps still pinned below are the media3 modules, and only to hold
+    // ONE media3 version across the app's own player (see media3-exoplayer-hls).
+
+    implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
+
+    implementation "androidx.biometric:biometric:1.4.0"
+
+    // StringUtils / Strings / DateUtils. It used to arrive only through
+    // commons-text, which the app never called.
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
+
+    implementation 'org.apache.commons:commons-collections4:4.6.0'
+
+    implementation 'androidx.media3:media3-exoplayer:1.11.1'
+
+    // GeckoView's in-browser HLS player. GeckoView builds with MOZ_ANDROID_HLS_SUPPORT
+    // (default ON; not disabled by --enable-geckoview-lite), so its Java references
+    // androidx.media3.exoplayer.hls.* (HlsMediaSource). The geckoview-default POM now
+    // DECLARES media3-exoplayer-hls — but at GeckoView 151's catalog version 1.9.3,
+    // while the app's own player uses media3-exoplayer + media3-ui at 1.10.1, and ALL
+    // media3 modules must resolve to ONE version. media3-ui is not in the POM, so the
+    // app can't simply fall to 1.9.3 across the board. So KEEP this explicit
+    // media3-exoplayer-hls:1.10.1 pin: gradle's highest-wins then lifts the POM's
+    // 1.9.3 -hls up to 1.10.1, keeping the whole media3 set aligned. (This is the one
+    // GeckoView dep still hand-pinned, purely for version alignment — not because the
+    // POM omits it.)
+    implementation 'androidx.media3:media3-exoplayer-hls:1.11.1'
+
+    implementation 'androidx.media3:media3-ui:1.11.1'
+
+    implementation 'commons-io:commons-io:2.22.0'
+
+    implementation 'commons-codec:commons-codec:1.23.0'
+
+    // XZ for Java (0BSD): unpacks the compressed update APK and the streams of
+    // an update patch (UpdatePatch). Pure Java, ~170 KB. The release build
+    // resolves the same artifact to make them (app/release.gradle), so keep
+    // the two versions equal: firedown.xzVersion in gradle.properties.
+    implementation "org.tukaani:xz:${project.property('firedown.xzVersion')}"
+
+    implementation "com.squareup.okhttp3:okhttp-dnsoverhttps:5.5.1"
+
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+
+    implementation 'com.caverock:androidsvg-aar:1.4'
+
+    // Bouncy Castle's RFC-8032 Ed25519 for the sync auth keypair. We need a
+    // DETERMINISTIC keypair from the HKDF-derived 32-byte seed (the recovery
+    // code), on minSdk 26. The platform java.security EdEC needs API 33, and
+    // Tink's subtle Ed25519 only exposes a RANDOM newKeyPair() publicly (its
+    // seed-based newKeyPair(secretSeed) is package-private — uncallable from app
+    // code). BC's lightweight crypto API builds a keypair from a raw seed on
+    // every API level; used directly (no JCE provider registration), so it does
+    // not clash with Android's repackaged bundled BouncyCastle.
+    // R8 keeps only the classes Ed25519Identity reaches (there is no keep rule).
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
+
+    implementation 'androidx.core:core-splashscreen:1.2.0'
+
+    // androidx.core is no longer pinned here — the geckoview-default POM now declares
+    // it (1.18.0), which gradle's highest-wins lifts over the ~1.13 that appcompat/
+    // material pull, giving us WindowCompat.enableEdgeToEdge(Window) for BaseActivity.
+    // 1.18.0 requires compileSdk >= 36.1, which is why the app moved to compileSdk 37
+    // in the same change. (Reinstate an explicit pin only if you drop back below
+    // compileSdk 37 or build against an older dep-less GeckoView AAR.)
+
+    //nav components
+    implementation 'androidx.navigation:navigation-fragment:2.10.2'
+
+    implementation 'androidx.navigation:navigation-ui:2.10.2'
+
+    // Declared directly since legacy-support-v4 (which the app never called)
+    // went: MediaSessionCompat + MediaStyle for both media notifications (media3
+    // brings it too), the pull-to-refresh layout, and FastOutSlowInInterpolator
+    // (the address bar and the browser), which only other libraries brought.
+    implementation 'androidx.media:media:1.8.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.interpolator:interpolator:1.0.0'
+
+    implementation 'androidx.preference:preference:1.2.1'
+
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+
+    implementation 'com.google.android.material:material:1.14.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    // Real org.json for JVM unit tests (Android's bundled org.json is a stub
+    // that throws in plain unit tests); runtime still uses the platform one.
+    testImplementation 'org.json:json:20260814'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    // ActivityScenario for DownloadEngineStressTest (foregrounds the app so the
+    // download service may go foreground on Android 12+).
+    androidTestImplementation 'androidx.test:core:1.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+
+    def room_version = "2.8.4"
+
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    implementation "androidx.room:room-paging:$room_version"
+    // MigrationTestHelper (DownloadDatabaseMigrationTest).
+    androidTestImplementation "androidx.room:room-testing:$room_version"
+
+    // room-testing reads the exported schemas with kotlinx-serialization-json
+    // 1.8.x (room-migration), but the app resolved -core 1.7.3 (through
+    // navigation, savedstate, lifecycle) and AGP pins the test APK to the
+    // app's versions: every MigrationTestHelper.createDatabase threw
+    // AbstractMethodError (GeneratedSerializer.typeParametersSerializers).
+    // The app takes core 1.8.1 so json and core match in the test APK.
+    // Remove once the AndroidX libraries themselves request >= 1.8.
+    constraints {
+        implementation('org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1') {
+            because 'room-testing 2.8.4 (room-migration) needs serialization 1.8.x'
+        }
+    }
+
+}
+// ── Upload the R8 mapping with every release build ──────────────────────────
+// Release builds are obfuscated, so a crash report is undecodable without the
+// mapping.txt of the exact build that produced it — and `app/build/` is wiped
+// by the next clean. The moment assembleRelease / bundleRelease finishes this
+// PUTs the mapping (gzipped; ~77 MB of text for this app, GeckoView's class
+// tree — the collector caps the decompressed body at 256 MB) to the crash
+// collector, keyed by
+// versionCode:
+//     PUT https://api.firedown.app/v1/mapping/<versionCode>
+// The collector (firedown-api, internal/shared/retrace) keeps it beside the
+// crash reports and RETRACES every report of that build on read — the crash
+// page and the crash mail name the real class, method and line — so no machine
+// has to keep a mapping archive, and a report that arrived before its mapping
+// decodes the moment the mapping lands. The token is the crash page's
+// FIREDOWN_CRASH_ADMIN_TOKEN, read from the USER's Gradle properties
+// (~/.gradle/gradle.properties, never this repo):
+//     firedown.mappingUploadToken=<token>
+//     firedown.mappingUploadUrl=https://api.firedown.app/v1/mapping   (optional)
+// A missing token or a failed upload FAILS the task loudly rather than
+// silently shipping an undecodable release; the mapping is still in
+// app/build/outputs/mapping/release/, so re-run `./gradlew uploadReleaseMapping`
+// (or, on the VPS, `firedown-api --mapping-import <versionCode>:mapping.txt`).
+// `-Pfiredown.mappingUpload=false` skips it for a local throwaway build.
+// A DIFFERENT mapping already stored under this versionCode is a 409 by
+// default — the guard against rebuilding a SHIPPED release and overwriting the
+// mapping its reports in the field decode with. A release is rebuilt under one
+// versionCode many times BEFORE it ships, though, and there the newest build
+// is the one that matters, so `firedown.mappingForce=true` (on the command
+// line, or set once in ~/.gradle/gradle.properties) sends `?force=1` and the
+// collector replaces the stored mapping. Bump versionCode instead once a
+// build has actually been published.
+tasks.register('uploadReleaseMapping') {
+    description = 'Uploads the release R8 mapping.txt to the crash collector so reports retrace server-side'
+    group = 'firedown'
+    def versionName = android.defaultConfig.versionName
+    def versionCode = android.defaultConfig.versionCode
+    def mapping = layout.buildDirectory.file('outputs/mapping/release/mapping.txt')
+    // Captured at configuration time: touching `project` inside doLast is
+    // what the configuration cache refuses.
+    def repoDir = rootDir
+    def uploadUrl = (project.findProperty('firedown.mappingUploadUrl') ?: 'https://api.firedown.app/v1/mapping').toString()
+    def token = project.findProperty('firedown.mappingUploadToken')?.toString()
+    def uploadEnabled = (project.findProperty('firedown.mappingUpload') ?: 'false').toString() != 'false'
+    def force = (project.findProperty('firedown.mappingForce') ?: 'false').toString() == 'true'
+    // finalizedBy runs this even when the build it finalizes FAILED — and a
+    // failed release build leaves the PREVIOUS successful build's mapping.txt
+    // in outputs/, which would be uploaded under the current version + commit
+    // as if it decoded this build. Gate on the R8 task that writes the file:
+    // it must have run (or been up to date) in THIS build without failing.
+    onlyIf {
+        def r8 = tasks.findByName('minifyReleaseWithR8')
+        uploadEnabled && !diagnosticBuild && r8 != null && r8.state.executed && r8.state.failure == null
+    }
+    doLast {
+        File src = mapping.get().asFile
+        if (!src.isFile()) {
+            throw new GradleException("uploadReleaseMapping: no mapping at ${src} — was minifyEnabled off?")
+        }
+        if (!token) {
+            throw new GradleException("uploadReleaseMapping: set firedown.mappingUploadToken in ~/.gradle/gradle.properties " +
+                    "(the crash collector's FIREDOWN_CRASH_ADMIN_TOKEN), or pass -Pfiredown.mappingUpload=false to skip. " +
+                    "The mapping is still at ${src}; re-run ./gradlew uploadReleaseMapping once the token is set.")
+        }
+        String commit = 'unknown'
+        try {
+            def proc = ['git', 'rev-parse', 'HEAD'].execute(null, repoDir)
+            proc.waitFor()
+            if (proc.exitValue() == 0) {
+                commit = proc.text.trim()
+            }
+        } catch (Exception ignored) {
+            // no git on PATH — the stamp is a convenience, not a requirement
+        }
+        def gz = new ByteArrayOutputStream()
+        new java.util.zip.GZIPOutputStream(gz).withStream { it << src.newInputStream() }
+        byte[] body = gz.toByteArray()
+        String target = "${uploadUrl}/${versionCode}" + (force ? '?force=1' : '')
+        def conn = (HttpURLConnection) new URL(target).openConnection()
+        conn.requestMethod = 'PUT'
+        conn.doOutput = true
+        conn.connectTimeout = 30_000
+        conn.readTimeout = 120_000
+        conn.setRequestProperty('Authorization', "Bearer ${token}")
+        conn.setRequestProperty('Content-Type', 'application/gzip')
+        conn.setRequestProperty('X-Firedown-Version-Name', versionName)
+        conn.setRequestProperty('X-Firedown-Commit', commit)
+        conn.setFixedLengthStreamingMode(body.length)
+        conn.outputStream.withStream { it.write(body) }
+        int status = conn.responseCode
+        String reply = ''
+        try {
+            reply = (status < 400 ? conn.inputStream : conn.errorStream)?.getText('UTF-8') ?: ''
+        } catch (Exception ignored) {
+            // a body is optional on every status this task cares about
+        }
+        if (status == 200 || status == 201) {
+            String outcome = status == 201 ? 'stored' : (force ? 'replaced the stored mapping' : 'already stored, identical')
+            logger.lifecycle("Uploaded release mapping ${versionName} (${versionCode}) → ${target} " +
+                    "(commit ${commit.take(7)}, ${outcome}): ${reply.trim()}")
+            return
+        }
+        if (status == 409) {
+            throw new GradleException("uploadReleaseMapping: the collector already holds a DIFFERENT mapping for versionCode ${versionCode} — " +
+                    "a release rebuilt under a versionCode that already uploaded one. If that build has NOT shipped, this one supersedes it: " +
+                    "re-run with -Pfiredown.mappingForce=true (or set firedown.mappingForce=true in ~/.gradle/gradle.properties to always " +
+                    "replace; `./gradlew uploadReleaseMapping -Pfiredown.mappingForce=true` re-sends the mapping already at ${src}). " +
+                    "If it HAS shipped, bump versionCode — replacing would break the retrace of every report that build already sent. " +
+                    "Server said: ${reply.trim()}")
+        }
+        if (status == 401) {
+            throw new GradleException("uploadReleaseMapping: the collector REJECTED the token (HTTP 401) — firedown.mappingUploadToken " +
+                    "does not match the server's FIREDOWN_CRASH_ADMIN_TOKEN (rotated?). Put the current token in " +
+                    "~/.gradle/gradle.properties (never this repo) and re-run ./gradlew uploadReleaseMapping; the mapping is still at ${src}.")
+        }
+        throw new GradleException("uploadReleaseMapping: HTTP ${status} from ${target}: ${reply.trim()} — " +
+                "the mapping is still at ${src}; re-run ./gradlew uploadReleaseMapping, or on the VPS: " +
+                "firedown-api --mapping-import ${versionCode}:mapping.txt")
+    }
+}
+afterEvaluate {
+    ['assembleRelease', 'bundleRelease'].each { name ->
+        tasks.findByName(name)?.finalizedBy('uploadReleaseMapping')
+    }
+}
+
+// Release bookkeeping — `./gradlew bumpVersion`, and status.json rewritten
+// after every assembleRelease. See app/release.gradle.
+apply from: 'release.gradle'
+apply from: 'device-tests.gradle'

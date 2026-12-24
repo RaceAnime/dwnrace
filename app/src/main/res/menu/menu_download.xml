@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Plain action icon: it reveals the in-place Material search bar in the
+         second app-bar row (handled in BaseDownloadFragment.handleMenuAction),
+         no longer a collapsible appcompat SearchView action view. -->
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="ifRoom"
+        android:title="@string/search"/>
+    <item
+        android:id="@+id/action_view"
+        android:icon="@drawable/ic_view_list_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="ifRoom"
+        android:title="@string/popup_toggle"/>
+
+    <!-- Safe Folder is NOT here. The vault's door is the Safe Folder ROW at the
+         top of the list (SafeFolderHeaderAdapter) — the Files by Google /
+         Samsung My Files shape. It was tried as a fourth bar glyph (too
+         crowded at 360dp on-device; pinning one item as "always" also spent
+         one of appcompat's two ifRoom slots and bumped Toggle view into the
+         overflow) and as an overflow row (buried under Sort, and the
+         maintainer's "overloaded" report). Two bar icons + ⋮ is the budget. -->
+
+    <!-- Sort — the overflow on EVERY width (never ifRoom): a once-in-a-while
+         preference, and a slot that only appears on wide devices made the
+         menu change shape between phones. First row so it stays one tap
+         away. -->
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/ic_sort_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="never"
+        android:title="@string/sort"/>
+
+    <!-- The DESTINATIONS below live in the ⋮ overflow, not the bar: they
+         leave the Downloads screen (sibling storage surfaces + the P2P
+         receive door), so they shouldn't compete with the list controls
+         (search/view) for the visible icon slots. General app Settings is
+         deliberately NOT here — it's app-global, not downloads-scoped, and is
+         reachable from the browser + tabs popups. -->
+
+    <!-- Storage — per-type usage bar + "Review storage" (StorageFragment).
+         Its rows hand a filter/sort back to THIS list, so it lives here. -->
+    <item
+        android:id="@+id/action_storage"
+        android:icon="@drawable/ic_storage_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="never"
+        android:title="@string/storage_title"/>
+
+    <!-- The Backed-up files list (a downloads-related surface, so it lives
+         here in addition to Settings → Backup). -->
+    <item
+        android:id="@+id/action_cloud_backup"
+        android:icon="@drawable/cloud_upload_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="never"
+        android:title="@string/cloud_backup_files_title"/>
+
+    <!-- P2P share receiver entry — the inbound half of the per-item "Send", and
+         the received file lands in THIS list, so Downloads is its home. -->
+    <item
+        android:id="@+id/action_receive"
+        android:icon="@drawable/ic_qr_scan_24"
+        app:iconTint="?attr/colorOnSurface"
+        app:showAsAction="never"
+        android:title="@string/p2p_receive_title"/>
+
+</menu>

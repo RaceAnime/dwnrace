@@ -1,0 +1,603 @@
+package com.solarized.firedown.data.repository;
+
+
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+
+import androidx.lifecycle.MutableLiveData;
+import com.solarized.firedown.data.capture.CaptureRenditions;
+import com.solarized.firedown.data.entity.BrowserDownloadEntity;
+import com.solarized.firedown.data.entity.FFmpegTagEntity;
+import com.solarized.firedown.ffmpegutils.FFmpegEntity;
+import com.solarized.firedown.utils.BuildUtils;
+import com.solarized.firedown.utils.DebugLog;
+import com.solarized.firedown.utils.FileUriHelper;
+
+import org.apache.commons.collections4.QueueUtils;
+import org.apache.commons.collections4.queue.CircularFifoQueue;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+@Singleton
+public class BrowserDownloadRepository {
+
+    private static final String TAG = BrowserDownloadRepository.class.getSimpleName();
+    private static final int INTERCEPT_SIZE = 1024;
+
+    /** Max Hamming distance (out of 64 bits) between two image perceptual
+     *  hashes for them to count as the same picture. Small enough to avoid
+     *  folding distinct images, loose enough to absorb scaling artefacts
+     *  between sizes of the same image. */
+    private static final int PHASH_MAX_DISTANCE = 8;
+
+    private final Queue<BrowserDownloadEntity> mInterceptedList;
+    private final MutableLiveData<List<BrowserDownloadEntity>> mMediatorData;
+
+    /**
+     * Coalesces list emissions. A media-heavy page (twitch/kick) can capture
+     * 200+ items in a burst, and each {@code addValue} would otherwise re-sort
+     * the whole list and dispatch a DiffUtil pass. We emit on the leading edge
+     * (the first capture shows instantly) then throttle the rest to one
+     * emission per {@link #EMIT_THROTTLE_MS} window (a single trailing flush),
+     * collapsing the burst into a handful of updates. The capture sheet's
+     * "scanning" spinner already signals ongoing work, so the small batching
+     * latency is invisible.
+     */
+    private static final long EMIT_THROTTLE_MS = 175L;
+    /**
+     * Per tab, the last committed pre-commit resolution: {loadSeq, visitId}.
+     * Captures stamped with that load sequence take that visit id — applied
+     * to entries already in the list by {@link #resolvePendingVisit} and to
+     * LATE arrivals in {@link #addValue} (a capture is probed for seconds
+     * before it lands here, so at commit time the very capture that needed
+     * re-stamping is usually still in flight). Guarded by mInterceptedList.
+     */
+    private final Map<Integer, int[]> mResolvedLoads = new HashMap<>();
+
+    private final Object mEmitLock = new Object();
+    private final Handler mEmitHandler = new Handler(Looper.getMainLooper());
+    private long mLastEmit;
+    private boolean mEmitScheduled;
+    private final Runnable mEmitRunnable = () -> {
+        synchronized (mEmitLock) {
+            mEmitScheduled = false;
+            mLastEmit = SystemClock.uptimeMillis();
+        }
+        doEmit();
+    };
+
+    @Inject
+    public BrowserDownloadRepository() {
+        mInterceptedList = QueueUtils.synchronizedQueue(new CircularFifoQueue<>(INTERCEPT_SIZE));
+        mMediatorData = new MutableLiveData<>();
+    }
+
+    public MutableLiveData<List<BrowserDownloadEntity>> getData() {
+        return mMediatorData;
+    }
+
+    private boolean isPresent(BrowserDownloadEntity oldEntity, BrowserDownloadEntity newEntity) {
+        // Different tab → never the same entry
+        if (oldEntity.getTabId() != newEntity.getTabId()) return false;
+
+        // Same uid → exact dup, fast path
+        if (oldEntity.getUid() == newEntity.getUid()) return true;
+
+        String oldUrl = oldEntity.getFileUrl();
+        String newUrl = newEntity.getFileUrl();
+        if (oldUrl == null || newUrl == null) return false;
+
+        // Identical URLs (uid hash collision possible but rare; still a dup)
+        if (oldUrl.equals(newUrl)) return true;
+
+        // URLs that differ only in fragment, trailing slash or "www."
+        if (CaptureRenditions.trivial(oldUrl).equals(CaptureRenditions.trivial(newUrl))) return true;
+
+        // One of the renditions the old capture already offers in its quality
+        // picker (a fold, the bridge's source list, a parser's variants): the
+        // wire fetching it on play, or the scrape reporting it, is that
+        // capture again.
+        if (CaptureRenditions.listsUrl(oldEntity, newUrl)) return true;
+
+        String oldMimeType = oldEntity.getMimeType();
+        String newMimeType = newEntity.getMimeType();
+
+        if (FileUriHelper.isImage(oldMimeType) && FileUriHelper.isImage(newMimeType)) {
+            // Content-based de-dup. The native metadata reader stamps each image
+            // with a perceptual hash (dHash) of its pixels; two URLs are the
+            // same picture when those hashes are within a small Hamming distance
+            // — independent of size, host or CDN, and with no URL-pattern rules.
+            // 0 means "not hashed" (flat image / decode skipped), in which case
+            // we rely on the exact-URL checks already done above.
+            long a = oldEntity.getPHash();
+            long b = newEntity.getPHash();
+            if (a != 0 && b != 0 && Long.bitCount(a ^ b) <= PHASH_MAX_DISTANCE) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean isEmpty() {
+        return mInterceptedList.isEmpty();
+    }
+
+    /**
+     * The pre-probe duplicate test. {@code renditions} is how many qualities
+     * the capture is about to offer: a capture with several is let through
+     * past a listed SINGLE capture of the same URL, so it can take that
+     * capture's place in {@link #addValue} — the scrape reporting one
+     * &lt;source&gt; must not stop the bridge's whole source list.
+     */
+    public boolean contains(BrowserDownloadEntity browserDownloadEntity, int renditions) {
+        synchronized (mInterceptedList) {
+            for (BrowserDownloadEntity entity : mInterceptedList) {
+                if (!isPresent(entity, browserDownloadEntity)) {
+                    continue;
+                }
+                if (renditions > 1 && !entity.getHasVariants()) {
+                    continue;
+                }
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public void addValue(BrowserDownloadEntity browserDownloadEntity) {
+        boolean added = false;
+        synchronized (mInterceptedList) {
+            applyResolvedLoadLocked(browserDownloadEntity);
+            BrowserDownloadEntity match = null;
+            for (BrowserDownloadEntity entity : mInterceptedList) {
+                if (isPresent(entity, browserDownloadEntity)) {
+                    match = entity;
+                    break;
+                }
+            }
+            if (match == null) {
+                BrowserDownloadEntity sibling = null;
+                for (BrowserDownloadEntity entity : mInterceptedList) {
+                    if (CaptureRenditions.otherRendition(entity, browserDownloadEntity)) {
+                        sibling = entity;
+                        break;
+                    }
+                }
+                if (sibling != null) {
+                    // Another resolution of a video already listed: one
+                    // capture with both, so its quality ⋮ offers the choice
+                    // (see CaptureRenditions). The listed capture keeps its
+                    // place, title and thumbnail.
+                    Log.d(TAG, "addValue: folding rendition " + browserDownloadEntity.getFileUrl()
+                            + " into " + sibling.getFileUrl());
+                    mInterceptedList.remove(sibling);
+                    mInterceptedList.add(foldRendition(sibling, browserDownloadEntity));
+                } else {
+                    Log.d(TAG, "addValue: " + browserDownloadEntity.getFileUrl() + " tab: " + browserDownloadEntity.getTabId() + " uid: " + browserDownloadEntity.getUid());
+                    mInterceptedList.add(browserDownloadEntity);
+                    absorbCoveredLocked(browserDownloadEntity);
+                }
+                added = true;
+            } else if (CaptureRenditions.covers(browserDownloadEntity, match)) {
+                // A capture with renditions whose URL a SINGLE capture already
+                // took (the content script reported one <source> before the
+                // bridge read the player's list): the richer one takes its
+                // place, and any other rendition captured on its own goes too
+                // (absorbCoveredLocked removes the match with them).
+                Log.d(TAG, "addValue: capture with renditions replaces " + match.getFileUrl());
+                mInterceptedList.add(browserDownloadEntity);
+                absorbCoveredLocked(browserDownloadEntity);
+                added = true;
+            } else if (imagePixels(browserDownloadEntity) > imagePixels(match)) {
+                // Same PICTURE, materially larger rendition — upgrade in place
+                // instead of dropping the newcomer. The pHash dedup collapses
+                // the same photo across URLs (by design), but first-wins
+                // inverted quality on gallery pages that load a photo's
+                // THUMBNAIL first and the full-size copy only when the user
+                // opens it: the full-size copy would be discarded as a
+                // "duplicate" of its own thumb.
+                // Pixels come from the probed stream info ("WxH"), so a
+                // URL-level dup (same bytes, equal pixels) never churns here,
+                // and non-image matches compare 0 > 0 and keep the old
+                // behavior. The pre-probe contains() gate only matches by
+                // url/uid (pHash is 0 before the probe), so the larger copy is
+                // always probed and reaches this comparison.
+                Log.d(TAG, "addValue: upgrading same-image capture to larger rendition: "
+                        + browserDownloadEntity.getFileUrl());
+                mInterceptedList.remove(match);
+                mInterceptedList.add(keepPageName(browserDownloadEntity, match));
+                added = true;
+            } else {
+                // The same image again: when the page names this copy and not
+                // the listed one, the listed one takes the name.
+                added = fillPageNameLocked(match, browserDownloadEntity);
+            }
+        }
+        // Throttled emit, outside the list lock (see scheduleEmit / mEmitRunnable).
+        if (added) {
+            scheduleEmit();
+        }
+    }
+
+    /**
+     * A capture of an image the page NAMES (the content script reports each
+     * &lt;img&gt; with its alt, caption or card title) that a listed capture
+     * of the same image already took without a name: the wire saw the
+     * request first, and a wire capture asks the page nothing. The listed
+     * capture takes the name and description. For a capture
+     * {@link #contains} refused before its probe; {@link #addValue} does the
+     * same for one that was probed.
+     */
+    public void adoptPageName(BrowserDownloadEntity named) {
+        boolean changed = false;
+        synchronized (mInterceptedList) {
+            BrowserDownloadEntity match = null;
+            for (BrowserDownloadEntity entity : mInterceptedList) {
+                if (isPresent(entity, named)) {
+                    match = entity;
+                    break;
+                }
+            }
+            if (match != null) {
+                changed = fillPageNameLocked(match, named);
+            }
+        }
+        if (changed) {
+            scheduleEmit();
+        }
+    }
+
+    /**
+     * Gives {@code named}'s name to {@code listed} when it says more: a
+     * capture listed with no name (only its URL's) takes the one a later
+     * copy of the same file brings; a MEDIA capture listed with only the
+     * page's title ({@code pageTitled}) takes only a name for the clip
+     * itself, with its picture when it has one. The scan can report a clip
+     * before its card has text, and the wire's copy a moment later is the
+     * one that names it. Never the reverse, and a
+     * page's title never replaces another page's. A copy takes the listed
+     * capture's place: the listed entity may be on screen, and the list's
+     * diff compares names. Caller holds mInterceptedList; true if the list
+     * changed.
+     */
+    private boolean fillPageNameLocked(BrowserDownloadEntity listed, BrowserDownloadEntity named) {
+        if (listed.isFileNameForced() || !named.isNamedByPage()) {
+            return false;
+        }
+        boolean image = FileUriHelper.isImage(listed.getMimeType());
+        if (listed.isNamedByPage() && (image || !listed.isPageTitled() || named.isPageTitled())) {
+            return false;
+        }
+        String name = named.getFileName();
+        if (name == null || name.isEmpty()) {
+            return false;
+        }
+        BrowserDownloadEntity copy = new BrowserDownloadEntity(listed);
+        copy.setFileName(name);
+        copy.setNamedByPage(true);
+        copy.setPageTitled(named.isPageTitled());
+        String description = named.getFileDescription();
+        if (description != null && !description.isEmpty()) {
+            copy.setFileDescription(description);
+        }
+        String thumbnail = named.getFileThumbnail();
+        if (!image && thumbnail != null && !thumbnail.isEmpty()) {
+            copy.setFileThumbnail(thumbnail);
+        }
+        Log.d(TAG, "addValue: " + (image ? "page" : "clip") + " name for " + listed.getFileUrl());
+        mInterceptedList.remove(listed);
+        mInterceptedList.add(copy);
+        return true;
+    }
+
+    /**
+     * A later capture of a listed SABR video brings the streaming data the
+     * page holds NOW: a reload, an accepted consent page or a new page load
+     * mints a new streaming URL (its own session, its own expiry, its n
+     * solved with the player the page runs then), while the listed entry
+     * keeps the first one, so a download started after a reload used a URL
+     * captured before it. The fresh SABR fields take the listed entry's
+     * place; its name, picture and qualities stay. A copy replaces it in the
+     * copy, since the listed entity may be on screen.
+     */
+    public void refreshSabr(BrowserDownloadEntity fresh) {
+        String url = fresh.getSabrUrl();
+        if (url == null || url.isEmpty() || fresh.getSabrConfig() == null) {
+            return;
+        }
+        boolean changed = false;
+        synchronized (mInterceptedList) {
+            BrowserDownloadEntity listed = null;
+            for (BrowserDownloadEntity entity : mInterceptedList) {
+                if (isPresent(entity, fresh)) {
+                    listed = entity;
+                    break;
+                }
+            }
+            // Only a SABR entry takes SABR data (a live stream's HLS entry has
+            // the same identity), and only from a capture no older than it: a
+            // slow inspect task of an earlier page load must not undo a newer.
+            if (listed != null && listed.getSabrUrl() != null && !url.equals(listed.getSabrUrl())
+                    && fresh.getUpdateTime() >= listed.getUpdateTime()) {
+                BrowserDownloadEntity copy = new BrowserDownloadEntity(listed);
+                copy.setSabrUrl(url);
+                copy.setSabrConfig(fresh.getSabrConfig());
+                if (fresh.getSabrClientVersion() != null) {
+                    copy.setSabrClientVersion(fresh.getSabrClientVersion());
+                }
+                if (fresh.getSabrPoToken() != null) {
+                    copy.setSabrPoToken(fresh.getSabrPoToken());
+                }
+                if (fresh.getSabrVisitorData() != null) {
+                    copy.setSabrVisitorData(fresh.getSabrVisitorData());
+                }
+                // The queue has no positional replace: the copy goes in as the
+                // newest entry, as fillPageNameLocked's does.
+                copy.setUpdateTime(fresh.getUpdateTime());
+                mInterceptedList.remove(listed);
+                mInterceptedList.add(copy);
+                DebugLog.d(TAG, "refreshSabr: newer streaming URL for " + listed.getFileUrl());
+                changed = true;
+            }
+        }
+        if (changed) {
+            scheduleEmit();
+        }
+    }
+
+    /** {@code larger} taking {@code listed}'s place keeps the name the page
+     *  gave the listed copy when it has none of its own. */
+    private static BrowserDownloadEntity keepPageName(BrowserDownloadEntity larger,
+                                                      BrowserDownloadEntity listed) {
+        if (larger.isNamedByPage() || !listed.isNamedByPage()) {
+            return larger;
+        }
+        larger.setFileName(listed.getFileName());
+        larger.setNamedByPage(true);
+        // ...and whether that name was only the page's title (keepsCapturedName).
+        larger.setPageTitled(listed.isPageTitled());
+        String description = listed.getFileDescription();
+        if (description != null && !description.isEmpty()) {
+            larger.setFileDescription(description);
+        }
+        return larger;
+    }
+
+    /**
+     * The navigation this tab was loading just COMMITTED and moved the visit
+     * id: every capture stamped with that load's sequence (it arrived before
+     * the commit — a document-filter parser's emit) is re-stamped with the id
+     * it should have carried, so the page's own video pins first instead of
+     * sorting under thumbnails captured after the commit. Remembered per tab
+     * for captures that are still being probed (see mResolvedLoads).
+     */
+    public void resolvePendingVisit(int tabId, int loadSeq, int visitId) {
+        if (loadSeq <= 0 || visitId <= 0) {
+            return;
+        }
+        int restamped = 0;
+        synchronized (mInterceptedList) {
+            mResolvedLoads.put(tabId, new int[] {loadSeq, visitId});
+            for (BrowserDownloadEntity entity : mInterceptedList) {
+                if (applyResolvedLoadLocked(entity)) {
+                    restamped++;
+                }
+            }
+        }
+        DebugLog.d("VisitTrace", "resolve tab=" + tabId + " load=" + loadSeq
+                + " -> visit=" + visitId + " restamped=" + restamped);
+        if (restamped > 0) {
+            scheduleEmit();
+        }
+    }
+
+    /** Applies the tab's remembered resolution to one entity; true if its
+     *  visit id changed. Caller holds mInterceptedList. */
+    private boolean applyResolvedLoadLocked(BrowserDownloadEntity entity) {
+        int seq = entity.getPendingLoadSeq();
+        if (seq <= 0) {
+            return false;
+        }
+        int[] resolved = mResolvedLoads.get(entity.getTabId());
+        if (resolved == null || resolved[0] != seq || entity.getVisitId() == resolved[1]) {
+            return false;
+        }
+        entity.setVisitId(resolved[1]);
+        return true;
+    }
+
+    /** Drops the single captures {@code rich} offers as renditions or
+     *  folded as files of its clip; when rich has only the page's title and
+     *  one of them names the clip, rich takes that name. Caller holds
+     *  mInterceptedList. */
+    private void absorbCoveredLocked(BrowserDownloadEntity rich) {
+        if (!rich.getHasVariants() && !CaptureRenditions.hasSiblings(rich)) {
+            return;
+        }
+        BrowserDownloadEntity named = null;
+        Iterator<BrowserDownloadEntity> it = mInterceptedList.iterator();
+        while (it.hasNext()) {
+            BrowserDownloadEntity entity = it.next();
+            if (!CaptureRenditions.covers(rich, entity)) {
+                continue;
+            }
+            if (named == null && entity.isNamedByPage() && !entity.isPageTitled()) {
+                named = entity;
+            }
+            it.remove();
+        }
+        if (named != null) {
+            fillPageNameLocked(rich, named);
+        }
+    }
+
+    /**
+     * {@code listed} with {@code incoming}'s rendition added. A copy: the
+     * listed entity and its streams may be on screen. Every rendition names
+     * its own file (a probed single file's stream carries no URL — the
+     * capture's own URL is the file) and its own size (the capture's length
+     * was that file's), and the capture-level length and quality tag, which
+     * described one file, go.
+     */
+    private static BrowserDownloadEntity foldRendition(BrowserDownloadEntity listed,
+                                                       BrowserDownloadEntity incoming) {
+        BrowserDownloadEntity merged = new BrowserDownloadEntity(listed);
+        ArrayList<FFmpegEntity> streams = new ArrayList<>();
+        addRenditions(streams, listed);
+        addRenditions(streams, incoming);
+        merged.setStreams(streams);
+        merged.setHasVariants(streams.size() > 1);
+        merged.setFileLength(0);
+        ArrayList<FFmpegTagEntity> tags = new ArrayList<>();
+        if (listed.getTags() != null) {
+            for (FFmpegTagEntity tag : listed.getTags()) {
+                if (tag != null && tag.getType() != FFmpegTagEntity.TYPE_QUALITY) {
+                    tags.add(tag);
+                }
+            }
+        }
+        merged.setTags(tags);
+        return merged;
+    }
+
+    private static void addRenditions(List<FFmpegEntity> out, BrowserDownloadEntity capture) {
+        List<FFmpegEntity> streams = capture.getStreams();
+        if (streams == null) {
+            return;
+        }
+        boolean oneFile = streams.size() == 1;
+        for (FFmpegEntity stream : streams) {
+            if (stream == null) {
+                continue;
+            }
+            FFmpegEntity copy = new FFmpegEntity(stream);
+            String url = copy.getStreamUrl();
+            if (url == null || url.isEmpty()) {
+                copy.setStreamUrl(capture.getFileUrl());
+            }
+            if (oneFile && copy.getByteSize() <= 0 && capture.getFileLength() > 0) {
+                copy.setByteSize(capture.getFileLength());
+            }
+            out.add(copy);
+        }
+    }
+
+    /** Resolution WxH pattern in a probed image stream's info string
+     *  (FFmpegMetaDataReader formats "1024x768"; SVG carries a prefix). */
+    private static final Pattern RESOLUTION_RE = Pattern.compile("(\\d{1,5})\\s*x\\s*(\\d{1,5})");
+
+    /**
+     * Pixel area of a captured IMAGE entity, parsed from its probed stream
+     * info. 0 = unknown/not an image — callers compare with {@code >}, so an
+     * unknown never displaces anything and is never displaced by another
+     * unknown.
+     */
+    private static long imagePixels(BrowserDownloadEntity entity) {
+        if (!FileUriHelper.isImage(entity.getMimeType())) {
+            return 0L;
+        }
+        List<FFmpegEntity> streams = entity.getStreams();
+        if (streams == null || streams.isEmpty()) {
+            return 0L;
+        }
+        String info = streams.get(0).getInfo();
+        if (info == null) {
+            return 0L;
+        }
+        Matcher m = RESOLUTION_RE.matcher(info);
+        if (!m.find()) {
+            return 0L;
+        }
+        try {
+            return Long.parseLong(m.group(1)) * Long.parseLong(m.group(2));
+        } catch (NumberFormatException e) {
+            return 0L;
+        }
+    }
+
+    public void postComplete() {
+        // Force an immediate emit (e.g. a download finished) and reset the
+        // throttle window so a following capture burst still gets its leading edge.
+        synchronized (mEmitLock) {
+            mEmitHandler.removeCallbacks(mEmitRunnable);
+            mEmitScheduled = false;
+            mLastEmit = SystemClock.uptimeMillis();
+        }
+        doEmit();
+    }
+
+    public void postClear() {
+        synchronized (mEmitLock) {
+            mEmitHandler.removeCallbacks(mEmitRunnable);
+            mEmitScheduled = false;
+            mLastEmit = SystemClock.uptimeMillis();
+        }
+        synchronized (mInterceptedList) {
+            mInterceptedList.clear();
+        }
+        mMediatorData.postValue(null);
+    }
+
+    public void trimTabs(int tabId) {
+        synchronized (mInterceptedList) {
+            mInterceptedList.removeIf(entity -> entity.getTabId() == tabId);
+            mResolvedLoads.remove(tabId);
+        }
+    }
+
+    /**
+     * Leading + trailing throttle. The first call after a quiet period emits
+     * immediately; calls within the window schedule a single trailing flush so
+     * a capture burst collapses into one emission per window.
+     */
+    private void scheduleEmit() {
+        synchronized (mEmitLock) {
+            long now = SystemClock.uptimeMillis();
+            long sinceLast = now - mLastEmit;
+            if (sinceLast < EMIT_THROTTLE_MS) {
+                if (!mEmitScheduled) {
+                    mEmitScheduled = true;
+                    mEmitHandler.postDelayed(mEmitRunnable, EMIT_THROTTLE_MS - sinceLast);
+                }
+                return;
+            }
+            mEmitHandler.removeCallbacks(mEmitRunnable);
+            mEmitScheduled = false;
+            mLastEmit = now;
+            // leading edge — emit below, outside the lock
+        }
+        doEmit();
+    }
+
+    private void doEmit() {
+        List<BrowserDownloadEntity> sortedList;
+        // Snapshot+sort under the list lock — the trailing flush runs on the
+        // main thread, so it can't rely on a caller already holding it.
+        synchronized (mInterceptedList) {
+            if (BuildUtils.hasAndroid14()) {
+                sortedList = mInterceptedList.stream()
+                        .sorted(Collections.reverseOrder())
+                        .toList();
+            } else {
+                sortedList = mInterceptedList.stream()
+                        .sorted(Collections.reverseOrder())
+                        .collect(Collectors.toList());
+            }
+        }
+        mMediatorData.postValue(sortedList);
+    }
+
+}

@@ -1,0 +1,72 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d archivos eliminados</item>
+        <item quantity="one">%1$d archivo eliminado</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d archivos movidos</item>
+        <item quantity="one">%1$d archivo movido</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">No se han podido mover los archivos. %1$s</item>
+        <item quantity="one">No se ha podido mover el archivo. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="other">%1$dh</item>
+    </plurals>
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d pestaña cerrada recientemente</item>
+        <item quantity="other">%d pestañas cerradas recientemente</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d pestaña archivada hoy</item>
+        <item quantity="other">%d pestañas archivadas hoy</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d pestaña archivada esta semana</item>
+        <item quantity="other">%d pestañas archivadas esta semana</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d pestaña archivada este mes</item>
+        <item quantity="other">%d pestañas archivadas este mes</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d archivo guardado</item>
+        <item quantity="other">%d archivos guardados</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d archivo guardado</item>
+        <item quantity="other">%d archivos guardados</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d pestaña privada abierta</item>
+        <item quantity="many">%d pestañas privadas abiertas</item>
+        <item quantity="other">%d pestañas privadas abiertas</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Compartido · abierto %d minuto más.</item>
+        <item quantity="many">Compartido · abierto %d minutos más.</item>
+        <item quantity="other">Compartido · abierto %d minutos más.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d permitido</item>
+        <item quantity="many">%d permitidos</item>
+        <item quantity="other">%d permitidos</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d bloqueado</item>
+        <item quantity="many">%d bloqueados</item>
+        <item quantity="other">%d bloqueados</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Permitido en %1$d de %2$d sitio web</item>
+        <item quantity="many">Permitido en %1$d de %2$d sitios web</item>
+        <item quantity="other">Permitido en %1$d de %2$d sitios web</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Permitido en %d sitio web</item>
+        <item quantity="many">Permitido en %d sitios web</item>
+        <item quantity="other">Permitido en %d sitios web</item>
+    </plurals>
+</resources>

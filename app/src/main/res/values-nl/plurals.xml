@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="one">%1$d bestand verwijderd</item>
+        <item quantity="other">%1$d bestanden verwijderd</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="one">%1$d bestand verplaatst</item>
+        <item quantity="other">%1$d bestanden verplaatst</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="one">Kan bestand niet verplaatsen. %1$s</item>
+        <item quantity="other">Kan bestanden niet verplaatsen. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$d u</item>
+        <item quantity="other">%1$d u</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d recent gesloten tabblad</item>
+        <item quantity="other">%d recent gesloten tabbladen</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d tabblad vandaag gearchiveerd</item>
+        <item quantity="other">%d tabbladen vandaag gearchiveerd</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d tabblad deze week gearchiveerd</item>
+        <item quantity="other">%d tabbladen deze week gearchiveerd</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d tabblad deze maand gearchiveerd</item>
+        <item quantity="other">%d tabbladen deze maand gearchiveerd</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d item opgeslagen</item>
+        <item quantity="other">%d items opgeslagen</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d bestand opgeslagen</item>
+        <item quantity="other">%d bestanden opgeslagen</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d privétabblad open</item>
+        <item quantity="other">%d privétabbladen open</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Gedeeld · nog %d minuut open.</item>
+        <item quantity="other">Gedeeld · nog %d minuten open.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d toegestaan</item>
+        <item quantity="other">%d toegestaan</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d geblokkeerd</item>
+        <item quantity="other">%d geblokkeerd</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Toegestaan op %1$d van %2$d website</item>
+        <item quantity="other">Toegestaan op %1$d van %2$d websites</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Toegestaan op %d website</item>
+        <item quantity="other">Toegestaan op %d websites</item>
+    </plurals>
+</resources>

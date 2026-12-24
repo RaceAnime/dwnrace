@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Streaming viewer for a backed-up cloud file (CloudBackupStreamActivity). Styled
+  to match the local media viewer (fragment_media_viewer.xml): the same custom
+  PlayerView controller, fit resize, brand scrubber (all FOUR timebar colours —
+  see player_scrubber_* in colors.xml; overriding played_color alone left the bar
+  reading white), and the built-in buffering spinner (app:show_buffering) — which
+  is ALSO the only thing that tells the user the file isn't local, and
+  deliberately so: a stall is self-evident and only speaks when there is
+  something to say. A "Streaming from cloud backup" ActionBar subtitle was tried
+  and removed; don't reintroduce it. The overlay ActionBar
+  (Theme.FireDown.Play) carries the file title only — note the activity must set
+  DISPLAY_SHOW_TITLE in code for it to render at all (see
+  CloudBackupStreamActivity).
+  Video/audio play through a decrypt-on-read VaultDataSource; still
+  images decode into cb_stream_image. cb_stream_progress covers the initial
+  key/reader load before the player takes over (buffering is then the PlayerView's).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/cb_stream_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:auto_show="false"
+        app:buffered_color="@color/player_scrubber_buffered"
+        app:controller_layout_id="@layout/exo_media_viewer_controller"
+        app:played_color="@color/md_theme_primary"
+        app:resize_mode="fit"
+        app:scrubber_color="@color/md_theme_primary"
+        app:unplayed_color="@color/player_scrubber_unplayed"
+        app:show_buffering="when_playing"
+        app:shutter_background_color="@android:color/black"
+        app:surface_type="texture_view" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/cb_stream_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <!-- Press and hold the video: "2× ▸▸" while the finger is down
+         (HoldToSpeedUp). The controller is hidden for the hold.
+         Non-clickable and hidden from accessibility, like the seek
+         badges. -->
+    <TextView
+        android:id="@+id/cb_stream_hold_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="48dp"
+        android:background="@drawable/bg_seek_feedback"
+        android:drawableEnd="@drawable/fast_forward_18"
+        android:drawablePadding="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/cb_stream_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/progress_indicator" />
+
+</FrameLayout>

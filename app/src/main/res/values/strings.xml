@@ -1,0 +1,1551 @@
+<resources>
+    <string name="action_mode_selected">%d selected</string>
+    <string name="app_lock">Unlock to use DwnRace</string>
+    <string name="app_name">DwnRace</string>
+    <string name="app_unlock">Unlock</string>
+    <string name="archive_banner_action">View archived tabs</string>
+    <string name="browser_bookmark_added">Bookmark Saved!</string>
+    <!-- Action-row bookmark star: short labels + toast copy. The star toggles
+         in place; the toast's Edit/Undo mirror the mockup's confirmation. -->
+    <string name="browser_menu_bookmark_short">Bookmark</string>
+    <string name="browser_menu_bookmark_saved_short">Saved</string>
+    <string name="browser_bookmark_saved_toast">Saved to bookmarks</string>
+    <string name="browser_bookmark_removed">Removed bookmark</string>
+    <string name="undo">Undo</string>
+    <!-- Popup list group labels (This page · Library) — anchor the reorganised
+         list after the bookmark row moved up to the action-row star. -->
+    <string name="popup_group_this_page">This page</string>
+    <!-- Short labels for the page-actions icon row (row 2 of the quick-row).
+         The full names ride along as contentDescription for TalkBack/tooltip;
+         these compact forms are what shows under the icon. -->
+    <string name="browser_menu_find_short">Find</string>
+    <string name="browser_menu_desktop_short">Desktop</string>
+    <string name="browser_menu_save_short">Save</string>
+    <string name="browser_cache_cleared">Browsing data cleared</string>
+    <string name="browser_desktop">Desktop site</string>
+    <string name="browser_enter_url">Search or Type URL</string>
+    <string name="browser_error_image_title">Connection Lost</string>
+    <!-- Headline of the error pages where Firedown refused the page on purpose (HTTPS-only, a blocked port, an unsafe file type), shown over the elephant picture instead of "The Fire is Gone". -->
+    <string name="errorpages_blocked_headline">DwnRace stopped this page</string>
+    <string name="browser_find_in_page">Find in page</string>
+    <string name="browser_menu_back">Back</string>
+    <string name="browser_menu_bookmark_this_page_2">Bookmark page</string>
+    <string name="browser_menu_desktop_site">Desktop site</string>
+    <string name="browser_menu_edit_bookmark">Edit bookmark</string>
+    <string name="bookmark_delete_action">Delete bookmark</string>
+    <string name="bookmark_action_open">Open in browser</string>
+    <string name="bookmark_url_invalid">Enter a valid URL</string>
+    <string name="browser_menu_find_in_page">Find in page</string>
+    <string name="browser_menu_save_snapshot">Save snapshot</string>
+    <string name="browser_snapshot_saving">Saving snapshot…</string>
+    <string name="browser_snapshot_saved">Snapshot saved</string>
+    <string name="browser_snapshot_unsupported">This page can\'t be saved as a snapshot</string>
+    <string name="browser_menu_forward">Forward</string>
+    <string name="browser_menu_refresh">Refresh</string>
+    <string name="browser_menu_settings">Settings</string>
+    <string name="browser_menu_share">Share</string>
+    <string name="browser_menu_stop">Stop</string>
+    <string name="browser_tabs_empty">No open tabs</string>
+    <string name="browser_tabs_empty_archive">No recently closed tabs.</string>
+    <string name="cancel">Cancel</string>
+    <string name="capture_empty_message">No media available for downloading.</string>
+    <string name="capture_empty_subtext">Some videos appear only after you press play.</string>
+    <string name="capture_drm_title">A video on this page uses DRM</string>
+    <string name="capture_drm_body">It can\'t be downloaded</string>
+    <string name="capture_scanning">Checking for media…</string>
+    <string name="capture_help_menu">Capture help</string>
+    <!-- Copy/Share the captured resource's URL (issue #302) — the variant
+         sheet's overflow. Only for captures whose URL is self-contained (see
+         findCopyableUrl); the copy toast shows below Android 13 only (13+
+         draws its own clipboard confirmation). -->
+    <string name="capture_copy_url">Copy URL</string>
+    <plurals name="capture_urls_copied">
+        <item quantity="one">URL copied</item>
+        <item quantity="other">%d URLs copied</item>
+    </plurals>
+    <string name="capture_show_variants">Select quality</string>
+    <!-- Captured sheet: the fold row that holds earlier pages' captures, the
+         per-capture download status, and the batch card. -->
+    <string name="capture_earlier_in_tab">Earlier in this tab</string>
+    <!-- A tile's title when the capture's own name is a filename
+         ("src", "master.m3u8", a hash): the site it came from. -->
+    <string name="capture_video_on_site">Video on %1$s</string>
+    <string name="capture_audio_on_site">Audio on %1$s</string>
+    <string name="capture_status_saved">Saved</string>
+    <string name="capture_status_failed">Couldn\'t download</string>
+    <string name="capture_status_downloading">Downloading · %1$d%%</string>
+    <!-- A size computed from bitrate x duration, not stated by the source. -->
+    <string name="capture_size_estimate" translatable="false">~%1$s</string>
+    <string name="capture_batch_saved">Saved %1$d of %2$d</string>
+    <plurals name="capture_batch_downloading">
+        <item quantity="one">%d downloading</item>
+        <item quantity="other">%d downloading</item>
+    </plurals>
+    <plurals name="capture_batch_pending">
+        <item quantity="one">%d pending</item>
+        <item quantity="other">%d pending</item>
+    </plurals>
+    <plurals name="capture_batch_failed">
+        <item quantity="one">%d failed</item>
+        <item quantity="other">%d failed</item>
+    </plurals>
+    <string name="cert_connection_exception">Security Exception</string>
+    <string name="cert_connection_insecure">Connection is Not Secure</string>
+    <string name="cert_connection_secure">Connection is Secure</string>
+    <string name="cert_no_certificate">No Certificate</string>
+    <string name="cert_no_certificate_detail">The connection was never established, so the site did not present a certificate.</string>
+    <string name="cert_copied">Certificate copied to clipboard</string>
+    <string name="cert_copy_pem">Copy Certificate (PEM)</string>
+    <string name="cert_days_remaining">%d days remaining</string>
+    <string name="cert_expired">Expired</string>
+    <string name="cert_label_cn">Common Name</string>
+    <string name="cert_label_country">Country</string>
+    <string name="cert_label_mixed_content">Mixed Content</string>
+    <string name="cert_label_org">Organization</string>
+    <string name="cert_label_ou">Org Unit</string>
+    <string name="cert_label_public_key">Public Key</string>
+    <string name="cert_label_serial">Serial Number</string>
+    <string name="cert_label_sha1">SHA-1</string>
+    <string name="cert_label_sha256">SHA-256</string>
+    <string name="cert_label_sig_algorithm">Signature Alg</string>
+    <string name="cert_label_status">Status</string>
+    <string name="cert_label_valid_from">Issued</string>
+    <string name="cert_label_valid_to">Expires</string>
+    <string name="cert_label_version">Version</string>
+    <string name="cert_not_yet_valid">Not yet valid</string>
+    <string name="cert_section_fingerprints">Fingerprints</string>
+    <string name="cert_section_issuer">Issued By</string>
+    <string name="cert_section_sans">Subject Alt Names (%d)</string>
+    <string name="cert_section_subject">Subject</string>
+    <string name="cert_section_technical">Technical Details</string>
+    <string name="cert_section_validity">Validity Period</string>
+    <string name="clipboard">Copied to clipboard</string>
+    <!-- Label on the empty-autocomplete clipboard card, shown above the
+         actual clipboard content (which sits on the line below). -->
+    <string name="clipboard_from">From clipboard</string>
+    <string name="clipboard_delete">Remove suggestion from clipboard?</string>
+    <string name="close_tab">Close tab</string>
+<string name="close_tabs_after_one_day">After one day</string>
+    <string name="close_tabs_after_one_day_summary">Close after one day</string>
+    <string name="close_tabs_after_one_month">After one month</string>
+    <string name="close_tabs_after_one_month_summary">Close after one month</string>
+    <string name="close_tabs_after_one_week">After one week</string>
+    <string name="close_tabs_after_one_week_summary">Close after one week</string>
+    <string name="close_tabs_manually">Never</string>
+    <string name="close_tabs_manually_summary">Close manually</string>
+    <string name="compress">Compress</string>
+    <string name="media_tools">Media tools</string>
+<string name="connection_secure">Connection is secure</string>
+    <string name="delete">Delete</string>
+    <string name="delete_all_bookmarks">This will delete all your bookmarks data.</string>
+    <string name="delete_all_browsing">Signs you out of websites and removes offline content.</string>
+    <string name="delete_all_downloads">Are you sure you want to delete the file(s)?</string>
+    <string name="delete_all_tabs">This will delete all your closed tabs data.</string>
+    <string name="delete_bookmarks">Delete Bookmarks</string>
+    <string name="delete_browsing">Clear Data</string>
+    <string name="delete_browsing_data_on_quit_action">Quit</string>
+    <string name="delete_browsing_data_quit_off">Off</string>
+    <string name="delete_browsing_data_quit_on">On</string>
+    <string name="delete_downloads">Delete Downloads</string>
+    <string name="delete_history_all_time">All time</string>
+    <string name="delete_history_last_15_minutes">Last 15 minutes</string>
+    <string name="delete_history_last_24_hours">Last 24 hours</string>
+    <string name="delete_history_last_hour">Last hour</string>
+    <string name="delete_history_prompt_message">Permanently removes history from the selected period.</string>
+    <string name="delete_history_prompt_title">Time range to delete</string>
+    <string name="delete_partial_tabs">This will delete your closed tabs data.</string>
+    <string name="delete_password">Delete Password</string>
+    <string name="delete_password_description">Are you sure you want to delete this password?</string>
+    <string name="delete_tabs_archive">Delete Closed Tabs</string>
+    <string name="details">Details</string>
+    <string name="details_description">Description</string>
+    <string name="details_duration">Duration</string>
+    <string name="details_modified">Last modified</string>
+    <string name="details_name">Name</string>
+    <string name="details_origin">Origin</string>
+    <string name="details_path">Path</string>
+    <string name="details_size">Size</string>
+    <string name="details_url">URL</string>
+    <string name="details_language">Language</string>
+    <string name="details_resolution">Resolution</string>
+    <string name="download">Download</string>
+    <string name="download_finished_meta">%1$s · %2$s</string>
+    <!-- Trailing-action label on the home recent-downloads card. Kept
+         short so it fits next to the section title on narrow phones
+         even in longer Romance / Slavic locales. -->
+    <!-- Subtitle on the home Downloads card. Combines the file-count
+         plural with a readable byte size — '150 files saved · 2.4 GB'.
+         %1$s is the plural (home_downloads_file_count), %2$s is the
+         size string (Utils.readableFileSize). -->
+    <string name="download_finished">Download finished</string>
+    <!-- Shown on a download row during the post-download mux/finishing pass
+         (e.g. YouTube/SABR), in place of a frozen progress percent. -->
+    <string name="download_finishing">Finishing…</string>
+    <string name="download_ongoing_notification">DwnRace</string>
+    <string name="download_quality">Download quality</string>
+    <string name="download_queued">Pending…</string>
+    <string name="download_rename_error">The file name is already in use.</string>
+    <string name="download_saved_to_vault">Saved to Vault</string>
+    <string name="download_saving_audio">Extracting Audio, please wait…</string>
+    <string name="download_saving_compress">Compressing, please wait…</string>
+    <string name="download_saving_extract">Extracting, please wait…</string>
+    <string name="download_saving_frame">Saving frame, please wait…</string>
+    <string name="download_saving_gif">Creating GIF, please wait…</string>
+    <!-- The task service's notification (TaskManager): what is happening as
+         the title, the file under it, like the other ongoing notifications.
+         The in-app "…, please wait" strings above read oddly in the shade. -->
+    <string name="task_notification_gif">Creating GIF</string>
+    <string name="task_notification_audio">Extracting audio</string>
+    <string name="task_notification_frame">Saving frame</string>
+    <string name="task_notification_compress">Compressing files</string>
+    <string name="task_notification_extract">Extracting archive</string>
+    <string name="task_notification_lock">Moving to Safe Folder</string>
+    <string name="task_notification_unlock">Moving out of Safe Folder</string>
+    <!-- Shown once, when a task starts while the app's notifications are off;
+         its action opens the system notification settings for the app. -->
+    <string name="task_notifications_off">Turn on notifications to follow progress in the background</string>
+    <!-- Settings → General → Notifications: a door to the system settings,
+         its summary the live state. -->
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="settings_notifications_on">On</string>
+    <string name="settings_notifications_off">Off. Progress and finished downloads only show in the app</string>
+    <string name="downloading">Downloading…</string>
+    <!-- Section header on the downloads list pinned at the top whenever
+         there's at least one in-flight (PROGRESS/QUEUED) download. -->
+    <string name="downloads_active_header">Downloading</string>
+    <string name="edit">Edit</string>
+    <string name="empty_learn_more">Learn more</string>
+    <string name="restore_downloads_button">Restore previous downloads</string>
+    <string name="restore_downloads_settings_summary">Recover your download list after reinstalling the app</string>
+    <string name="settings_storage_summary">How much your downloads use, by type, and what can be freed</string>
+    <string name="restore_downloads_message">Your files may still be in Download/DwnRace. Choose that folder to restore the list.</string>
+    <string name="restore_downloads_choose">Choose folder</string>
+    <string name="restore_downloads_progress">Restoring downloads…</string>
+    <string name="restore_downloads_done">Restored downloads: %1$d</string>
+    <string name="restore_downloads_none">No backup found in this folder</string>
+    <string name="restore_downloads_wrong_device">This backup belongs to a different device</string>
+    <!-- Bookmark sync (docs/BOOKMARKS_SYNC.md) -->
+    <string name="sync_banner_title">Sync your bookmarks</string>
+    <string name="sync_banner_subtitle">End-to-end encrypted. No account, no email.</string>
+    <string name="sync_banner_action">Turn on sync</string>
+    <!-- Downloads list announce banner for the folder backup (same adapter/layout as
+         the bookmarks one above, different copy). One-time, dismissible. -->
+    <string name="cloud_banner_title">Back up your downloads</string>
+    <string name="cloud_banner_subtitle">Encrypted, to any folder: Google Drive, Dropbox, an SD card.</string>
+    <string name="settings_sync_title">Sync bookmarks</string>
+    <!-- Backup settings entry — one recovery code covering bookmark sync and the
+         encrypted download backup in a folder the user chooses. -->
+    <string name="settings_account_title">Backup</string>
+    <string name="settings_account_summary">Encrypted download backup in a folder you choose, and bookmark sync. One recovery code</string>
+    <!-- The recovery code unlocks BOTH bookmarks and backups. -->
+    <string name="settings_sync_show_code_shared_summary">The one key for your bookmarks and backups</string>
+    <string name="settings_sync_switch_summary">Off. Bookmarks stay on this device</string>
+    <string name="settings_sync_never_synced">On. Not synced yet</string>
+    <string name="settings_sync_last_synced">On. Last synced %1$s</string>
+    <string name="settings_sync_restore_action">Restore</string>
+    <!-- Disabled-row summary shown on Bookmarks + Downloads backup until a key exists. -->
+    <string name="settings_sync_needs_key">Create or enter a recovery code first</string>
+    <string name="settings_sync_link_title">I have a recovery code</string>
+    <string name="settings_sync_link_summary">Use another device\'s code, then choose its backup folder</string>
+    <string name="settings_sync_link_dialog_title">Enter your recovery code</string>
+    <string name="settings_sync_link_dialog_message">Paste the code from your other device. Its backups are readable here once this device also uses the same backup folder. Bookmark sync stays off.</string>
+    <string name="settings_sync_link_action">Restore</string>
+    <string name="settings_sync_link_ok">Code restored</string>
+    <string name="settings_sync_link_ok_choose_folder">Code restored. Now choose the same backup folder</string>
+    <string name="settings_sync_link_bad">That recovery code doesn\'t look right</string>
+    <string name="settings_sync_link_replace_summary">Switch to another device\'s code and its backup folder</string>
+    <string name="settings_sync_link_replace_title">Replace this device\'s recovery code?</string>
+    <string name="settings_sync_link_replace_message">This device will use the other device\'s key. The two share a backup only when they also use the same backup folder.\n\nNothing is deleted, but anything already backed up under this device\'s current code needs that code to be read. Save it first.</string>
+    <string name="settings_sync_link_replace_action">Continue</string>
+    <string name="settings_sync_code_show_qr">Show QR code</string>
+    <string name="settings_sync_code_hide_qr">Hide QR code</string>
+    <string name="settings_sync_code_qr_desc">Recovery code as a QR code</string>
+    <string name="settings_sync_code_qr_hint">Scan this from your other device, then choose the same backup folder there.</string>
+    <string name="settings_sync_link_scan">Scan</string>
+    <string name="settings_sync_scan_title">Scan recovery code</string>
+    <string name="settings_sync_scan_bad">That QR code isn\'t a recovery code</string>
+    <string name="settings_sync_code_hint">Recovery code</string>
+    <string name="settings_sync_code_warning">The only key to your bookmarks and your downloads backup. Save it in your password manager. It can\'t be recovered if lost.</string>
+    <string name="settings_sync_code_saved_check">I\'ve saved my recovery code</string>
+    <string name="settings_sync_code_created_title">Save your recovery code</string>
+    <string name="settings_sync_show_code_title">Show recovery code</string>
+    <string name="settings_sync_code_copy">Copy</string>
+    <string name="settings_sync_code_save_file">Save to file</string>
+    <string name="settings_sync_code_done">Done</string>
+    <string name="settings_sync_export_title">Save recovery code to file</string>
+    <!-- DELIBERATELY UNTRANSLATED (English-only, falls back from every
+         locale): it is the default FILE NAME handed to the SAF picker, not
+         UI text. Keeping it ASCII keeps the file recognisable across
+         devices and safe on any filesystem the user exports to. A
+         translation audit finding this "missing" should leave it alone. -->
+    <string name="settings_sync_export_file_name">dwnrace-recovery-code.txt</string>
+    <!-- Point-of-action caveat shown before the file picker. -->
+    <string name="settings_sync_export_caveat_message">This file is not encrypted. Move the code to your password manager, then delete the file.</string>
+    <string name="settings_sync_export_continue">Continue</string>
+    <!-- %1$s is the grouped recovery code. -->
+    <string name="settings_sync_export_file_body">DwnRace recovery code\n\n%1$s\n\nThe only key to your bookmarks and your downloads backup. It can\'t be recovered if lost.\n\nThis file is not encrypted. Move the code to your password manager and delete it.</string>
+    <string name="settings_sync_export_done">Recovery code saved</string>
+    <string name="settings_sync_export_failed">Couldn\'t save the file</string>
+    <string name="settings_sync_code_copied">Recovery code copied</string>
+    <string name="settings_sync_code_unavailable">Recovery code unavailable</string>
+    <string name="settings_sync_now_failed">Couldn\'t sync bookmarks. Check your connection and try again</string>
+    <string name="settings_sync_auth_subtitle">Verify it\'s you to reveal the recovery code</string>
+    <!-- Sync settings section headers. -->
+    <string name="settings_sync_cat_code">Recovery code</string>
+    <!-- "How sync & encryption work" — a LINK row to the website page, opened
+         in a Firedown tab. The offline nine-question FAQ screen it used to open
+         was retired (see CLAUDE.md, Cloud IA): the two facts that must be
+         readable offline live at their points of action (the reveal dialog's
+         "only key" warning; the Safe Folder snackbar), the rest is website
+         copy — one page kept current instead of 17 translated string sets. -->
+    <string name="settings_sync_help_title">How sync &amp; encryption work</string>
+    <string name="settings_sync_help_url" translatable="false">https://github.com/RaceAnime/dwnrace#privacy-and-security</string>
+    <string name="settings_sync_help_url_display" translatable="false">github.com/RaceAnime/dwnrace</string>
+    <string name="settings_sync_delete_title">Delete bookmarks from server</string>
+    <string name="settings_sync_delete_message">Permanently erases your bookmarks from the server and turns off sync. The copies on this device are kept. Other devices can no longer restore.</string>
+    <string name="settings_sync_delete_action">Delete</string>
+    <string name="settings_sync_delete_started">Deleting your data from the server…</string>
+    <string name="settings_sync_delete_done">Your data was deleted from the server</string>
+    <string name="settings_sync_delete_failed">Couldn\'t delete. Check your connection and try again</string>
+
+    <!-- Backup (downloads encrypted into a folder the user picks — Google Drive,
+         Dropbox, an SD card…). A SEPARATE feature from the local "Safe Folder";
+         copy must never call this "vault". The cloud_* / settings_cloud_* key
+         names are historical (the hosted service this replaced). -->
+    <string name="settings_cloud_backup_title">Backup</string>
+    <plurals name="settings_cloud_backup_file_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <string name="settings_cloud_backup_active">Transfer in progress…</string>
+    <string name="cloud_backup_header_encrypted">encrypted end-to-end</string>
+    <!-- Content description for the small cloud badge on a Downloads row that's backed up. -->
+    <string name="cloud_backed_up_desc">Backed up</string>
+    <string name="cloud_status_empty_title">Nothing backed up yet</string>
+    <!-- The Backup screen's status card while no backup is set up (the Signal
+         shape: a title, one line, one button). The button creates the
+         recovery code and goes straight on to choosing where to back up. -->
+    <string name="backup_hero_setup_title">Back up your downloads</string>
+    <string name="backup_hero_setup_body">Encrypted on this phone, then saved where you choose.</string>
+    <string name="backup_hero_setup_cta">Set up backup</string>
+    <!-- The status card's title once files are backed up: %1$s is a size, "854 MB". -->
+    <string name="backup_hero_size">%1$s backed up</string>
+    <string name="cloud_status_empty_body">Back up a finished download from its ⋮ menu.</string>
+    <string name="settings_cloud_backup_files_summary">View and restore what you\'ve backed up</string>
+
+    <string name="settings_cloud_backup_code_unavailable">Recovery code unavailable</string>
+    <string name="settings_cloud_backup_delete_title">Delete backed-up files</string>
+    <string name="settings_cloud_delete_title">Delete backup data</string>
+    <string name="settings_cloud_delete_summary">Bookmarks or backed-up files, permanently</string>
+    <string name="settings_cloud_backup_delete_message">Permanently erases every backed-up file from your backup folder. The downloads on this device are kept.</string>
+    <string name="settings_cloud_backup_delete_action">Delete</string>
+    <string name="settings_cloud_backup_delete_started">Deleting your backup from the folder…</string>
+    <string name="settings_cloud_backup_delete_done">Your backup was deleted</string>
+    <string name="settings_cloud_backup_delete_failed">Couldn\'t delete. Check that the folder is reachable and try again</string>
+    <!-- The "Back up" download action + its first-run setup and result. -->
+    <string name="cloud_backup_action">Back up</string>
+    <string name="folder_backup_provider_phone">this phone</string>
+    <string name="folder_backup_provider_sd">the SD card</string>
+    <string name="folder_backup_provider_downloads">Downloads</string>
+    <string name="folder_backup_lost_notif_title">Backup folder unreachable</string>
+    <string name="folder_backup_lost_notif_text">DwnRace can\'t reach %1$s. Open Backup to choose the folder again.</string>
+    <string name="folder_backup_lost_notif_text_noname">DwnRace can\'t reach your backup folder. Open Backup to choose it again.</string>
+    <string name="folder_backup_hero_title">DwnRace Backup</string>
+    <string name="folder_backup_hero_on">On %1$s</string>
+    <string name="folder_backup_lost_title">Can\'t reach your backup folder</string>
+    <string name="folder_backup_lost_body">The folder may have been moved, deleted or signed out. Choose it again to keep backing up. Nothing on this phone is affected.</string>
+    <string name="folder_backup_choose_cta">Choose backup folder</string>
+    <string name="folder_backup_pick_title">Where to back up</string>
+    <string name="folder_backup_pick_unavailable">No folder picker is available on this phone</string>
+    <string name="folder_backup_row_title">Backup folder</string>
+    <!-- Provider › the picked folder's own name ("Google Drive › Backups"); the
+         separator is typographic, not a word, so the base copy serves every
+         locale (FolderStore.locationLabel). -->
+    <string name="folder_backup_location" translatable="false">%1$s › %2$s</string>
+    <string name="folder_backup_change_title">Change the backup folder?</string>
+    <string name="folder_backup_change_message">New backups go to the folder you pick next. What\'s already in %1$s stays there and won\'t show in Backups until you choose that folder again. To bring it along, restore it to this phone first.</string>
+    <string name="folder_backup_change_confirm">Choose folder</string>
+    <string name="folder_backup_place_volume_sub">In the picker, tap ☰ and choose %1$s</string>
+    <string name="folder_backup_place_removable_sub">The picker opens right on it</string>
+    <string name="folder_backup_place_cloud">Cloud storage</string>
+    <string name="folder_backup_place_cloud_sub">Google Drive, Nextcloud and more</string>
+    <string name="folder_backup_place_other">Somewhere else</string>
+    <string name="folder_backup_place_other_sub">Any other folder</string>
+    <string name="folder_backup_place_signin">Not there? Sign in to the app first.</string>
+    <string name="folder_backup_guide_title">Find your cloud app</string>
+    <string name="folder_backup_guide_body">Tap ☰, pick your app, then a folder.</string>
+    <string name="folder_backup_guide_open">Open the picker</string>
+    <string name="folder_backup_guide_app_drive" translatable="false">Google Drive</string>
+    <string name="folder_backup_guide_app_nextcloud" translatable="false">Nextcloud</string>
+    <!-- WebDAV: a server the user signs in to, the third kind of place
+         (WebDavConnectFragment, canvas boards 5-8). -->
+    <string name="folder_backup_place_webdav">WebDAV server</string>
+    <string name="folder_backup_place_webdav_sub">Nextcloud, ownCloud or a NAS</string>
+    <string name="webdav_intro">Sign in to the server that will keep your backups. DwnRace makes a “DwnRace Backup” folder there.</string>
+    <string name="webdav_address">Server address</string>
+    <string name="webdav_address_help">The WebDAV address, or just the server name for Nextcloud and ownCloud.</string>
+    <string name="webdav_user">User name</string>
+    <string name="webdav_password">Password</string>
+    <string name="webdav_password_help">An app password works best. It stays on this phone.</string>
+    <string name="webdav_password_keep">Leave it empty to keep the saved password.</string>
+    <string name="webdav_encrypted_note">Backups are encrypted on this phone before they\'re sent. The server only ever stores scrambled data.</string>
+    <string name="webdav_connect">Connect</string>
+    <string name="webdav_connect_anyway">Connect anyway</string>
+    <string name="webdav_checking">Checking the server…</string>
+    <string name="webdav_checking_note">Signing in, then writing and deleting a test file in DwnRace Backup.</string>
+    <string name="webdav_insecure">This address isn\'t encrypted. Your backups still are, but your password travels in the open.</string>
+    <string name="webdav_error_auth">The server didn\'t accept this name and password.</string>
+    <string name="webdav_error_not_webdav">No WebDAV folder at this address. Use the WebDAV address your server shows in its settings.</string>
+    <string name="webdav_error_unreachable">Can\'t reach %1$s. Check the address and that this phone is online.</string>
+    <string name="webdav_error_read_only">Signed in, but %1$s can\'t write here. Backups need to create, write and delete files.</string>
+    <string name="webdav_error_full">The server is out of space. Free some up, then try again.</string>
+    <string name="webdav_error_bad_address">That isn\'t a server address.</string>
+    <string name="webdav_error_moved">This address forwards to %1$s. If that is your server, enter that address instead.</string>
+    <string name="webdav_trust_title">Trust this server?</string>
+    <string name="webdav_trust_message">%1$s uses a certificate this phone doesn\'t recognise. Home servers often make their own. Trust it only if this is your server and the fingerprint matches the one it shows.</string>
+    <string name="webdav_trust_fingerprint">SHA-256 fingerprint</string>
+    <string name="webdav_trust_note">If it ever changes, backups stop until you check it again.</string>
+    <string name="webdav_trust_confirm">Trust</string>
+    <!-- The Backup folder row's summary for a server: the host, then the
+         protocol name, which no locale translates. -->
+    <string name="webdav_folder_row" translatable="false">%1$s · WebDAV</string>
+    <string name="webdav_reconnect_cta">Reconnect</string>
+    <string name="webdav_lost_title">Can\'t reach your backup server</string>
+    <string name="webdav_lost_body">It may be offline, or its password or certificate changed. Reconnect to keep backing up. Nothing on this phone is affected.</string>
+    <string name="webdav_lost_notif_title">Backup server unreachable</string>
+    <string name="webdav_lost_notif_text">DwnRace can\'t reach %1$s. Open Backup to reconnect.</string>
+    <string name="webdav_state_lost">Server unreachable</string>
+    <string name="webdav_transfer_lost">Can\'t reach the backup server. Reconnect in Backup</string>
+    <string name="backup_state_full">Storage full</string>
+    <string name="backup_transfer_full">The backup storage is full. Free up space there, then try again</string>
+    <!-- S3: a bucket the user brings keys for, the fourth kind of place
+         (S3ConnectFragment). The folder row names the bucket, then the
+         protocol and the provider, which no locale translates. -->
+    <string name="folder_backup_place_s3">S3 storage</string>
+    <string name="folder_backup_place_s3_sub">Backblaze B2, Cloudflare R2 or MinIO</string>
+    <string name="s3_intro">Back up to a bucket on any storage that speaks S3. DwnRace makes a “DwnRace Backup” folder in it.</string>
+    <string name="s3_endpoint">Endpoint</string>
+    <string name="s3_endpoint_help">The S3 endpoint your provider shows, like s3.us-west-004.backblazeb2.com.</string>
+    <string name="s3_bucket">Bucket</string>
+    <string name="s3_key_id">Access key ID</string>
+    <string name="s3_secret">Secret access key</string>
+    <string name="s3_secret_help">Use a key limited to this bucket. It stays on this phone.</string>
+    <string name="s3_secret_keep">Leave it empty to keep the saved key.</string>
+    <string name="s3_more_options">More options</string>
+    <string name="s3_prefix">Folder in the bucket (optional)</string>
+    <string name="s3_region">Region (optional)</string>
+    <string name="s3_region_help">Leave it empty to detect it.</string>
+    <string name="s3_addressing">Addressing</string>
+    <string name="s3_addressing_auto">Detect automatically</string>
+    <string name="s3_addressing_path">Path-style</string>
+    <string name="s3_addressing_virtual">Virtual-hosted</string>
+    <string name="s3_encrypted_note">Backups are encrypted on this phone before they\'re sent. The bucket only ever holds scrambled data.</string>
+    <string name="s3_checking">Checking the bucket…</string>
+    <string name="s3_checking_note">Signing in, then writing, reading and deleting a test file in the bucket.</string>
+    <string name="s3_insecure">This address isn\'t encrypted. Your backups still are and your secret key is never sent, but others on the network can see the requests.</string>
+    <string name="s3_error_bad_address">That isn\'t an endpoint address.</string>
+    <string name="s3_error_not_s3">This address doesn\'t answer as S3 storage. Use the S3 endpoint your provider shows.</string>
+    <string name="s3_error_auth">The storage didn\'t accept this key ID and secret.</string>
+    <string name="s3_error_no_bucket">No bucket by this name at this endpoint.</string>
+    <string name="s3_error_denied">This key can\'t back up to %1$s. It needs to list, read, write and delete there.</string>
+    <string name="s3_error_region">This bucket is in another region. Enter the region your provider shows.</string>
+    <string name="s3_error_full">This storage is out of space. Free some up, then try again.</string>
+    <string name="s3_lost_title">Can\'t reach your bucket</string>
+    <string name="s3_lost_body">It may be offline, or its keys or permissions changed. Reconnect to keep backing up. Nothing on this phone is affected.</string>
+    <string name="s3_folder_row" translatable="false">%1$s · S3 · %2$s</string>
+    <string name="folder_backup_checking">Checking the folder…</string>
+    <string name="folder_backup_unwritable_title">Can\'t back up here</string>
+    <string name="folder_backup_unwritable_message">DwnRace couldn\'t save and remove a test file in %1$s, so backups would fail there. Choose another folder.</string>
+    <string name="folder_backup_guard_title">That\'s your downloads folder</string>
+    <string name="folder_backup_guard_message">DwnRace already keeps your downloads in %1$s. A backup there is lost with the phone. Choose a folder on a cloud app or an SD card instead.</string>
+    <string name="folder_backup_guard_choose_other">Choose another</string>
+    <string name="folder_backup_guard_use_anyway">Use it anyway</string>
+    <string name="folder_backup_rechoose_cta">Choose the folder again</string>
+    <string name="folder_backup_folder_set">Backup folder: %1$s</string>
+    <string name="folder_backup_header_on">DwnRace Backup on %1$s</string>
+    <string name="cloud_backup_action_to">Back up to %1$s</string>
+    <string name="folder_backup_setup_action">Set up backup</string>
+    <string name="folder_backup_state_lost">Folder unreachable</string>
+    <string name="folder_backup_state_not_set_up">Not set up</string>
+    <string name="folder_backup_transfer_lost">Can\'t reach the backup folder. Choose it again in Backup</string>
+    <string name="folder_backup_transfer_not_set_up">Backup isn\'t set up yet. Finish the setup in Backup</string>
+    <string name="folder_backup_state_file">File unreadable</string>
+    <string name="folder_backup_transfer_file">Couldn\'t read the file. It may have been deleted or moved</string>
+    <string name="folder_backup_state_write">Write failed</string>
+    <string name="folder_backup_transfer_write">Couldn\'t write to the backup folder. Check its free space and try again</string>
+    <string name="folder_backup_failed_notif_title">Couldn\'t back up %1$s</string>
+    <string name="folder_backup_failed_notif_title_noname">Couldn\'t back up a file</string>
+    <string name="folder_backup_choose_first">Choose a backup folder first</string>
+    <string name="cloud_backup_setup_title">Set up backup</string>
+    <string name="cloud_backup_setup_message">Downloads are encrypted before they are copied to a folder you choose on Google Drive, Dropbox, an SD card or another place that outlives this phone. You get a recovery code, the only key, shared with bookmark sync. It can\'t be recovered if lost.</string>
+    <string name="cloud_backup_setup_create">Create key</string>
+    <string name="cloud_backup_started">Backing up…</string>
+    <string name="cloud_backup_none_eligible">Select finished files to back up</string>
+    <string name="cloud_backup_safe_excluded">Safe Folder files stay on this device and can\'t be backed up</string>
+    <string name="cloud_backup_failed">Couldn\'t back up this file. Try again</string>
+    <string name="cloud_backup_notification_title">Backing up</string>
+    <!-- Backups list (backed-up files) + per-item restore/remove. -->
+    <string name="cloud_backup_files_title">Backups</string>
+    <string name="cloud_backup_list_empty">No backups yet</string>
+    <string name="cloud_backup_list_error">Couldn\'t read your backup folder</string>
+    <string name="cloud_backup_item_restore">Restore to Downloads</string>
+    <string name="cloud_backup_item_remove">Remove from backup</string>
+    <string name="cloud_backup_remove_done">Removed from backup</string>
+    <string name="cloud_backup_remove_failed">Couldn\'t remove. Check that the folder is reachable and try again</string>
+    <string name="cloud_restore_started">Restoring from backup…</string>
+    <string name="cloud_restore_done">Restored to Downloads</string>
+    <string name="cloud_restore_already_present">Already in your downloads</string>
+    <string name="cloud_restore_failed">Couldn\'t restore. Check that the backup folder is reachable and try again</string>
+    <string name="cloud_restore_notification_title">Restoring from backup</string>
+    <string name="cloud_backup_transfer_uploading">Backing up…</string>
+    <string name="cloud_backup_transfer_failed">Backup failed</string>
+    <string name="cloud_backup_transfer_cancelled">Backup canceled</string>
+    <string name="cloud_backup_cancel_action">Cancel backup</string>
+    <string name="cloud_backup_view">View</string>
+    <string name="cloud_backup_delete_title">Remove from backup?</string>
+    <string name="cloud_backup_delete_message">Removes the selected files from your backup folder. Downloads on this device are kept.</string>
+    <string name="cloud_backup_only_copy">This is your only copy. It is no longer on this device.</string>
+    <plurals name="cloud_backup_delete_last_copies">
+        <item quantity="one">%d of the selected files is your only copy.</item>
+        <item quantity="other">%d of the selected files are your only copies.</item>
+    </plurals>
+    <plurals name="cloud_backup_delete_restoring">
+        <item quantity="one">%d of the selected files is being restored. Removing it will cancel that restore.</item>
+        <item quantity="other">%d of the selected files are being restored. Removing them will cancel those restores.</item>
+    </plurals>
+    <string name="settings_sync_sign_out_title">Turn off sync</string>
+    <string name="settings_sync_sign_out_message">Sync turns off and the recovery code is removed from this device. Your bookmarks stay. Save the code first if you want to sync again.</string>
+    <string name="settings_sync_sign_out_action">Turn off</string>
+    <string name="settings_sync_signed_out">Bookmark sync turned off</string>
+    <string name="delete_needs_grant">Storage access is needed to delete restored files</string>
+    <string name="delete_grant_action">Grant access</string>
+    <string name="empty_list">Your downloads will appear here.</string>
+    <string name="empty_list_bookmarks">Nothing bookmarked yet.\n\nUse “Bookmark page” from the ⋮ menu.</string>
+    <string name="empty_list_browser_history">Your browser history is empty.</string>
+    <string name="empty_list_history">Your downloads history is empty.</string>
+    <string name="empty_list_query">No results found</string>
+    <string name="empty_list_type">There\'s nothing here.</string>
+    <string name="empty_list_vault">Nothing here yet.\n\nUse “Move to Safe Folder” from a download\'s ⋮ menu.</string>
+    <string name="empty_media_help">Some media must be played before DwnRace can detect it.</string>
+    <string name="empty_media_help_title">Play the media before downloading</string>
+    <string name="empty_media_subtitle_help">Play the media, then check the Download button again.</string>
+<string name="error_check_internet_connection">Internet connection error.</string>
+    <string name="error_cipher">File encryption error</string>
+    <string name="error_external_storage">No external storage available</string>
+    <string name="error_file">Couldn\'t open file.</string>
+    <string name="error_file_exists">File already exists</string>
+    <string name="error_file_not_found">File not found</string>
+    <string name="error_file_type_unknown">No app installed to open this filetype</string>
+    <string name="error_general">Something went wrong!</string>
+    <string name="error_http_400">Bad Request</string>
+    <string name="error_http_401">Authorization Error</string>
+    <string name="error_http_403">Forbidden Error</string>
+    <string name="error_http_404">Resource Not Found</string>
+    <string name="error_http_408">Request Timed Out</string>
+    <string name="error_http_500">Internal Server Error</string>
+    <string name="error_http_502">Bad Gateway</string>
+    <string name="error_http_503">Service Unavailable</string>
+    <string name="error_io_exception">Connection Error</string>
+    <string name="error_malformed_url">Malformed URL</string>
+    <string name="error_needs_login">You must log in to continue</string>
+    <string name="error_system_timeout">Stopped by the system. Retry to resume.</string>
+    <string name="error_stream_refused">Link expired. Open the page again to download.</string>
+    <string name="error_youtube_unavailable">YouTube won\'t play this video here. It may be restricted or unavailable.</string>
+    <string name="error_private_tabs_closed">Private tabs were closed. Retry to download.</string>
+    <string name="error_no_space_left">No space left on device</string>
+    <string name="error_open_settings">Could not open system settings</string>
+    <string name="error_opening_file">Error opening file</string>
+    <string name="error_protocol">Protocol %s not supported</string>
+    <string name="contextmenu_snackbar_too_large">Too large to copy or share</string>
+    <string name="error_security">Master key not found</string>
+    <string name="error_security_io_exception">No matching key found for the ciphertext in the stream</string>
+    <string name="error_unknown">Unknown error occurred</string>
+    <string name="exit_fullscreen_with_back_button_short">Drag from top &amp; press back to exit</string>
+    <string name="extract">Extract</string>
+    <string name="extract_audio">Extract Audio</string>
+    <string name="save_frame">Save frame</string>
+    <string name="file_view">View</string>
+    <string name="fingerprint_protection">Enable Fingerprint Protection</string>
+    <string name="finish_origin">Finish</string>
+    <string name="gif_maker_create">Create GIF</string>
+    <string name="gif_maker_invalid_range">Pick a non-empty range first</string>
+    <string name="gif_maker_not_ready">Waiting for the video to load…</string>
+    <string name="gif_maker_span_with_max">%1$s, max %2$s</string>
+    <string name="gif_maker_speed_fast">Fast</string>
+    <string name="gif_maker_speed_label">Speed</string>
+    <string name="gif_maker_speed_medium">Medium</string>
+    <string name="gif_maker_speed_slow">Slow</string>
+    <string name="gif_maker_speed_very_fast">Very fast</string>
+    <string name="gif_maker_speed_very_slow">Very slow</string>
+    <string name="gif_maker_title">Create GIF</string>
+    <string name="if_preferences_security">Security</string>
+    <string name="incognito_home_title">Private Browsing</string>
+    <string name="incognito_home_warning">Private Browsing doesn\'t hide your activity from your network, employer, or the sites you visit.</string>
+    <string name="incognito_notification_channel">Private Browsing</string>
+    <string name="incognito_notification_channel_desc">Notification for open private tabs</string>
+    <string name="incognito_notification_close_action">Close all</string>
+    <string name="incognito_notification_tap_to_open">Tap to return to private browsing</string>
+    <string name="interval_minutes_ago">%1$d m</string>
+    <string name="interval_month">Last 30 days</string>
+    <string name="interval_now">Now</string>
+    <string name="interval_older">Older</string>
+    <string name="interval_today">Today</string>
+    <string name="interval_week">Last 7 days</string>
+    <string name="interval_yesterday">Yesterday</string>
+    <string name="library_bookmarks">Bookmarks</string>
+    <string name="library_history">History</string>
+    <string name="lock_biometric">Unlock using your biometric credentials</string>
+    <string name="lock_cipher">Move to Safe Folder</string>
+    <string name="lock_decipher">Move out of Safe Folder</string>
+    <string name="lock_empty">Biometric-locked storage, hidden from the gallery and other apps.\n\nUnlock with your biometric or screen lock.</string>
+    <string name="lock_enroll_accept">Set up now</string>
+    <string name="lock_enroll_cancel">Later</string>
+    <string name="lock_enroll_message">Set a screen lock (pattern, PIN or password) to protect your files.</string>
+    <string name="lock_enroll_title">Secure your files</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_vault_lock">Safe Folder locked</string>
+    <string name="login_host">Website URL</string>
+    <string name="make_gif">Create GIF</string>
+    <string name="media_type_apk">Apk</string>
+    <string name="media_type_audio">Audio</string>
+    <string name="media_type_file">File</string>
+    <string name="media_type_gif">Gif</string>
+    <string name="media_type_image">Image</string>
+    <string name="media_type_svg">Svg</string>
+    <string name="media_type_video">Video</string>
+    <string name="media_type_zip">Zip</string>
+    <string name="navigation_captured">Captured Content</string>
+    <string name="navigation_downloads">Downloads</string>
+    <string name="navigation_settings">Settings</string>
+    <string name="navigation_tabs_archive">Recently closed tabs</string>
+    <string name="navigation_vault">Safe Folder</string>
+    <string name="navigation_web_bookmarks">Bookmarks</string>
+    <string name="navigation_web_bookmarks_edit">Edit Bookmark</string>
+    <string name="bookmark_import">Import bookmarks</string>
+    <string name="bookmark_export">Export bookmarks</string>
+    <string name="bookmark_export_done">Exported %1$d bookmarks to Download/DwnRace/backup</string>
+    <string name="most_visited">Most visited</string>
+    <string name="most_visited_remove_title">Remove from most visited?</string>
+    <string name="most_visited_remove">Remove</string>
+    <string name="bookmark_import_done">Imported %1$d bookmarks</string>
+    <string name="bookmark_io_error">Couldn\'t read the bookmarks file</string>
+    <string name="navigation_web_history">History</string>
+    <string name="notifications_downloads_channel">Downloads</string>
+    <string name="notifications_media_channel">Media</string>
+    <string name="notifications_udpate_channel">Updates</string>
+    <string name="open">Open</string>
+    <string name="open_in_app_title_named">Open in %1$s?</string>
+    <string name="open_in_app_title_any">Open in another app?</string>
+    <string name="open_in_app_link_from">Link from %1$s</string>
+    <string name="open_in_app_stay">Stay in DwnRace</string>
+    <string name="open_in_app_blocked">Blocked this page from opening %1$s</string>
+    <string name="open_new_private_tab_2">New private tab</string>
+    <string name="open_new_tab_2">New tab</string>
+    <string name="open_origin">Open in New Tab</string>
+    <string name="open_with">Open with</string>
+    <string name="permission_global_phone">The app requires access to External Storage.</string>
+    <string name="permission_retry_phone">SETTINGS</string>
+    <string name="popular_list_thumbnail">Regenerate Thumbnail</string>
+    <string name="popup_clear_downloads">Clear content</string>
+    <string name="popup_downloads">Downloads</string>
+    <string name="popup_settings">Settings</string>
+    <string name="popup_tabs_archive">Recently closed tabs</string>
+    <string name="popup_tabs_close">Close all tabs</string>
+    <string name="popup_tabs_new">New tab</string>
+    <string name="popup_toggle">Toggle view</string>
+    <string name="protection_panel_etp_toggle_enabled_description_2">If something looks broken on this site, try turning it off.</string>
+    <string name="quick_settings_sheet_insecure_connection_2">Connection is not secure</string>
+    <string name="quick_settings_sheet_secure_connection_2">Connection is secure</string>
+    <!-- Safe Folder row (Downloads list header): the live-count PILL while vault
+         downloads run. Short on purpose — it sits in a 20dp trailing badge. -->
+    <plurals name="safe_folder_downloading">
+        <item quantity="one">%d downloading</item>
+        <item quantity="other">%d downloading</item>
+    </plurals>
+    <!-- The per-page "Blocked on this page" sheet (security sheet → the
+         count row): its one header line is blocked_ads_summary; with nothing
+         blocked the header hides and blocked_page_empty stands under the
+         shield alone. -->
+    <plurals name="blocked_ads_summary">
+        <item quantity="one">%d request blocked on this page</item>
+        <item quantity="other">%d requests blocked on this page</item>
+    </plurals>
+    <!-- The shield sheet's banner title while protection is on: the
+         page's blocked count. Blocker-neutral, so no add-on is named. -->
+    <plurals name="shield_blocked_title">
+        <item quantity="one">%d blocked on this page</item>
+        <item quantity="other">%d blocked on this page</item>
+    </plurals>
+    <string name="blocked_page_empty">Nothing blocked on this page yet</string>
+    <string name="quit_application">Quitting the application to apply changes…</string>
+    <string name="rename">Rename</string>
+    <string name="rename_file">Rename file</string>
+    <string name="request_storage">Let &lt;b&gt;%s&lt;/b&gt; keep its data on this phone?</string>
+    <string name="request_storage_access">Let &lt;b&gt;%1$s&lt;/b&gt; use its cookies on &lt;b&gt;%2$s&lt;/b&gt;?</string>
+    <string name="restart_origin">Restart</string>
+    <string name="save_file">Save file as</string>
+    <string name="save_file_name">File name</string>
+    <string name="save_dest_vault">Private vault · %s</string>
+    <string name="save_dest_downloads">Downloads/DwnRace · %s</string>
+    <string name="save_dest_size_format">%1$s · %2$s</string>
+<string name="search">Search</string>
+    <string name="search_clip">Fill link from clipboard</string>
+    <string name="search_for">Search for %s</string>
+    <string name="search_store">Search on the store</string>
+    <string name="security_ads">Ads</string>
+    <string name="security_blocked_in_this_page">Blocked on this page</string>
+    <string name="security_block_ads_trackers">Block ads and trackers</string>
+    <!-- Hero summary on the security sheet: scope caption under the big
+         combined block count, and the labels inside the ads / trackers
+         drill-in chips. -->
+    <!-- Caption under the hero block-count total on the security sheet —
+         spells out what the number counts. -->
+    <!-- Security sheet summary row label, follows the count: "7 blocked
+         on this page". -->
+    <!-- The shield sheet's ad blocker rows (one per blocker add-on). -->
+    <string name="shield_blocker_on">On</string>
+    <string name="shield_blocker_on_site_switch">On for this site · tap to change</string>
+    <string name="shield_blocker_off_site_switch">Off for this site · tap to change</string>
+    <string name="shield_blocker_off_site">Off for this site</string>
+    <string name="shield_blocker_not_private">Doesn\'t run in private tabs</string>
+    <string name="shield_blocker_allow">Allow</string>
+    <string name="shield_no_blocker_title">No ad blocker is on</string>
+    <string name="shield_no_blocker_summary">Ads load on this page</string>
+    <string name="shield_turn_on">Turn on</string>
+    <string name="shield_installing">Installing…</string>
+    <plurals name="shield_blockers_many">
+        <item quantity="one">%d ad blocker is on.</item>
+        <item quantity="other">%d ad blockers are on. One is usually enough; more can break sites.</item>
+    </plurals>
+    <string name="addons_update_review_notification_one">%1$s wants new permissions</string>
+    <string name="addons_update_review_notification_text">Its update waits for your OK. Tap to review it.</string>
+    <plurals name="addons_update_review_notification_many">
+        <item quantity="one">%d add-on update needs your OK</item>
+        <item quantity="other">%d add-on updates need your OK</item>
+    </plurals>
+    <string name="addons_reinstall_ublock_title">Reinstall uBlock Origin</string>
+    <string name="addons_reinstall_ublock_summary">The ad blocker DwnRace comes with. No download needed</string>
+    <string name="addon_detail_shield_title">Show behind the shield</string>
+    <string name="addon_detail_shield_summary">List it in the address bar\'s shield sheet and count it as an ad blocker</string>
+    <string name="select_all">Select all</string>
+    <string name="select_all_not">Deselect all</string>
+    <string name="separator">·</string>
+    <!-- Caption-count badge on a video row, e.g. "CC 52". %1$d = track count. -->
+    <string name="caption_count_badge">CC %1$d</string>
+    <!-- Section headers in the variant/download picker sheet. -->
+    <string name="quality_section_title">Quality</string>
+    <string name="captions_section_title">Captions</string>
+    <string name="audio_track_section_title">Audio track</string>
+    <!-- Inline marker on an auto-generated caption row in the picker. -->
+    <string name="caption_auto_label">auto-generated</string>
+    <!-- Inline marker on the original-language audio track row in the picker. -->
+    <string name="audio_track_original_label">Original</string>
+    <string name="settings_about">About</string>
+    <string name="settings_autofill_active">System autofill is active. Tap to change.</string>
+    <string name="settings_autofill_none_configured">No autofill service configured. Tap to set one up.</string>
+    <string name="settings_autofill_not_supported">Autofill is not available on this device.</string>
+    <string name="settings_autofill_service_summary">Uses your system autofill service. Tap to configure.</string>
+    <string name="settings_autofill_service_title">Passwords &amp; autofill</string>
+    <string name="settings_block_javascript_summary">Pages may load faster, but may also behave unexpectedly</string>
+    <string name="settings_block_javascript_title">Block JavaScript</string>
+    <string name="settings_block_app_redirects_summary">Blocks sites that redirect you to open or install their app</string>
+    <string name="settings_block_app_redirects_title">Block app redirects</string>
+    <string name="block_redirect_snackbar">App redirect blocked</string>
+    <string name="settings_clear_browsing">Clear browsing data</string>
+    <string name="settings_clear_browsing_dialog">Are you sure that you want to clear all the cookies and data for the site &lt;b&gt;%s&lt;/b&gt;? </string>
+    <string name="settings_clear_browsing_error">Failed to clear data for %s</string>
+    <string name="settings_clear_browsing_success">Data cleared for %s</string>
+    <string name="crash_sheet_title">Crash detected</string>
+    <string name="crash_sheet_report">Report</string>
+    <string name="crash_sheet_copy">Copy</string>
+    <string name="crash_sheet_dismiss">Dismiss</string>
+    <string name="crash_sheet_copied">Crash report copied to clipboard</string>
+    <string name="crash_sheet_open_failed">Couldn\'t open a browser. The report is on your clipboard. Paste it into a new GitHub issue.</string>
+    <string name="crash_sheet_send">Send report</string>
+    <string name="crash_sheet_sent">Report sent</string>
+    <string name="crash_sheet_send_failed">Couldn\'t send. Check your connection or use Copy / Report.</string>
+    <string name="crash_sheet_send_note">Sent anonymously to the DwnRace server. Only the report above, no identifiers.</string>
+    <string name="settings_clear_browsing_summary">Clear all saved cookies and site data</string>
+    <string name="settings_cookies">Cookies and Site Data</string>
+    <string name="settings_cookies_accept_first_party">Block 3rd-party cookies only</string>
+    <string name="settings_cookies_accept_non_tracking">Block 3rd-party tracking cookies only</string>
+    <string name="settings_cookies_accept_none">No thanks</string>
+    <string name="settings_cookies_accept_visited">Yes Please</string>
+    <string name="settings_cookies_isolate">Block cross-site cookies</string>
+    <string name="settings_dark_theme">Dark</string>
+    <string name="settings_delete_browsing">Delete browsing data</string>
+    <string name="settings_delete_browsing_data_browsing_history_title">Browsing history</string>
+    <string name="settings_delete_browsing_data_cached_files">Cached images and files</string>
+    <string name="settings_delete_browsing_data_cached_files_subtitle">Frees up storage space</string>
+    <string name="settings_delete_browsing_data_cookies_and_site_data">Cookies and site data</string>
+    <string name="settings_delete_browsing_data_cookies_subtitle">You’ll be logged out of most sites</string>
+    <string name="settings_delete_browsing_data_tabs_title_2">Open tabs</string>
+    <string name="settings_doh_provider_custom_dialog_error_https">URL must start with “https://”</string>
+    <string name="settings_doh_provider_custom_dialog_error_invalid">Invalid URL</string>
+    <string name="settings_doh_server">DNS Server</string>
+    <string name="settings_doh_server_cloudflare" translatable="false">Cloudflare</string>
+    <string name="settings_doh_server_custom" translatable="false">Custom</string>
+    <string name="settings_doh_server_error_provider">Please verify that is a valid provider or try again later</string>
+    <string name="settings_doh_server_mullvad" translatable="false">Mullvad</string>
+    <string name="settings_doh_server_off">Use system DNS resolver</string>
+    <string name="settings_doh_server_quad9" translatable="false">Quad9</string>
+    <string name="settings_doh_server_title">Use Provider</string>
+    <string name="settings_doh_server_working">It\'s working!</string>
+    <string name="settings_doh_summary">Prevents eavesdropping and manipulation of DNS data.</string>
+    <string name="settings_doh_title">DNS over HTTPS</string>
+<string name="settings_downloads">Downloads</string>
+    <string name="settings_downloads_free">Downloads &lt;small&gt;(%s)&lt;/small&gt;</string>
+    <string name="settings_downloads_path">Downloads Location</string>
+    <string name="settings_downloads_sdcard_free">SD Card &lt;small&gt;(%s)&lt;/small&gt;</string>
+    <string name="settings_downloads_sdcard_not_detected">SD Card &lt;small&gt;(Not detected)&lt;/small&gt;</string>
+    <string name="settings_enhanced_tracking_protection">Enhanced Tracking Protection</string>
+    <string name="settings_enhanced_tracking_protection_custom_description_2">Choose which trackers and scripts to block.</string>
+    <string name="settings_enhanced_tracking_protection_standard_default_1">Standard (default)</string>
+    <string name="settings_enhanced_tracking_protection_standard_description_5">Pages will load normally, but block fewer trackers.</string>
+    <string name="settings_enhanced_tracking_protection_strict">Strict</string>
+    <string name="settings_enhanced_tracking_protection_strict_description_4">Stronger protection and faster pages. Some sites may break.</string>
+    <string name="settings_enhanced_tracking_protection_custom">Custom</string>
+    <string name="settings_enhanced_tracking_protection_custom_description_1">Standard protection plus stripping of tracking query parameters from URLs.</string>
+    <string name="settings_query_param_block_list">Tracking query parameters</string>
+    <string name="settings_query_param_block_list_description">Parameters removed from URLs (e.g. utm_source, fbclid). Used with Custom protection.</string>
+    <string name="settings_query_param_add">Add parameter</string>
+    <string name="settings_query_param_add_summary">Add a custom query parameter to strip.</string>
+    <string name="settings_query_param_add_message">Enter a query parameter name. Letters, digits, dot, dash and underscore only.</string>
+    <string name="settings_query_param_add_hint">e.g. ref</string>
+    <string name="settings_query_param_user_summary">Long-press to remove</string>
+    <string name="settings_query_param_invalid">Invalid parameter name.</string>
+    <string name="settings_query_param_already_exists">%1$s is already in the list.</string>
+    <string name="settings_query_param_remove_title">Remove parameter?</string>
+    <string name="settings_query_param_remove_message">Remove %1$s from the list?</string>
+    <string name="settings_query_param_remove_confirm">Remove</string>
+<string name="settings_follow_device_theme">Follow device theme</string>
+    <string name="settings_gecko_version">GeckoView</string>
+    <string name="settings_general">General</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_jit_disabled">Disable JavaScript JIT compilation</string>
+    <string name="settings_jit_disabled_summary">Hardens the browser by disabling the JavaScript JIT. Slower on heavy sites. Restarts the browser</string>
+    <string name="settings_license">Licenses</string>
+    <string name="settings_light_theme">Light</string>
+    <string name="settings_oled_theme">AMOLED black</string>
+    <string name="settings_oled_theme_summary">Pure black surfaces. Saves battery on OLED screens</string>
+    <string name="settings_lock_15_min">15 minutes inactivity</string>
+    <string name="settings_lock_1_day">1 day inactivity</string>
+    <string name="settings_lock_1_hour">1 hour inactivity</string>
+    <string name="settings_lock_5_min">5 minutes inactivity</string>
+    <string name="settings_lock_automatic_title">Auto Lock Timer</string>
+    <string name="settings_lock_immediately">Immediately</string>
+    <string name="settings_lock_summary">Lock access to the UI</string>
+    <string name="settings_lock_switch_summary">Turn on this feature on to auto lock your app.</string>
+    <string name="settings_lock_switch_title">Enable Lock App</string>
+    <string name="settings_lock_title">App Lock</string>
+    <string name="settings_media_gallery_summary">Pictures and videos will be added to device gallery</string>
+    <string name="settings_media_gallery_title">Add to Media Gallery</string>
+    <string name="settings_mozilla_geckoview">https://mozilla.github.io/geckoview/</string>
+    <string name="settings_notifications_manager">Enable notifications to know when a download finishes.</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_quit_fragment_summary">Deletes browsing data when you Quit from the main menu</string>
+    <string name="settings_quit_title">Delete browsing data on quit</string>
+    <string name="settings_save_file_summary">Ask file name before downloading</string>
+    <string name="settings_save_file_title">Rename Before Downloading</string>
+    <string name="settings_search_engine">Search Engine</string>
+    <string name="settings_search_engine_select">This time search in:</string>
+    <!-- Custom (user-defined) search engine — the add/edit dialog reached
+         from Settings → Search Engine. The URL strings carry a literal %s
+         (the query placeholder the user must type), hence formatted="false". -->
+    <string name="settings_search_custom_add">Add custom search engine</string>
+    <string name="settings_search_custom_edit">Edit custom search engine</string>
+    <string name="settings_search_custom_name_hint">Name</string>
+    <string name="settings_search_custom_url_hint" formatted="false">Search URL, %s in place of the query</string>
+    <string name="settings_search_custom_suggestion_hint" formatted="false">Suggestions URL with %s (optional)</string>
+    <string name="settings_search_custom_error_name">Enter a name</string>
+    <string name="settings_search_custom_error_name_taken">A search engine with this name already exists</string>
+    <string name="settings_search_custom_error_url" formatted="false">Enter a valid URL containing %s</string>
+    <string name="settings_search_custom_delete_title">Delete custom search engine?</string>
+    <string name="settings_search_custom_delete_message">\"%1$s\" will be removed</string>
+<string name="settings_solarized_support" translatable="false">https://github.com/RaceAnime/dwnrace/issues</string>
+    <string name="settings_donate">Donate</string>
+    <string name="settings_donate_url" translatable="false">https://github.com/solarizeddev/firedown</string>
+    <string name="donation_prompt_title">Support DwnRace</string>
+    <string name="donation_prompt_body">DwnRace is free and has no ads. Donations pay for its servers and the time behind each release.</string>
+
+    <!-- Share Firedown (ShareAppFragment): the QR is the in-person handover,
+         the button shares the link for a messenger. share_app_url is what the
+         QR encodes and what rides in the shared text; _display is the same
+         address without the scheme, shown on screen. -->
+    <string name="share_app_title">Share DwnRace</string>
+    <string name="share_app_url" translatable="false">https://github.com/RaceAnime/dwnrace</string>
+    <string name="share_app_url_display" translatable="false">github.com/RaceAnime/dwnrace</string>
+    <string name="share_app_blurb">A private browser and downloader. Save video, audio and images from any page, block ads and trackers.</string>
+    <string name="share_app_get_at">Get DwnRace at</string>
+    <string name="share_app_scan">Or scan the code with another phone to install</string>
+    <string name="share_app_share">Share link</string>
+    <string name="share_app_qr_desc">QR code linking to the DwnRace download page</string>
+    <string name="share_app_message">DwnRace is a private browser and downloader for Android. %1$s</string>
+    <string name="settings_security_screen_summary">Harden the browser at the cost of some site compatibility</string>
+    <string name="settings_direct_share_summary">Network settings for sending files between devices</string>
+    <string name="settings_storage_manager_button_decline">NOT NOW</string>
+    <string name="settings_storage_manager_button_ok">OPEN SETTINGS</string>
+    <string name="settings_tabs_archive_interval_title">Close inactive tabs</string>
+    <string name="settings_tabs_archive_summary">Automatically close tabs you haven\'t used in a while</string>
+    <string name="settings_tabs_archive_duplicates_title">Archive duplicate tabs</string>
+    <string name="settings_tabs_archive_duplicates_summary">Archives duplicate tabs, keeping the most recently used one.</string>
+    <string name="settings_tabs_archive_retention_note">Archived tabs are kept for %1$d days (up to %2$d), then removed.</string>
+    <string name="settings_tabs_archive_title">Auto-close tabs</string>
+    <string name="settings_theme">Theme</string>
+    <!-- Section headers inside the Theme settings screen. The app
+         radios (Default/Dark/Light/OLED) live under the first; the
+         home-cards picker lives under the second so the two kinds of
+         choices don't read as one continuous list. -->
+    <string name="settings_theme_app_category">App theme</string>
+    <string name="settings_utc_timezone">Spoof timezone to UTC</string>
+    <string name="settings_utc_timezone_summary">Reports UTC instead of your timezone. Calendar sites may show wrong times.</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_webgl_disabled">Disable WebGL</string>
+    <string name="settings_webgl_disabled_summary">Blocks GPU fingerprinting, may break 3D content</string>
+    <string name="settings_drm_enabled">Enable DRM playback</string>
+    <string name="settings_drm_enabled_summary">Allows Widevine on sites that require DRM. DwnRace still can\'t download DRM content.</string>
+    <string name="drm_sheet_title">This video needs DRM</string>
+    <string name="drm_sheet_site">%1$s · DRM is turned off</string>
+    <string name="drm_sheet_plays">Turning it on lets this page play the video</string>
+    <string name="drm_sheet_no_download">DRM videos can\'t be downloaded, even with it on</string>
+    <string name="drm_sheet_privacy">Sites can tell which DRM your phone supports</string>
+    <string name="drm_sheet_turn_on">Turn on DRM</string>
+    <string name="drm_sheet_footnote">You can turn it off again in Settings</string>
+    <string name="drm_row_title">DRM is off</string>
+    <string name="drm_row_summary">This page needs it to play video. DRM videos can\'t be downloaded.</string>
+    <string name="drm_tip_title">DRM is off for this page</string>
+    <string name="drm_tip_body">Tap the shield to turn it on.</string>
+    <!-- A page asked for the camera or microphone; Firedown never shares them with websites. -->
+    <string name="media_capture_refused">DwnRace doesn\'t share your camera or microphone with websites</string>
+    <string name="settings_wasm_disabled">Disable WebAssembly</string>
+    <string name="settings_wasm_disabled_summary">Blocks compiled WASM modules. Breaks some sites</string>
+    <string name="settings_https_only_title">HTTPS-only mode</string>
+    <string name="settings_https_only_summary">Block plaintext HTTP loads, show a warning page with a per-site override</string>
+    <string name="settings_disk_cache_disabled">Disable disk cache</string>
+    <string name="settings_disk_cache_disabled_summary">Cache pages in memory only. Blocks cache fingerprinting, slows repeat visits</string>
+    <string name="settings_safe_browsing_disabled">Disable Safe Browsing</string>
+    <string name="settings_safe_browsing_disabled_summary">Stops sending URL hash prefixes to Google. No malware or phishing warnings</string>
+    <string name="share">Share</string>
+    <string name="share_image">Share IMAGE</string>
+    <string name="share_url">Share URL</string>
+    <string name="snackbar_deleted_undo">UNDO</string>
+    <string name="snackbar_tab_closed">Tab closed</string>
+    <string name="sort">Sort by</string>
+    <string name="sort_by_date_opt">Date</string>
+    <string name="sort_by_origin_opt">Domain</string>
+    <string name="sort_by_size_opt">Size</string>
+<string name="sort_by_type_alpha">Name</string>
+    <string name="sort_by_type_apk">Apk</string>
+    <string name="sort_by_type_audio">Audio</string>
+    <string name="sort_by_type_docs">Documents</string>
+    <string name="sort_by_type_gif">GIF</string>
+    <string name="sort_by_type_images">Images</string>
+    <string name="sort_by_type_subtitle">Subtitle</string>
+    <string name="sort_by_type_video">Video</string>
+    <string name="sort_by_type_zip">Archives</string>
+    <string name="spoof_timezone_summary">When enabled, strengthens fingerprinting protection</string>
+    <string name="stream_type_audio">audio</string>
+    <string name="stream_type_muxed">video+audio</string>
+    <string name="stream_type_video">video</string>
+    <string name="stream_audio_only_title">Audio only</string>
+    <string name="switch_to_tab_description">Switch to tab</string>
+<string name="tabs_incognito">Incognito</string>
+    <string name="tabs_incognito_empty">No incognito tabs</string>
+    <string name="tabs_regular">Tabs</string>
+    <string name="task_audio_failed">Could not extract audio</string>
+    <string name="task_audio_finished">Audio extracted</string>
+    <string name="task_audio_cancelled">Audio extraction cancelled</string>
+    <string name="task_compress_finished">Archive created</string>
+    <string name="task_compress_failed">Could not create archive</string>
+    <string name="task_compress_cancelled">Compression cancelled</string>
+    <string name="task_extract_finished">Archive extracted</string>
+    <string name="task_extract_failed">Could not extract archive</string>
+    <string name="task_extract_cancelled">Extraction cancelled</string>
+    <string name="task_frame_finished">Frame saved</string>
+    <string name="task_frame_failed">Could not save frame</string>
+    <string name="task_frame_cancelled">Frame saving cancelled</string>
+    <string name="task_cancel_operation">Do you want to stop the current operation?</string>
+    <string name="task_decryption_finished">Decryption finished</string>
+    <string name="task_dismiss">Dismiss</string>
+    <string name="task_encryption_finished">Encryption finished</string>
+    <string name="task_gif_failed">Could not create GIF</string>
+    <string name="task_gif_finished">GIF created</string>
+    <string name="task_gif_cancelled">GIF creation cancelled</string>
+    <string name="task_busy">Another task is running. Wait for it to finish or cancel it first.</string>
+    <string name="task_stop">Stop</string>
+    <string name="update_auto_update_success_body">Updated to %1$s.</string>
+    <string name="update_auto_update_success_default_body">Updated to the latest version.</string>
+    <string name="update_auto_update_success_title">DwnRace updated</string>
+    <string name="update_failed_general_body">We\'ll try again later.</string>
+    <string name="update_failed_general_title">Update failed</string>
+    <string name="update_prompt_install_body">A new version is ready. Tap to update.</string>
+    <!-- Versioned notification body; %1$s is the new version name. -->
+    <string name="update_prompt_install_body_versioned">%1$s is ready. Tap to update.</string>
+    <string name="update_prompt_install_title">DwnRace update</string>
+    <!-- The notification of Android's own update confirmation, the step after "Tap to update". -->
+    <string name="update_confirm_install_body">One more step: tap to confirm the update.</string>
+    <!-- The "Update ready" sheet (UpdateAvailableSheet) and the ⋮ menus'
+         row. update_busy_*: what installing would stop, shown when the sheet
+         is opened on purpose while it runs (installing closes Firedown). -->
+    <string name="update_ready_title">Update ready</string>
+    <string name="update_sheet_closes_note">DwnRace closes while the update installs.</string>
+    <string name="update_busy_download">A download is running. It stops when DwnRace closes.</string>
+    <string name="update_busy_task">A file is being converted or moved. That stops when DwnRace closes.</string>
+    <string name="update_busy_share">A file share is open. It ends when DwnRace closes.</string>
+    <string name="update_busy_playback">Playback stops when DwnRace closes.</string>
+    <!-- %1$s is the currently-installed version name. -->
+    <!-- New version + the size of the APK waiting to be installed; %1$s is the
+         version name, %2$s the size. Punctuation-only join, so it carries no
+         translatable words. -->
+    <string name="update_available_sheet_whats_new">What\'s new</string>
+    <string name="update_available_sheet_install">Install</string>
+    <!-- The install tap, while Firedown copies the APK into Android's
+         installer and then while Android checks it (update sheet, update
+         notification, Settings → About). -->
+    <string name="update_install_preparing">Preparing update…</string>
+    <string name="update_install_installing">Installing…</string>
+    <string name="update_install_failed">Couldn\'t start the install. Try again.</string>
+    <!-- Named dismissal beside Install: closes the sheet for this version. -->
+    <!-- Manual "Check for updates" row on the About screen (AboutFragment):
+         the background periodic check is Doze-deferred and dies on
+         force-stop, so About carries a deterministic on-tap check that
+         reports its outcome. update_check_found's %1$s is the new version
+         name; the found case hands off to the existing download → verify →
+         install-prompt pipeline. -->
+    <string name="settings_update_check_title">Check for updates</string>
+    <string name="settings_update_install_title">Install update</string>
+    <string name="update_check_running">Checking for updates…</string>
+    <string name="update_check_up_to_date">You\'re up to date</string>
+    <string name="update_check_found">Update %1$s found. You\'ll be notified when it\'s ready</string>
+    <string name="update_check_failed">Couldn\'t check for updates. Try again later.</string>
+    <!-- While an update downloads: About's row title and the update sheet's
+         title ("Downloading update"), the sheet's dismiss button (the
+         download goes on), and the progress line ("8 MB of 19 MB" in the
+         sheet, "42% of 19 MB" on the row: %1$s is the part done, %2$s the
+         size). Verifying = the downloaded file being rebuilt and checked;
+         waiting = a failed download's retry is scheduled. -->
+    <string name="update_downloading_title">Downloading update</string>
+    <string name="update_downloading_label">Downloading…</string>
+    <string name="update_download_progress">%1$s of %2$s</string>
+    <string name="update_download_verifying">Checking the download…</string>
+    <string name="update_download_waiting">Download paused. DwnRace tries again later.</string>
+    <string name="update_check_offline">No connection. Connect and try again.</string>
+    <string name="vault_decrypting">Decrypting file, please wait…</string>
+    <string name="vault_encrypting">Encrypting file, please wait…</string>
+    <string name="vault_unsupported">Can\'t open this file here. Move it out of Safe Folder first.</string>
+    <string name="bookmark_name">Name</string>
+    <string name="pip_play">Play</string>
+    <string name="pip_pause">Pause</string>
+    <string name="player_error_unsupported_format">This device can\'t decode this video\'s format.</string>
+    <string name="pip_enter">Picture in picture</string>
+    <!-- Content descriptions for the ±10 s skip buttons in
+         MediaViewerFragment's controller. Used by TalkBack. -->
+    <string name="media_seek_back_10s_desc">Skip back 10 seconds</string>
+    <string name="media_seek_forward_10s_desc">Skip forward 10 seconds</string>
+<string name="play">Play</string>
+    <!-- Title of the subtle entry card below the paste CTA on the
+         empty home hero. Opens VaultActivity. Term matches
+         navigation_vault so the home entry and the destination read
+         the same way; per-locale translations are derived from each
+         locale's navigation_vault entry (script-driven) so 'Safe
+         Folder' becomes 'Carpeta segura' in es, 'Sicherer Ordner' in
+         de, etc. -->
+    <string name="home_vault_button">Safe Folder</string>
+    <!-- Settings → Privacy → "Trackers and ads blocked": the row's live summary
+         (%1$s is the locale-formatted lifetime count; trackers_info_idle at 0).
+         Historical note: this was the home's counter line until home v6. -->
+    <string name="trackers_info_summary">%1$s blocked</string>
+    <!-- Backups list transfer-row copy. The home_cloud_* names are historical: they
+         were the home's backup pill until the home dropped every cloud surface
+         (home v6). Kept SHORT; the screen each opens does the explaining. -->
+    <string name="home_cloud_backing_up">Backing up…</string>
+    <string name="home_cloud_waiting">Waiting to back up</string>
+    <!-- Settings → Privacy → "Trackers and ads blocked": the row title and the
+         stats screen's toolbar title (BlockedStatsFragment). -->
+    <string name="trackers_info_title">Trackers and ads blocked</string>
+    <!-- The stats screen's hero: three stat cards — the cumulative count,
+         the estimated bytes saved (count × ~50 KB per blocked request, Brave's
+         published methodology; the footnote says it is an estimate), blocked
+         today. Short single-noun labels — the number above carries the story,
+         the label just titles it. -->
+    <string name="trackers_info_stat_blocked">Blocked</string>
+    <string name="trackers_info_stat_saved">Data saved</string>
+    <!-- The stats screen's two lists, both TODAY's (they rebuild at local
+         midnight, so the header says so). The first groups blocked requests
+         by REQUEST TYPE; the second lists the hosts blocked most often —
+         every blocked host, the site's own included (no third-party filter),
+         hence "domains", not "trackers". Incognito blocks never enter the
+         domain list. -->
+    <string name="trackers_info_section_types_today">Today by request type</string>
+    <string name="trackers_info_section_domains_today">Most blocked domains today</string>
+    <!-- The request-type rows. firedown.js buckets each blocked request by
+         its type: script (incl. inline), image / beacon / ping, frame (incl.
+         object), everything else. The labels name the TYPE and never a
+         purpose — they used to read "Ads", "Analytics & telemetry",
+         "Tracking pixels and beacons" and "Embedded frames", which claimed
+         what the requests were for, and no counter knows that. -->
+    <string name="trackers_info_type_scripts">Scripts</string>
+    <string name="trackers_info_type_images">Images and beacons</string>
+    <string name="trackers_info_type_frames">Frames</string>
+    <string name="trackers_info_type_other">Other requests</string>
+    <!-- Footnote under the stats screen's lists: where the numbers come
+         from, when the lists reset, and what is an estimate. Flat on the
+         page (FootnotePreference). -->
+    <string name="trackers_info_note">Counted by the built-in ad blocker. Today\'s lists start at midnight. Data saved assumes about 50 KB per blocked request.</string>
+    <!-- Gecko Enhanced Tracking Protection count (persisted ETP database,
+         unlocked by the GeckoView 153 bump). Shown as ONE quiet line at the
+         top of the ETP settings screen — what the protection has done, above
+         the control that adjusts it. A SEPARATE measurement from the
+         blocked-request stats, deliberately not shown beside them. The SAME
+         string also titles the home's blocked line with the lifetime
+         blocked-request count (HomeFragment, canvas frame H2's wording): the
+         words name no engine, and the two counts never share a screen. -->
+    <string name="tracking_status_blocked">%1$s trackers blocked</string>
+    <string name="tracking_status_since">Recording since %1$s</string>
+    <!-- The stats row's summary and the screen's hero while the count is 0
+         — nothing refused yet since the count began, or the count is
+         genuinely zero (fresh install, no browsing). Avoids a cosmetic
+         "0 blocked" that would read as "protection is broken". -->
+    <string name="trackers_info_idle">Protection active</string>
+    <string name="tabs_more_options">More options</string>
+
+    <!-- P2P direct share (WebRTC) — sender, receiver, scanner, errors -->
+    <!-- Source token shown in a P2P-received download's "MIME · domain" meta
+         line, where every other row shows a bare hostname. A protocol token
+         (like http), NOT a UI phrase — deliberately untranslated so it stays a
+         short, universal source tag that fits the domain column. -->
+    <string name="p2p_source_label" translatable="false">p2p</string>
+    <string name="p2p_send">Send</string>
+    <string name="p2p_send_title">Send directly</string>
+    <string name="p2p_receive_title">Receive a file</string>
+    <string name="p2p_code_hint_reply">Show this reply to the sender, or send it back the way their code arrived.</string>
+    <string name="p2p_share_code">Send code another way</string>
+    <string name="p2p_share_reply">Send reply another way</string>
+    <string name="p2p_scan_reply">Scan reply</string>
+    <string name="p2p_paste_reply">Paste reply</string>
+    <string name="p2p_scan_code">Scan code</string>
+    <string name="p2p_paste_code">Paste code</string>
+    <string name="p2p_accept">Accept</string>
+    <string name="p2p_decline">Decline</string>
+    <string name="p2p_preparing">Preparing…</string>
+    <string name="p2p_state_connecting">Connecting…</string>
+    <string name="p2p_state_connected">Connected</string>
+    <string name="p2p_progress_of">%1$s of %2$s · %3$s/s</string>
+    <string name="p2p_done_sent_detail">Sent · %1$s</string>
+    <string name="p2p_done_received">Saved to Downloads</string>
+    <string name="p2p_open">Open</string>
+    <string name="p2p_try_again">Try again</string>
+    <string name="p2p_done">Done</string>
+    <string name="p2p_abandon_message">Stop this transfer? It isn\'t finished yet.</string>
+    <string name="p2p_abandon_confirm">Stop</string>
+    <string name="p2p_error_no_path">Couldn\'t reach the other device. Try the same Wi-Fi network with any VPN off.</string>
+    <string name="p2p_error_no_path_vpn">A VPN is blocking the direct connection. Exclude DwnRace from it and try again.</string>
+    <string name="p2p_error_no_path_link">Couldn\'t reach the sender. They may have closed the share. Ask them for a new link.</string>
+    <string name="p2p_error_generic">The transfer failed.</string>
+    <string name="p2p_error_bad_code">That code isn\'t valid. Try again.</string>
+    <string name="p2p_clipboard_empty">No code in the clipboard.</string>
+    <string name="p2p_qr_content_desc">Your share code, as a QR</string>
+    <string name="p2p_footer">Encrypted device-to-device transfer. The file never touches a server.</string>
+    <string name="p2p_footer_relayed">Encrypted end-to-end. Relayed through DwnRace, which can\'t read it.</string>
+    <string name="p2p_footer_connecting">Encrypted end-to-end.</string>
+    <string name="p2p_hint_vpn">Excluding DwnRace from your VPN lets it connect directly.</string>
+    <string name="p2p_scan_hint">Point the camera at the sender\'s code</string>
+    <string name="p2p_camera_denied">Camera access is needed to scan. You can paste the code instead.</string>
+    <string name="p2p_reply_detected">Reply found. Connecting…</string>
+    <string name="p2p_reconnecting">Reconnecting…</string>
+    <string name="p2p_send_reply">Send reply</string>
+    <string name="p2p_send_reply_body">Send this reply back. The sender taps it and the transfer starts.</string>
+    <string name="p2p_reply_no_session">This reply belongs to a share that\'s no longer open.</string>
+    <!-- Send: the nearby list (phones with Receive open on this Wi-Fi, found
+         over NSD) above the link; the QR folded under "Show QR". -->
+    <!-- Send: ONE "Send to" list. Nearby phones (Receive open on this
+         Wi-Fi), then a link, then a QR; each row's second line is its
+         state. -->
+    <string name="p2p_send_to">Send to</string>
+    <string name="p2p_on_this_wifi">On this Wi‑Fi</string>
+    <string name="p2p_share_link">Share a link</string>
+    <string name="p2p_share_link_hint">Through any app. Works anywhere.</string>
+    <string name="p2p_preparing_link">Preparing link…</string>
+    <string name="p2p_link_shared">Shared</string>
+    <string name="p2p_qr_scan_line">On their phone: Downloads → ⋮ → Receive a file → Scan code. Their camera app works too.</string>
+    <string name="p2p_nearby_title">Someone next to you</string>
+    <string name="p2p_nearby_hint">Their phone on this Wi‑Fi, or a code they scan.</string>
+    <string name="p2p_nearby_found">On this Wi‑Fi: %1$s</string>
+    <string name="p2p_nearby_waiting">Sent to %1$s · waiting for them to accept</string>
+    <string name="p2p_nearby_none">No phone on this Wi‑Fi has Receive a file open yet. They can scan instead:</string>
+    <string name="p2p_nearby_or_scan">Or they scan</string>
+    <string name="p2p_qr_too_big">This share is too big for a QR code. Share a link instead.</string>
+    <string name="p2p_waiting_note">The transfer starts when they accept, even if you leave this screen.</string>
+    <!-- Receive -->
+    <string name="p2p_visible_hint_link">Phones on this Wi‑Fi can send to you while this screen is open. A link someone sent you opens here when you tap it.</string>
+    <string name="p2p_accept_first">Nothing is received until you accept.</string>
+    <string name="p2p_wants_to_send">%1$s wants to send you</string>
+    <string name="p2p_wants_to_send_unknown">Someone wants to send you</string>
+    <string name="p2p_nearby_sent">Sent · waiting for them to accept</string>
+    <string name="p2p_nearby_busy">%1$s is busy with another transfer.</string>
+    <string name="p2p_nearby_unreachable">Couldn\'t reach %1$s.</string>
+    <string name="p2p_declined">They declined.</string>
+    <!-- Receive: visible to nearby senders while the screen is open. -->
+    <string name="p2p_visible_as">Visible as %1$s</string>
+    <string name="p2p_not_visible">Not visible nearby. Connect to Wi‑Fi, or use a code or link.</string>
+    <!-- The transfer runs in a foreground service once it starts. -->
+    <string name="p2p_background_note">You can leave this screen. The transfer continues in the background.</string>
+    <string name="p2p_error_timeout">No one accepted the file in time.</string>
+    <string name="p2p_error_stalled">The transfer stopped making progress. Sharing the same file again may pick up where it stopped.</string>
+    <string name="p2p_error_lost">The connection was lost. Sharing the same file again may pick up where it stopped.</string>
+    <string name="p2p_busy_other_transfer">Another transfer is in progress. Finish or cancel it first.</string>
+    <string name="p2p_error_no_path_norelay">Couldn\'t reach the other device, and the relay server couldn\'t be reached either. Try again when both phones are online.</string>
+    <string name="p2p_notif_sending">Sending %1$s</string>
+    <string name="p2p_notif_receiving">Receiving %1$s</string>
+    <string name="p2p_notif_waiting">Waiting for someone to accept</string>
+    <string name="p2p_notif_waiting_for">Waiting for %1$s to accept</string>
+    <string name="settings_p2p_category">Direct share</string>
+    <string name="settings_p2p_stun">STUN server</string>
+    <string name="settings_p2p_stun_summary">Helps two devices find each other. Only your network address is sent to it.</string>
+    <string name="settings_p2p_stun_custom">Custom…</string>
+    <string name="settings_p2p_stun_custom_title">Custom STUN server</string>
+    <string name="settings_p2p_stun_invalid">Enter a valid address, e.g. stun:host:3478</string>
+    <string name="settings_p2p_turn">TURN relay</string>
+    <string name="settings_p2p_turn_summary">A built-in relay is always on. Add your own only if you need it.</string>
+    <string name="settings_p2p_turn_message">Used only when a direct connection fails. Files stay encrypted end to end.</string>
+    <string name="settings_p2p_turn_url_hint">turn:host:3478</string>
+    <string name="settings_p2p_turn_user_hint">Username</string>
+    <string name="settings_p2p_turn_cred_hint">Password</string>
+    <string name="settings_p2p_turn_clear">Clear</string>
+    <string name="settings_p2p_turn_invalid">Enter a valid relay, e.g. turn:host:3478</string>
+    <string name="settings_p2p_private_links">Private links</string>
+    <string name="settings_p2p_private_links_summary">Put the whole share in the link instead of a short one. Longer links, but the file\'s name and size are never stored on DwnRace.</string>
+
+    <plurals name="cloud_restore_started_many">
+        <item quantity="one">Restoring %d file…</item>
+        <item quantity="other">Restoring %d files…</item>
+    </plurals>
+    <string name="cloud_restore_all">Restore all to this phone</string>
+    <plurals name="cloud_restore_all_title">
+        <item quantity="one">Restore %d file to this phone?</item>
+        <item quantity="other">Restore %d files to this phone?</item>
+    </plurals>
+    <string name="cloud_restore_all_message">%1$s will download into Downloads. %2$s is free on this device.</string>
+    <string name="cloud_restore_all_message_no_free">%1$s will download into Downloads.</string>
+    <string name="cloud_restore_all_no_space">This needs %1$s, but only %2$s is free on this device. Free up space first.</string>
+    <!-- Built-in translator (Gecko's Firefox Translations): the Settings
+         door + sub-screen, the browser popup row, the translate sheet and the
+         offer snackbar. Translated across the 16 maintained locales. -->
+    <string name="settings_translations">Translations</string>
+    <string name="settings_translations_summary">Translate pages on this device</string>
+    <string name="settings_translations_notice">Language files are downloaded from Mozilla</string>
+    <string name="settings_translations_enabled">Translate pages</string>
+    <string name="settings_translations_enabled_summary">Detects a page\'s language and translates it on the device. Nothing you read leaves the phone</string>
+    <string name="settings_translations_offer">Offer to translate</string>
+    <string name="settings_translations_offer_summary">Show a prompt when a page is in a language you don\'t read</string>
+    <string name="settings_translations_models_title">Downloaded languages</string>
+    <string name="settings_translations_models_empty">No language files yet. They download the first time you translate a language</string>
+    <string name="settings_translations_models_delete_all">Delete all language files</string>
+    <string name="settings_translations_models_delete_all_message">Delete every downloaded language file? They download again the next time you translate</string>
+    <string name="settings_translations_model_delete_message">Delete the %s language files?</string>
+    <string name="settings_translations_sites_title">Never translate these sites</string>
+    <string name="settings_translations_sites_empty">No sites yet</string>
+    <string name="settings_translations_site_remove_message">Offer to translate %s again?</string>
+    <string name="settings_translations_site_remove_confirm">Remove</string>
+    <string name="settings_translations_unavailable">Translation isn\'t available on this device</string>
+    <string name="browser_menu_translate">Translate page</string>
+    <string name="browser_menu_show_original">Show original</string>
+    <string name="translate_from">From</string>
+    <string name="translate_to">To</string>
+    <string name="translate_action">Translate</string>
+    <string name="translate_never_site">Never translate this site</string>
+    <string name="translate_download_hint">Needs a %s download</string>
+    <string name="translate_loading">Loading languages…</string>
+    <string name="translate_detecting">Detecting the page\'s language…</string>
+    <string name="translate_error">Couldn\'t translate this page</string>
+    <string name="translate_offer_title">Translate to %s?</string>
+    <string name="translate_offer_subtitle">This page is in %s</string>
+    <string name="translate_offer_more">More options</string>
+    <string name="translate_not_now">Not now</string>
+    <string name="translate_always_language">Always translate %s</string>
+    <string name="translate_never_language">Never translate %s</string>
+    <string name="translate_never_language_summary">Never offered again. You can still translate from the menu</string>
+    <string name="translate_never_site_named">Never translate %s</string>
+    <string name="translate_language_section">%s pages</string>
+    <string name="translate_site_section">This site</string>
+    <string name="translate_translated_title">Translated to %s</string>
+    <string name="translate_translated_subtitle">From %s · on this device</string>
+    <string name="translate_change_languages">Change languages</string>
+    <string name="translate_swap">Swap languages</string>
+    <string name="translate_glyph_translated">Page translated. Translation options</string>
+    <string name="settings_translations_always_title">Always translate</string>
+    <string name="settings_translations_never_title">Never translate</string>
+    <string name="settings_translations_languages_empty">No languages yet</string>
+    <string name="settings_translations_add_language">Add language</string>
+    <string name="settings_translations_always_remove_message">Stop translating %s automatically?</string>
+    <string name="settings_translations_never_remove_message">Offer to translate %s again?</string>
+    <string name="settings_translations_never_summary">Pages in these languages are never offered. You can still translate them from the browser menu</string>
+
+    <!-- Storage screen (StorageFragment). storage_free: %1$s = a size, e.g. "41 GB". -->
+    <string name="storage_title">Storage</string>
+    <string name="storage_free">%1$s free on this device</string>
+    <string name="storage_review">Review storage</string>
+    <string name="storage_other">Other</string>
+    <string name="storage_vault_note">Files in the Safe Folder aren’t counted here.</string>
+
+    <!-- Storage screen "Free up space" (StorageFragment). %1$d = count, %2$s / %1$s = a size. -->
+    <string name="storage_offload_title">Free up space</string>
+    <string name="storage_offload_button">Free up %1$s</string>
+    <string name="storage_offload_confirm_message">They stay in your backup folder. You can play or restore them from Backups anytime.</string>
+    <string name="storage_offload_confirm_message_on">They stay in your backup folder on %1$s. You can play or restore them from Backups anytime.</string>
+    <string name="storage_offload_confirm_positive">Remove</string>
+    <string name="storage_offload_done">Removed from this phone · %1$s freed</string>
+    <string name="storage_offload_unverified">Couldn\'t confirm these are still backed up, so nothing was removed. Check that the backup folder is reachable and try again.</string>
+    <string name="storage_upsell_title">Save space with Backup</string>
+    <string name="storage_upsell_body">Back up downloads encrypted to Google Drive, Dropbox or an SD card, then free their space on this phone. They stay in your backup, ready to restore.</string>
+    <string name="storage_upsell_button">Set up</string>
+    <plurals name="storage_offload_summary">
+        <item quantity="one">%1$d download (%2$s) is already in your backup folder. Remove it from this phone and keep it in Backups.</item>
+        <item quantity="other">%1$d downloads (%2$s) are already in your backup folder. Remove them from this phone and keep them in Backups.</item>
+    </plurals>
+    <plurals name="storage_offload_confirm_title">
+        <item quantity="one">Remove %d download from this phone?</item>
+        <item quantity="other">Remove %d downloads from this phone?</item>
+    </plurals>
+    <!-- Storage → Review storage (StorageReviewFragment): the largest-first,
+         selection-first triage list. storage_review_delete_button: %1$d = count,
+         %2$s = a size; storage_review_confirm_message: %1$s = a size;
+         storage_review_row_(un)selected: %1$s = a file name (TalkBack). -->
+    <string name="storage_review_empty">No finished downloads on this phone to review.</string>
+    <string name="storage_review_row_selected">%1$s, selected</string>
+    <string name="storage_review_row_unselected">%1$s, not selected</string>
+    <string name="storage_review_confirm_message">%1$s will be freed on this phone. This can\'t be undone.</string>
+    <string name="storage_review_done">Deleted · %1$s freed</string>
+    <plurals name="storage_review_delete_button">
+        <item quantity="one">Delete %1$d file · %2$s</item>
+        <item quantity="other">Delete %1$d files · %2$s</item>
+    </plurals>
+    <plurals name="storage_review_confirm_title">
+        <item quantity="one">Delete %d file?</item>
+        <item quantity="other">Delete %d files?</item>
+    </plurals>
+    <plurals name="storage_review_confirm_backed">
+        <item quantity="one">%d of them is also in your backup folder and stays there.</item>
+        <item quantity="other">%d of them are also in your backup folder and stay there.</item>
+    </plurals>
+
+    <!-- Settings → Send feedback (FeedbackFragment → POST /v1/feedback).
+         feedback_note is the privacy claim: change it with the payload. -->
+    <string name="feedback_title">Send feedback</string>
+    <string name="feedback_message_hint">What\'s working, what isn\'t, what you\'d like to see</string>
+    <string name="feedback_contact_hint">Email or other contact for a reply (optional)</string>
+    <string name="feedback_note">Sent anonymously to the DwnRace team with your app version, Android version and phone model. Nothing else.</string>
+    <string name="feedback_send">Send</string>
+    <string name="feedback_sending">Sending…</string>
+    <string name="feedback_empty">Write a message first</string>
+    <string name="feedback_sent">Thanks, your feedback was sent</string>
+    <string name="feedback_failed">Couldn\'t send. Check your connection and try again.</string>
+    <string name="settings_address_bar_host_only_title">Show only the site name in the address bar</string>
+    <string name="settings_address_bar_host_only_summary">The full address appears when you tap the bar.</string>
+
+    <!-- The local player's Subtitles sheet (MediaViewerFragment). -->
+    <string name="player_speed">Playback speed</string>
+    <!-- Between the position and the duration under the player's timebar ("1:12 / 3:45"). -->
+    <string name="player_time_separator" translatable="false">" / "</string>
+    <string name="player_speed_normal">Normal</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_subtitles_off">Off</string>
+    <string name="player_subtitles_in_video">In the video</string>
+    <string name="player_subtitles_add">Add a subtitle file</string>
+    <string name="player_subtitles_track">Track %1$d</string>
+    <string name="player_subtitles_unsupported">This file isn\'t a subtitle the player can show</string>
+    <string name="player_subtitles_added">Subtitle added</string>
+    <!-- Extension process stopped; Close all scoped to the page shown; a
+         page that crashes on every load. -->
+    <string name="extensions_stopped">Capture and ad blocking stopped working</string>
+    <string name="extensions_stopped_restart">Restart</string>
+    <string name="tabs_close_all_private">Close all private tabs</string>
+    <string name="tabs_close_all_confirm">Close all tabs?</string>
+    <string name="tabs_close_all_private_confirm">Close all private tabs?</string>
+    <string name="tabs_close_all_action">Close all</string>
+    <string name="tab_crashed_again">This page keeps crashing</string>
+    <string name="tab_crashed_reload">Reload</string>
+
+    <!-- Add-ons (Settings → Add-ons, the ⋮ sheet's Add-ons page, the
+         install prompt). Permission and data-collection wording follows
+         Firefox for Android's, so a prompt reads the same in both. -->
+    <string name="addons_title">Add-ons</string>
+    <string name="addons_summary">Firefox extensions made for Android</string>
+    <string name="addons_installed">Installed</string>
+    <string name="addons_none_installed">No add-ons yet</string>
+    <string name="addons_recommended">Recommended for Android</string>
+    <string name="addons_catalog_loading">Loading Mozilla\'s list…</string>
+    <string name="addons_catalog_failed">Couldn\'t load the list</string>
+    <string name="addons_retry">Try again</string>
+    <string name="addons_built_in">Built into DwnRace</string>
+    <string name="addons_more">More</string>
+    <string name="addons_find_more">Find more add-ons</string>
+    <string name="addons_find_more_summary">On addons.mozilla.org, the ones made for Android</string>
+    <string name="addons_install_from_file">Install from file</string>
+    <string name="addons_install_from_file_summary">A signed Firefox add-on (.xpi)</string>
+    <string name="addons_check_updates">Check for updates</string>
+    <string name="addons_footnote">The list is Mozilla\'s selection of add-ons that work on Android, fetched from addons.mozilla.org when you open this screen. Installed add-ons check for updates once a day. Add-ons see the pages you visit and work outside DwnRace\'s no-tracking promise.</string>
+    <string name="addons_off">Off</string>
+    <string name="addons_installing">Installing…</string>
+    <string name="addons_add_description">Add %1$s</string>
+    <string name="addons_rating" translatable="false">★ %1$s</string>
+    <plurals name="addons_users">
+        <item quantity="one">%1$s user</item>
+        <item quantity="other">%1$s users</item>
+    </plurals>
+    <!-- A rounded count ("1.2M"): always the plural form for many. -->
+    <string name="addons_users_compact">%1$s users</string>
+    <string name="addons_update_review">Update needs your review</string>
+    <!-- An installed add-on's row while its update waits; the row's "Review" button (addons_review) carries the action. -->
+    <string name="addons_update_new_permissions">Update asks for new permissions</string>
+    <string name="addons_review">Review</string>
+    <string name="addons_disabled_blocked">Blocked by Mozilla</string>
+    <string name="addons_disabled_unsupported">Doesn\'t work in this version</string>
+    <string name="addons_source_file">a file on this phone</string>
+    <string name="addons_manage">Manage add-ons</string>
+    <string name="addons_no_button">Works on its own</string>
+    <string name="addons_not_here">Not available on this page</string>
+    <string name="addons_none_here">No add-ons run here</string>
+
+    <string name="addon_enabled">On</string>
+    <string name="addon_private">Run in private tabs</string>
+    <string name="addon_private_summary">It can see what you do in private tabs</string>
+    <string name="addon_private_not_allowed">This add-on doesn\'t run in private tabs</string>
+    <string name="addon_settings">Add-on settings</string>
+    <string name="addon_permissions">Permissions</string>
+    <string name="addon_data_collection">Data collection</string>
+    <string name="addon_permissions_none">No special permissions</string>
+    <string name="addon_optional_permissions">Optional permissions</string>
+    <string name="addon_site_access">Site access</string>
+    <string name="addon_site_access_all">Allowed on all websites</string>
+    <string name="addon_site_access_none">Not allowed on any website</string>
+    <string name="addon_allow_all_sites">Allow on all websites</string>
+    <string name="addon_allow_all_sites_summary">Lets it read and change every website you visit</string>
+    <string name="addon_user_scripts_warning">Unverified scripts can pose security and privacy risks. Only run scripts from extensions or sources you trust.</string>
+    <string name="addon_optional_data">Share %1$s with the developer</string>
+    <string name="addon_version">Version %1$s</string>
+    <string name="addon_by">By %1$s</string>
+    <string name="addon_check_update">Check for update</string>
+    <string name="addon_review_update">Review update</string>
+    <string name="addon_review_update_summary">The new version asks for more permissions</string>
+    <string name="addon_page">Add-on page</string>
+    <string name="addon_remove">Remove</string>
+    <string name="addon_remove_title">Remove %1$s?</string>
+    <string name="addon_remove_message">Its settings and data are deleted from this phone.</string>
+
+    <string name="addon_prompt_install_title">Add %1$s?</string>
+    <string name="addon_prompt_update_title">Update %1$s?</string>
+    <string name="addon_prompt_optional_title">%1$s asks for more permissions</string>
+    <string name="addon_prompt_can">It will be able to:</string>
+    <string name="addon_prompt_update_can">The new version will also be able to:</string>
+    <string name="addon_prompt_no_permissions">It doesn\'t need any special permissions.</string>
+    <string name="addon_prompt_source">From %1$s, not from Mozilla\'s list</string>
+    <string name="addon_prompt_not_android">Not made for Android</string>
+    <string name="addon_prompt_not_android_summary">Parts of it may not work.</string>
+    <string name="addon_prompt_footnote">Add-ons see the pages you visit and work outside DwnRace\'s no-tracking promise.</string>
+    <string name="addon_prompt_data">The developer says it collects: %1$s</string>
+    <string name="addon_prompt_data_none">The developer says it collects no data.</string>
+    <string name="addon_prompt_add">Add</string>
+    <string name="addon_prompt_update">Update</string>
+    <string name="addon_prompt_allow">Allow</string>
+    <string name="addon_prompt_technical">Share technical and interaction data with the developer</string>
+
+    <string name="addon_installed">%1$s added. Find it in the ⋮ menu.</string>
+    <string name="addon_failed">Couldn\'t add %1$s</string>
+    <string name="addon_failed_generic">Couldn\'t add the add-on</string>
+    <string name="addon_built_in">%1$s is built into DwnRace</string>
+    <string name="addon_built_in_generic">This add-on is built into DwnRace</string>
+    <string name="addon_not_an_addon">This file isn\'t a Firefox add-on</string>
+    <string name="addon_corrupt">This add-on is damaged, so DwnRace can\'t install it</string>
+    <string name="addon_unsigned">This add-on isn\'t signed by Mozilla, so DwnRace can\'t install it</string>
+    <string name="addon_too_large">This file is too large to be an add-on</string>
+    <string name="addon_network">Couldn\'t download the add-on. Check your connection.</string>
+    <string name="addon_blocked">Mozilla has blocked %1$s</string>
+    <string name="addon_incompatible">%1$s doesn\'t work in this version of DwnRace</string>
+    <string name="addon_updated">%1$s updated</string>
+    <string name="addon_no_update">%1$s is up to date</string>
+    <string name="addon_update_failed">Couldn\'t update %1$s</string>
+    <string name="addons_no_updates_found">No add-on updates found</string>
+    <string name="addons_several_updated">Add-ons updated</string>
+    <string name="addons_several_update_failed">Couldn\'t update some add-ons</string>
+    <string name="addon_removed">%1$s removed</string>
+
+    <string name="addon_perm_all_sites">Access your data for all websites</string>
+    <string name="addon_perm_site">Access your data for %1$s</string>
+    <string name="addon_perm_domain">Access your data for sites in the %1$s domain</string>
+    <plurals name="addon_perm_more_sites">
+        <item quantity="one">Access your data on %d other site</item>
+        <item quantity="other">Access your data on %d other sites</item>
+    </plurals>
+    <plurals name="addon_perm_more_domains">
+        <item quantity="one">Access your data on %d other domain</item>
+        <item quantity="other">Access your data on %d other domains</item>
+    </plurals>
+    <string name="addon_perm_bookmarks">Read and modify bookmarks</string>
+    <string name="addon_perm_browser_settings">Read and modify browser settings</string>
+    <string name="addon_perm_browsing_data">Clear recent browsing history, cookies, and related data</string>
+    <string name="addon_perm_clipboard_read">Get data from the clipboard</string>
+    <string name="addon_perm_clipboard_write">Input data to the clipboard</string>
+    <string name="addon_perm_dnr">Block content on any page</string>
+    <string name="addon_perm_dnr_feedback">Read your browsing history</string>
+    <string name="addon_perm_devtools">Extend developer tools to access your data in open tabs</string>
+    <string name="addon_perm_downloads">Download files and read and modify the browser\'s download history</string>
+    <string name="addon_perm_downloads_open">Open files downloaded to your device</string>
+    <string name="addon_perm_find">Read the text of all open tabs</string>
+    <string name="addon_perm_geolocation">Access your location</string>
+    <string name="addon_perm_history">Access browsing history</string>
+    <string name="addon_perm_management">Monitor extension usage and manage themes</string>
+    <string name="addon_perm_native_messaging">Exchange messages with apps other than this one</string>
+    <string name="addon_perm_notifications">Display notifications to you</string>
+    <string name="addon_perm_pkcs11">Provide cryptographic authentication services</string>
+    <string name="addon_perm_privacy">Read and modify privacy settings</string>
+    <string name="addon_perm_proxy">Control browser proxy settings</string>
+    <string name="addon_perm_sessions">Access recently closed tabs</string>
+    <string name="addon_perm_tab_hide">Hide and show browser tabs</string>
+    <string name="addon_perm_tabs">Access browser tabs</string>
+    <string name="addon_perm_trial_ml">Download and run AI models on your device</string>
+    <string name="addon_perm_user_scripts">Allow unverified third-party scripts to access your data</string>
+    <string name="addon_perm_web_navigation">Access browser activity during navigation</string>
+    <string name="addon_data_authentication">authentication information</string>
+    <string name="addon_data_bookmarks">bookmarks</string>
+    <string name="addon_data_browsing_activity">browsing activity</string>
+    <string name="addon_data_financial">financial and payment information</string>
+    <string name="addon_data_health">health information</string>
+    <string name="addon_data_location">location</string>
+    <string name="addon_data_communications">personal communications</string>
+    <string name="addon_data_identifying">personally identifying information</string>
+    <string name="addon_data_search_terms">search terms</string>
+    <string name="addon_data_technical">technical and interaction data</string>
+    <string name="addon_data_website_activity">website activity</string>
+    <string name="addon_data_website_content">website content</string>
+    <string name="settings_reject_cookie_banners_title">Reject cookie banners</string>
+    <string name="settings_reject_cookie_banners_summary">Answers consent pop-ups with “reject” where possible and hides the rest</string>
+    <!-- The bottom bar's Downloads button, spoken: %1$s is the button (Downloads, or Safe Folder in private tabs), %2$d the whole group's percentage. The progress itself is a drawn line. -->
+    <string name="bottom_bar_downloading_percent">%1$s, downloading, %2$d%%</string>
+    <string name="bottom_bar_downloading">%1$s, downloading</string>
+    <!-- Spoken by a screen reader for the Downloads button: "Downloads, 3 downloading, 40%". %2$s is safe_folder_downloading ("3 downloading"). -->
+    <string name="bottom_bar_downloading_count_percent">%1$s, %2$s, %3$d%%</string>
+    <!-- Spoken by a screen reader for the Downloads button: "Downloads, 3 downloading", "Downloads, Download finished". -->
+    <string name="bottom_bar_downloads_status">%1$s, %2$s</string>
+    <string name="settings_external_links_private_title">Open links from other apps in a private tab</string>
+    <string name="settings_external_links_private_summary">They stay out of your history, and their downloads go to the Safe Folder.</string>
+    <!-- Site permissions and the location switch -->
+    <string name="settings_location_ask_title">Let sites ask for your location</string>
+    <string name="settings_location_ask_summary">Off: no site gets your location. On: a site asks first.</string>
+    <string name="request_location">Let &lt;b&gt;%s&lt;/b&gt; know your location?</string>
+    <string name="prompts_dont_allow">Don\'t allow</string>
+    <string name="location_android_refused">Android doesn\'t let DwnRace use your location</string>
+    <string name="site_permissions_title">Site permissions</string>
+    <string name="site_permission_location">Know your location</string>
+    <string name="site_permission_storage">Keep its data on this phone</string>
+    <string name="site_permission_cookies">%s can use its cookies here</string>
+    <string name="site_permission_cookies_unknown">Embedded sites can use their cookies here</string>
+    <string name="site_permission_allowed">Allowed</string>
+    <string name="site_permission_blocked">Blocked</string>
+    <string name="site_permission_reset">Reset</string>
+    <string name="site_permission_reset_description">Reset: %s</string>
+    <string name="site_permissions_reset_all">Reset all</string>
+    <string name="site_permissions_note">Reset forgets your answer. The site asks again next time.</string>
+    <string name="shield_protection_on">Protection is on</string>
+    <string name="shield_protection_off_site">Protection is off for this site</string>
+</resources>

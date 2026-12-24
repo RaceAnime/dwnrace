@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/address_bar_holder"
+    android:layout_width="match_parent"
+    android:background="?attr/colorSurface"
+    android:layout_height="@dimen/address_bar_height">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/address_bar_background"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="8dp"
+        android:background="@drawable/address_bar"
+        android:elevation="0dp"
+        android:importantForAccessibility="no"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginStart="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/security_button"
+        style="@style/Widget.Material3.Button.IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="2dp"
+        android:elevation="0dp"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:insetLeft="0dp"
+        android:insetTop="0dp"
+        android:insetRight="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:padding="0dp"
+        app:elevation="0dp"
+        app:icon="@drawable/ic_shield_24"
+        app:iconGravity="textTop"
+        app:iconPadding="0dp"
+        app:iconSize="@dimen/app_bar_icon_size"
+        app:iconTint="?attr/colorOnSurface"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@id/address_bar_background"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+    <!-- The shield's DRM dot: a page on screen asked for DRM while it is
+         off (GeckoToolbar.setDrmAttention). Sits on the shield's top-end
+         corner; tapping the shield opens the security sheet, whose
+         "DRM is off" row turns it on. Not focusable: the shield itself is
+         the control. 6dp, Material 3's small badge, centred on the shield's
+         top-end shoulder (measured on-device: the shield's outline turns
+         down 3dp below where a corner-of-the-glyph badge sits, which left
+         the dot floating above it). -->
+    <View
+        android:id="@+id/security_dot"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_drm_dot"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/security_button"
+        app:layout_constraintTop_toTopOf="@id/security_button" />
+
+
+    <com.solarized.firedown.autocomplete.AutoCompleteEditText
+        android:id="@+id/edit_text"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/address_bar_height"
+        android:layout_gravity="center"
+        android:background="@null"
+        android:hint="@string/browser_enter_url"
+        android:imeOptions="actionGo"
+        android:inputType="textWebEditText"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHighlight="@color/md_theme_inversePrimary"
+        android:textColorHint="?attr/colorOnSurface"
+        android:textSize="14sp"
+        android:maxLines="1"
+        android:layout_marginStart="-6dp"
+        android:layout_marginEnd="-6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/action_edit"
+        app:layout_constraintStart_toEndOf="@id/security_button"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginEnd="16dp"
+        app:layout_goneMarginStart="16dp"
+        app:layout_goneMarginTop="8dp" />
+
+
+    <LinearLayout
+        android:id="@+id/action_edit"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="4dp"
+        android:minWidth="8dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/address_bar_background"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <TextView
+            android:id="@+id/search_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="8dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/search_up"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:nextFocusLeft="@id/search_up"
+            android:stateListAnimator="@null"
+            android:visibility="gone"
+            app:elevation="0dp"
+            app:icon="@drawable/keyboard_arrow_up_24"
+            app:iconSize="20dp"
+            app:iconTint="?attr/colorOnSurface"
+            app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/search_down"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:stateListAnimator="@null"
+            android:visibility="gone"
+            app:elevation="0dp"
+            app:icon="@drawable/keyboard_arrow_down_24"
+            app:iconSize="20dp"
+            app:iconTint="?attr/colorOnSurface"
+            app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+
+        <!-- Translate glyph — a STATUS mark, shown ONLY while the page
+             shows a translation (GeckoToolbar.setPageTranslated); tap →
+             the translate sheet's TRANSLATED face (Show original, Change
+             languages, the options). An untranslated page in another
+             language shows nothing here: the offer card announces it once
+             and the popup's "Translate page" row is the permanent door.
+             Chrome and Firefox keep a quiet glyph on every such page; that
+             shipped first and was retired — this bar already carries the
+             shield and the reload button with the download FAB right
+             below, and a standing glyph for a state the user never asked
+             for read as noise. It is the reload button's TWIN: the same
+             48dp slot, the same 24dp glyph, sitting directly before it —
+             so the pill's end reads as one row of equal actions, not a
+             stray disc beside the reload arrow. The ink is the
+             contrast-safe coral (progress_indicator, 3.70:1 on the light
+             pill where the brand coral measures 2.30:1, under the 3:1
+             glyph floor; Chrome's blue-glyph shape for "translated"), no
+             fill. Hidden like the reload button while the field has focus
+             or find-in-page owns the slot. The -8dp end margin overlaps
+             the two 48dp slots so the glyphs sit 16dp apart — Material's
+             dense icon-button rhythm (40dp containers, flush) — instead
+             of the 24dp two flush 48dp slots leave (on-device: "too much
+             gap"); each button keeps a 48dp-tall, ≥40dp-wide exclusive
+             target, the reload button winning the 8dp overlap as the
+             later sibling. Same idiom as edit_text's -6dp margins. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/translate_button"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="-8dp"
+            android:contentDescription="@string/translate_glyph_translated"
+            android:elevation="0dp"
+            android:gravity="center"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:padding="0dp"
+            android:stateListAnimator="@null"
+            android:visibility="gone"
+            app:elevation="0dp"
+            app:icon="@drawable/translate_24"
+            app:iconGravity="textTop"
+            app:iconPadding="0dp"
+            app:iconSize="@dimen/app_bar_icon_size"
+            app:iconTint="@color/progress_indicator"
+            app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clear_button"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:importantForAccessibility="no"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:nextFocusRight="@id/clear_button"
+                android:padding="@dimen/button_icons_padding"
+                android:stateListAnimator="@null"
+                android:visibility="gone"
+                app:elevation="0dp"
+                app:icon="@drawable/ic_baseline_cancel_filled_24"
+                app:iconSize="@dimen/app_bar_icon_size"
+                app:iconTint="?attr/colorOnSurface"
+                app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reload_button"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_vertical"
+                android:elevation="0dp"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:padding="0dp"
+                app:elevation="0dp"
+                app:icon="@drawable/ic_refresh_24"
+                app:iconSize="24dp"
+                app:iconGravity="textTop"
+                app:iconPadding="0dp"
+                app:iconTint="?attr/colorOnSurface"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/address_bar_background"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearance="@style/ShapeAppearanceOverlay.Button.Circle" />
+
+        </FrameLayout>
+
+
+    </LinearLayout>
+
+
+    <!-- Bottom hairline — the bottom bar's top divider mirrored at the
+         boundary where the toolbar ends and the page begins (issue #306,
+         item 11). GONE by default; GeckoToolbar.updateTheme shows it on the
+         browser's tonal holder only and tints it with the same
+         bottom_bar_divider_* pair the bottom bar uses, so the two edges of
+         the chrome read as one line weight. The Home toolbar (quiet holder,
+         merged with the canvas) never shows it. The loading bar below sits
+         at an elevation and paints over it while a page loads. -->
+    <View
+        android:id="@+id/toolbar_divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.solarized.firedown.geckoview.GeckoProgressBar
+        android:id="@+id/progress_bar"
+        style="@style/Base.Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/progress_bar_height"
+        android:elevation="@dimen/progress_bar_elevation"
+        android:progressDrawable="@drawable/progress_bar_horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

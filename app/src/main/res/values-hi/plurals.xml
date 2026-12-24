@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d हाल ही में बंद किया गया टैब</item>
+        <item quantity="other">%d हाल ही में बंद किए गए टैब</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">आज %d टैब संग्रहित किया गया</item>
+        <item quantity="other">आज %d टैब संग्रहित किए गए</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">इस महीने %d टैब संग्रहित किया गया</item>
+        <item quantity="other">इस महीने %d टैब संग्रहित किए गए</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">इस हफ़्ते %d टैब संग्रहित किया गया</item>
+        <item quantity="other">इस हफ़्ते %d टैब संग्रहित किए गए</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d फ़ाइलें मिटाई गईं</item>
+        <item quantity="one">%1$d फ़ाइल मिटाई गई</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d फ़ाइलें ले जाई गईं</item>
+        <item quantity="one">%1$d फ़ाइल ले जाई गई</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">फ़ाइलें नहीं ले जाई जा सकीं. %1$s</item>
+        <item quantity="one">फ़ाइल नहीं ले जाई जा सकी. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dघंटे</item>
+        <item quantity="other">%1$dघंटे</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d आइटम सहेजा गया</item>
+        <item quantity="other">%d आइटम सहेजे गए</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d फ़ाइल सहेजी गई</item>
+        <item quantity="other">%d फ़ाइलें सहेजी गईं</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d निजी टैब खुला है</item>
+        <item quantity="other">%d निजी टैब खुले हैं</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">शेयर किया गया · %d मिनट और खुला है।</item>
+        <item quantity="other">शेयर किया गया · %d मिनट और खुला है।</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d अनुमत</item>
+        <item quantity="other">%d अनुमत</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d ब्लॉक</item>
+        <item quantity="other">%d ब्लॉक</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">%2$d वेबसाइट में से %1$d पर अनुमति है</item>
+        <item quantity="other">%2$d वेबसाइटों में से %1$d पर अनुमति है</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">%d वेबसाइट पर अनुमति है</item>
+        <item quantity="other">%d वेबसाइटों पर अनुमति है</item>
+    </plurals>
+</resources>

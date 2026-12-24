@@ -1,0 +1,74 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d ਫ਼ਾਈਲਾਂ ਨੂੰ ਮਿਟਾਇਆ ਗਿਆ</item>
+        <item quantity="one">%1$d ਫ਼ਾਈਲ ਨੂੰ ਮਿਟਾਇਆ ਗਿਆ</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d ਫ਼ਾਈਲਾਂ ਨੂੰ ਲਿਜਾਇਆ ਗਿਆ</item>
+        <item quantity="one">%1$d ਫ਼ਾਈਲ ਨੂੰ ਲਿਜਾਇਆ ਗਿਆ</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">ਫ਼ਾਈਲਾਂ ਨੂੰ ਲਿਜਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। %1$s</item>
+        <item quantity="one">ਫ਼ਾਈਲ ਨੂੰ ਲਿਜਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="other">%1$dh</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d item guardado</item>
+        <item quantity="other">%d itens guardados</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d ficheiro guardado</item>
+        <item quantity="other">%d ficheiros guardados</item>
+    </plurals>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d aba fechada recentemente</item>
+        <item quantity="other">%d abas fechadas recentemente</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d aba arquivada hoje</item>
+        <item quantity="other">%d abas arquivadas hoje</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d aba arquivada esta semana</item>
+        <item quantity="other">%d abas arquivadas esta semana</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d aba arquivada este mês</item>
+        <item quantity="other">%d abas arquivadas este mês</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d aba privativa aberta</item>
+        <item quantity="many">%d abas privativas abertas</item>
+        <item quantity="other">%d abas privativas abertas</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Compartilhado · aberto por mais %d minuto.</item>
+        <item quantity="many">Compartilhado · aberto por mais %d minutos.</item>
+        <item quantity="other">Compartilhado · aberto por mais %d minutos.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d permitida</item>
+        <item quantity="many">%d permitidas</item>
+        <item quantity="other">%d permitidas</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d bloqueada</item>
+        <item quantity="many">%d bloqueadas</item>
+        <item quantity="other">%d bloqueadas</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Permitido em %1$d de %2$d site</item>
+        <item quantity="many">Permitido em %1$d de %2$d sites</item>
+        <item quantity="other">Permitido em %1$d de %2$d sites</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Permitido em %d site</item>
+        <item quantity="many">Permitido em %d sites</item>
+        <item quantity="other">Permitido em %d sites</item>
+    </plurals>
+</resources>

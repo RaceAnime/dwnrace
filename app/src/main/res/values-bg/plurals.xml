@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d наскоро затворен раздел</item>
+        <item quantity="other">%d наскоро затворени раздела</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d раздел е архивиран днес</item>
+        <item quantity="other">%d раздела са архивирани днес</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d раздел е архивиран този месец</item>
+        <item quantity="other">%d раздела са архивирани този месец</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d раздел е архивиран тази седмица</item>
+        <item quantity="other">%d раздела са архивирани тази седмица</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Изтрити бяха %1$d файла</item>
+        <item quantity="one">Изтрит бе %1$d файл</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">Преместени бяха %1$d файла</item>
+        <item quantity="one">Преместен бе %1$d файл</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Файловете не бяха преместени. %1$s</item>
+        <item quantity="one">Файлът не бе преместен. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$d ч</item>
+        <item quantity="other">%1$d ч</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d запазен елемент</item>
+        <item quantity="other">%d запазени елемента</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d запазен файл</item>
+        <item quantity="other">%d запазени файла</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d отворен поверителен раздел</item>
+        <item quantity="other">%d отворени поверителни раздела</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Споделено · отворено още %d минута.</item>
+        <item quantity="other">Споделено · отворено още %d минути.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d разрешено</item>
+        <item quantity="other">%d разрешени</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d блокирано</item>
+        <item quantity="other">%d блокирани</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Разрешено за %1$d от %2$d уебсайт</item>
+        <item quantity="other">Разрешено за %1$d от %2$d уебсайта</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Разрешено за %d уебсайт</item>
+        <item quantity="other">Разрешено за %d уебсайта</item>
+    </plurals>
+</resources>

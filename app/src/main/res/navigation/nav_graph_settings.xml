@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph_settings"
+    app:startDestination="@id/settings">
+    <fragment
+        android:id="@+id/settings"
+        android:name="com.solarized.firedown.settings.SettingsFragment">
+        <action
+            android:id="@+id/action_settings_to_about"
+            app:destination="@id/settings_about"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_theme"
+            app:destination="@id/settings_theme"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_tracking"
+            app:destination="@id/settings_tracking"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_blocked_stats"
+            app:destination="@id/settings_blocked_stats"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_doh"
+            app:destination="@id/settings_doh"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_lock"
+            app:destination="@id/settings_lock"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_search"
+            app:destination="@id/settings_search"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_quit"
+            app:destination="@id/settings_quit"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_tabs"
+            app:destination="@id/settings_tabs"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_security"
+            app:destination="@id/settings_security"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_translations"
+            app:destination="@id/settings_translations"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_addons"
+            app:destination="@id/settings_addons"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_direct_share"
+            app:destination="@id/settings_direct_share"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_sync"
+            app:destination="@id/settings_sync"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_settings_to_share_app"
+            app:destination="@id/settings_share_app"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/settings_share_app"
+        android:name="com.solarized.firedown.settings.ShareAppFragment"
+        tools:layout="@layout/fragment_share_app" />
+    <fragment
+        android:id="@+id/settings_security"
+        android:name="com.solarized.firedown.settings.SecurityFragment" />
+    <fragment
+        android:id="@+id/settings_translations"
+        android:name="com.solarized.firedown.settings.TranslationsFragment" />
+    <fragment
+        android:id="@+id/settings_addons"
+        android:name="com.solarized.firedown.settings.AddonsFragment">
+        <action
+            android:id="@+id/action_addons_to_detail"
+            app:destination="@id/settings_addon_detail"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/settings_addon_detail"
+        android:name="com.solarized.firedown.settings.AddonDetailFragment">
+        <action
+            android:id="@+id/action_addon_detail_to_options"
+            app:destination="@id/settings_addon_options"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_addon_detail_to_sites"
+            app:destination="@id/settings_addon_sites"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/settings_addon_sites"
+        android:name="com.solarized.firedown.settings.AddonSiteAccessFragment" />
+    <fragment
+        android:id="@+id/settings_addon_options"
+        android:name="com.solarized.firedown.settings.AddonOptionsFragment"
+        tools:layout="@layout/fragment_addon_options" />
+    <fragment
+        android:id="@+id/settings_direct_share"
+        android:name="com.solarized.firedown.settings.DirectShareFragment" />
+    <fragment
+        android:id="@+id/settings_tabs"
+        android:name="com.solarized.firedown.settings.TabsFragment" />
+    <fragment
+        android:id="@+id/settings_about"
+        android:name="com.solarized.firedown.settings.AboutFragment">
+        <action
+            android:id="@+id/action_about_to_license"
+            app:destination="@id/settings_license"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/settings_theme"
+        android:name="com.solarized.firedown.settings.ThemeFragment" />
+    <fragment
+        android:id="@+id/settings_doh"
+        android:name="com.solarized.firedown.settings.DohFragment" />
+    <fragment
+        android:id="@+id/settings_search"
+        android:name="com.solarized.firedown.settings.SearchFragment" />
+    <fragment
+        android:id="@+id/settings_lock"
+        android:name="com.solarized.firedown.settings.LockFragment" />
+    <fragment
+        android:id="@+id/settings_tracking"
+        android:name="com.solarized.firedown.settings.TrackingFragment">
+        <action
+            android:id="@+id/action_tracking_to_query_params"
+            app:destination="@id/settings_query_params"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/settings_query_params"
+        android:name="com.solarized.firedown.settings.QueryParamsFragment" />
+    <fragment
+        android:id="@+id/settings_blocked_stats"
+        android:name="com.solarized.firedown.settings.BlockedStatsFragment" />
+    <fragment
+        android:id="@+id/settings_license"
+        android:name="com.solarized.firedown.settings.LicenseFragment" />
+    <dialog
+        android:id="@+id/dialog_delete_browsing"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteBrowsingDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_downloads_free"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsDialogFragment" />
+    <dialog
+        android:id="@+id/dialog_downloads_path"
+        android:name="com.solarized.firedown.phone.dialogs.DownloadsDialogFragment" />
+    <fragment
+        android:id="@+id/settings_feedback"
+        android:name="com.solarized.firedown.settings.FeedbackFragment"
+        tools:layout="@layout/fragment_feedback" />
+    <dialog
+        android:id="@+id/dialog_delete_password"
+        android:name="com.solarized.firedown.phone.dialogs.DeleteLoginDialogFragment" />
+    <fragment
+        android:id="@+id/settings_quit"
+        android:name="com.solarized.firedown.settings.QuitFragment" />
+    <fragment
+        android:id="@+id/settings_sync"
+        android:name="com.solarized.firedown.settings.SyncSettingsFragment">
+        <action
+            android:id="@+id/action_sync_to_files"
+            app:destination="@id/settings_cloud_backup_files"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <!-- The "Delete cloud data" door → its two-row sub-screen. -->
+        <action
+            android:id="@+id/action_sync_to_delete"
+            app:destination="@id/settings_cloud_delete"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <!-- Scanning a recovery code off another device. No anims: the
+             destination is a full-screen DIALOG (see below). -->
+        <action
+            android:id="@+id/action_sync_to_scan"
+            app:destination="@id/p2p_scan" />
+        <!-- "Where to back up": the places sheet. No anims: a bottom sheet
+             brings its own. The pick comes back on this entry's handle. -->
+        <action
+            android:id="@+id/action_sync_to_places"
+            app:destination="@id/dialog_backup_places" />
+        <!-- "Where to back up" → WebDAV server: the sign-in page. -->
+        <action
+            android:id="@+id/action_sync_to_webdav"
+            app:destination="@id/settings_webdav"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <!-- "Where to back up" → S3 storage: the bucket's sign-in page. -->
+        <action
+            android:id="@+id/action_sync_to_s3"
+            app:destination="@id/settings_s3"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <!-- Sign in to a WebDAV server as the backup place. A full page, not a
+         dialog, for the feedback page's reasons: three fields, helper lines
+         that wrap, and the keyboard up the whole time. -->
+    <fragment
+        android:id="@+id/settings_webdav"
+        android:name="com.solarized.firedown.settings.WebDavConnectFragment"
+        tools:layout="@layout/fragment_webdav_connect" />
+    <!-- An S3 bucket as the backup place: the WebDAV page's shape, with the
+         bucket's fields. -->
+    <fragment
+        android:id="@+id/settings_s3"
+        android:name="com.solarized.firedown.settings.S3ConnectFragment"
+        tools:layout="@layout/fragment_s3_connect" />
+    <!-- The SAME scanner the P2P share screens use, reached here for the
+         recovery code. A <dialog>, NOT a <fragment>, for the reason in
+         P2pScanFragment's class doc — and it matters here too: the result is
+         delivered to the PREVIOUS back-stack entry's SavedStateHandle, so
+         settings_sync must still be on the stack (and alive) when the scan
+         lands. A <fragment> destination would destroy its view first.
+         Registered in this graph as well as nav_graph_downloads because the
+         two activities host different graphs; same class, no duplication. -->
+    <dialog
+        android:id="@+id/p2p_scan"
+        android:name="com.solarized.firedown.phone.fragments.P2pScanFragment"
+        android:label="fragment_p2p_scan"
+        tools:layout="@layout/fragment_p2p_scan" />
+    <fragment
+        android:id="@+id/settings_cloud_delete"
+        android:name="com.solarized.firedown.settings.CloudDeleteFragment" />
+    <fragment
+        android:id="@+id/settings_cloud_backup_files"
+        android:name="com.solarized.firedown.settings.CloudBackupListFragment">
+        <action
+            android:id="@+id/action_cloud_backup_files_to_item_sheet"
+            app:destination="@id/dialog_cloud_backup_item" />
+        <!-- Deliberately a PLAIN push, no popUpTo: Cloud is a sibling screen
+             visited FROM this list, so Back must return here, not skip to the
+             caller. (The list itself was opened with popUpTo settings inclusive,
+             so a second Back still leaves the settings tree for Downloads.)
+             This is the only route from the Backups list to the Cloud screen —
+             for a set-up account the Downloads overflow lands on this list, not
+             on Cloud, so without it the recovery code / erasure rows / FAQ were
+             reachable only from the Home or Browser popup. -->
+        <action
+            android:id="@+id/action_cloud_backup_files_to_sync"
+            app:destination="@id/settings_sync"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+    <dialog
+        android:id="@+id/dialog_backup_places"
+        android:name="com.solarized.firedown.settings.BackupPlacesSheetDialogFragment"
+        tools:layout="@layout/fragment_dialog_backup_places" />
+    <dialog
+        android:id="@+id/dialog_cloud_backup_item"
+        android:name="com.solarized.firedown.settings.CloudBackupItemSheetDialogFragment" />
+</navigation>

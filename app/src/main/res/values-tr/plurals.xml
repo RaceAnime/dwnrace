@@ -1,0 +1,68 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">%1$d dosya silindi</item>
+        <item quantity="one">%1$d dosya silindi</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d dosya taşındı</item>
+        <item quantity="one">%1$d dosya taşındı</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Dosyalar taşınamadı. %1$s</item>
+        <item quantity="one">Dosya taşınamadı. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$ds</item>
+        <item quantity="other">%1$ds</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d yakın zamanda kapatılan sekme</item>
+        <item quantity="other">%d yakın zamanda kapatılan sekme</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">Bugün %d sekme arşivlendi</item>
+        <item quantity="other">Bugün %d sekme arşivlendi</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">Bu ay %d sekme arşivlendi</item>
+        <item quantity="other">Bu ay %d sekme arşivlendi</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">Bu hafta %d sekme arşivlendi</item>
+        <item quantity="other">Bu hafta %d sekme arşivlendi</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d öğe kaydedildi</item>
+        <item quantity="other">%d öğe kaydedildi</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d dosya kaydedildi</item>
+        <item quantity="other">%d dosya kaydedildi</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d gizli sekme açık</item>
+        <item quantity="other">%d gizli sekme açık</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Paylaşıldı · %d dakika daha açık.</item>
+        <item quantity="other">Paylaşıldı · %d dakika daha açık.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d izin verildi</item>
+        <item quantity="other">%d izin verildi</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d engellendi</item>
+        <item quantity="other">%d engellendi</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">%2$d web sitesinin %1$d tanesinde izinli</item>
+        <item quantity="other">%2$d web sitesinin %1$d tanesinde izinli</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">%d web sitesinde izinli</item>
+        <item quantity="other">%d web sitesinde izinli</item>
+    </plurals>
+</resources>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="address_bar_height">64dp</dimen>
+    <dimen name="address_bar_inset">16dp</dimen>
+    <dimen name="address_bar_margin">8dp</dimen>
+    <dimen name="address_bar_padding">16dp</dimen>
+    <dimen name="address_bar_radius">24dp</dimen>
+    <dimen name="address_bar_radius_focused">24dp</dimen>
+    <dimen name="app_bar_size">64dp</dimen>
+    <dimen name="app_bar_icon_size">24dp</dimen>
+    <!-- Home search glyph is a layer-list: the 24dp magnifier (inset to the same
+         12..36dp band as the 24dp-centered browser shield) plus a 14dp dropdown
+         caret to its right. Box is the full 48dp button so the caret has room at
+         the right edge; the home hint text is indented (below) to clear it. -->
+    <dimen name="app_bar_icon_size_home">48dp</dimen>
+    <!-- Home only: start margin for the address-bar hint/edit text, replacing the
+         browser's -6dp, so the text begins after the home search glyph's caret
+         instead of under it. Browser keeps -6dp (the shield needs no extra room). -->
+    <dimen name="address_bar_home_text_inset">8dp</dimen>
+    <dimen name="app_bar_fab_elevation">12dp</dimen>
+    <dimen name="app_bar_fab_margin">16dp</dimen>
+    <dimen name="autocomplete_elevation">20dp</dimen>
+    <dimen name="button_icons_padding">8dp</dimen>
+    <dimen name="card_radius">8dp</dimen>
+    <dimen name="dialog_padding_standard">20dp</dimen>
+    <dimen name="divider_height">4dp</dimen>
+    <dimen name="divider_width">60dp</dimen>
+    <dimen name="divider_margin_top">6dp</dimen>
+    <dimen name="empty_image_height_big">160dp</dimen>
+    <dimen name="empty_image_button_width">150dp</dimen>
+    <dimen name="empty_text_padding">24dp</dimen>
+    <dimen name="fab_margin">48dp</dimen>
+    <dimen name="fab_margin_scrim">16dp</dimen>
+    <dimen name="floating_button">10dp</dimen>
+    <dimen name="icon_rounded">4dp</dimen>
+    <!-- Start/end margin for the browser popup quick-row so the first/last
+         icons don't hug the sheet edges. -->
+    <dimen name="quick_row_horizontal_padding">8dp</dimen>
+    <dimen name="list_autocomplete_search_height">50dp</dimen>
+    <dimen name="list_autocomplete_middle_height">58dp</dimen>
+    <dimen name="list_svg_width">220dp</dimen>
+    <dimen name="list_svg_height">100dp</dimen>
+    <dimen name="list_download_image_width">78dp</dimen>
+    <dimen name="list_download_image_height">64dp</dimen>
+    <dimen name="list_download_image_height_grid">110dp</dimen>
+    <dimen name="list_margin">8dp</dimen>
+    <!-- A small SVG (an icon) is drawn inside this inset of its square, not
+         stretched to fill it: about 2x a 24px icon on a phone's square. -->
+    <dimen name="capture_icon_inset">28dp</dimen>
+    <!-- One cell of the transparent-image checkerboard behind a square. -->
+    <dimen name="capture_checker_cell">8dp</dimen>
+    <dimen name="list_web_image_height">28dp</dimen>
+    <dimen name="list_web_empty_height">37dp</dimen>
+    <dimen name="list_item_margin">6dp</dimen>
+    <dimen name="list_spacing">8dp</dimen>
+    <!-- Incognito-in-progress banner bottom margin. The banner is always
+         followed by the first date header (fragment_item_header), which has a
+         fixed 20dp paddingTop. Negative margin cancels most of it so the gap
+         BELOW the banner (~8dp net) matches the gap ABOVE it (list_spacing),
+         instead of the lopsided 6 + 20 = 26dp. -->
+    <dimen name="max_dialog_width">500dp</dimen>
+    <!-- Cap for BottomSheetDialogFragment width via BottomSheetBehavior.setMaxWidth.
+         0dp = no cap (sheet stretches edge-to-edge), used in phone-portrait where
+         a full-width sheet is the expected affordance. Overridden in values-land
+         and values-sw600dp to keep the sheet anchored to the bottom-centre on
+         landscape phones / tablets instead of stretching across a wide screen. -->
+    <dimen name="bottom_sheet_max_width">0dp</dimen>
+    <!-- Portrait: cap the bottom sheet so long-content sheets (e.g. file-info
+         with a multi-paragraph description) don't grow to fill the whole
+         viewport — at that size the drag handle scrolls off-screen and the
+         sheet stops reading as a sheet. The internal RecyclerView scrolls
+         past this cap. values-land overrides to 0 (no cap), since landscape
+         is already height-constrained and capping further would be cramped.
+         BaseBottomSheetDialogFragment treats 0 as "no cap" via the same
+         sentinel as bottom_sheet_max_width. -->
+    <dimen name="bottom_sheet_max_height">640dp</dimen>
+    <dimen name="snack_bar_anchor_margin">2dp</dimen>
+    <dimen name="phone_icon_height">28dp</dimen>
+    <dimen name="progress_bar_elevation">12dp</dimen>
+    <dimen name="progress_bar_height">3.5dp</dimen>
+    <dimen name="tab_icon_width">18dp</dimen>
+    <dimen name="tab_icon_height">18dp</dimen>
+    <dimen name="tab_height">205dp</dimen>
+    <!-- Grouped card rows on every bottom sheet (SheetGroups / the
+         Firedown.Widget.SheetRowCard style): a group's outer corners, the
+         corners between its rows, the gap between rows and the gap between
+         groups. The security sheet set the figures; everything else shares
+         them, so a sheet that needs to change one changes all of them. -->
+    <dimen name="sheet_group_corner_outer">16dp</dimen>
+    <dimen name="sheet_group_corner_inner">4dp</dimen>
+    <dimen name="sheet_row_gap">2dp</dimen>
+    <!-- The protection banner's end padding: 16dp puts its chevron on the
+         rows' chevron column; 12dp beside its Turn on button, as the rows'
+         buttons sit. -->
+    <dimen name="protection_banner_end_chevron">16dp</dimen>
+    <dimen name="protection_banner_end_button">12dp</dimen>
+    <!-- The one-time DRM tip under the address bar's shield (popup_drm_shield_tip). -->
+    <dimen name="drm_tip_width">260dp</dimen>
+    <!-- An add-on's icon in a settings row or the Add-ons sheet: the row glyphs' size. -->
+    <dimen name="addon_icon_size">24dp</dimen>
+    <dimen name="addon_prompt_icon_size">48dp</dimen>
+    <!-- An add-on popup's page height in its sheet (the sheet's own cap still applies). -->
+    <dimen name="addon_popup_height">480dp</dimen>
+    <dimen name="sheet_group_gap">12dp</dimen>
+    <!-- Settings cards (CardPreferenceGroupAdapter): every settings screen's
+         rows sit in the sheets' grouped cards (the sheet_group_* corners and
+         sheet_row_gap above), inset by the same 16dp gutter. The card icon
+         frame is the stock androidx 56dp frame tightened to 24dp icon + 16dp
+         gap and the row padding is the sheet row's 16dp, so a card title
+         starts 56dp into its card — 72dp from the screen edge, where a
+         footnote (16dp padding + the stock 56dp frame) also starts. Category labels sit
+         16dp inside the card edge; a TITLE-LESS category is a bare group break
+         of settings_group_gap. -->
+    <dimen name="settings_card_gutter">16dp</dimen>
+    <dimen name="settings_card_icon_frame">40dp</dimen>
+    <dimen name="settings_card_row_padding">16dp</dimen>
+    <dimen name="settings_category_padding_top">20dp</dimen>
+    <dimen name="settings_category_padding_top_first">12dp</dimen>
+    <dimen name="settings_category_padding_bottom">8dp</dimen>
+    <dimen name="settings_group_gap">16dp</dimen>
+    <!-- Send directly: the QR's largest size, and its size beside phones
+         already listed (where it is the fallback). -->
+    <dimen name="p2p_qr_size">232dp</dimen>
+    <dimen name="p2p_qr_size_fallback">180dp</dimen>
+</resources>

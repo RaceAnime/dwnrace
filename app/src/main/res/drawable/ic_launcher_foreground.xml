@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- DwnRace aerodynamic cyan speed-download mark -->
+    <!-- Soft outer ring glow -->
+    <path
+        android:pathData="M54,22 A32,32 0 1,1 22,54"
+        android:fillColor="#00000000"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeColor="#3300ACC1" />
+    <!-- Upper racing chevron -->
+    <path
+        android:pathData="M36,34 L54,52 L72,34 L72,44 L54,62 L36,44 Z"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="36"
+                android:startY="34"
+                android:endX="72"
+                android:endY="62"
+                android:type="linear">
+                <item android:offset="0" android:color="#FF26E5F5" />
+                <item android:offset="1" android:color="#FF0097A7" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Primary downward speed arrow -->
+    <path
+        android:pathData="M32,48 L54,70 L76,48 L76,58 L54,80 L32,58 Z"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="32"
+                android:startY="48"
+                android:endX="76"
+                android:endY="80"
+                android:type="linear">
+                <item android:offset="0" android:color="#FF00B8D4" />
+                <item android:offset="1" android:color="#FF00606E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Ground finish bar -->
+    <path
+        android:pathData="M34,82 H74 C76.2,82 78,83.8 78,86 C78,88.2 76.2,90 74,90 H34 C31.8,90 30,88.2 30,86 C30,83.8 31.8,82 34,82 Z"
+        android:fillColor="#FF00838F" />
+</vector>

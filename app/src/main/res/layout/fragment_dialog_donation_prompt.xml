@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Donation sheet (DonationPromptSheetDialogFragment), the notifications
+  priming sheet's shape and illustration (ill_forest, the child holding out
+  a flower): illustration, title, one sentence, Not now + Donate.
+  When it may show is DonationPromptPolicy's; Donate opens the website's
+  donate page in a tab. The buttons reuse translated strings
+  (translate_not_now, settings_donate).
+  The picture and text scroll and the buttons stay below them: in landscape
+  or with a large font the sheet is taller than the screen, and the buttons
+  must stay reachable. wrap_content + weight lets the scroll view shrink
+  only when the whole sheet does not fit.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include layout="@layout/dialog_drag_handle" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fadingEdgeLength="24dp"
+        android:requiresFadingEdge="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <!-- 152 x 96, the picture's own 1200 x 760 ratio and the width it draws
+         at in the notifications priming sheet. At 210 x 133 it took a third
+         of the sheet and outweighed the ask (on-device, 2026-12). -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="152dp"
+        android:layout_height="96dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/ill_forest" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:accessibilityHeading="true"
+        android:gravity="center"
+        android:text="@string/donation_prompt_title"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/donation_prompt_body"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/donation_prompt_later"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/translate_not_now" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/donation_prompt_donate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:minWidth="140dp"
+            android:text="@string/settings_donate" />
+
+    </LinearLayout>
+
+</LinearLayout>

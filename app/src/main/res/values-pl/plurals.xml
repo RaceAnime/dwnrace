@@ -1,0 +1,96 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Usunięto %1$d pliku</item>
+        <item quantity="one">Usunięto %1$d plik</item>
+        <item quantity="few">Usunięto %1$d pliki</item>
+        <item quantity="many">Usunięto %1$d plików</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">Przeniesiono %1$d pliku</item>
+        <item quantity="one">Przeniesiono %1$d plik</item>
+        <item quantity="few">Przeniesiono %1$d pliki</item>
+        <item quantity="many">Przeniesiono %1$d plików</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Nie udało się przenieść plików. %1$s</item>
+        <item quantity="one">Nie udało się przenieść pliku. %1$s</item>
+        <item quantity="few">Nie udało się przenieść plików. %1$s</item>
+        <item quantity="many">Nie udało się przenieść plików. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dg</item>
+        <item quantity="few">%1$dg</item>
+        <item quantity="many">%1$dg</item>
+        <item quantity="other">%1$dg</item>
+    </plurals>
+
+    
+        <plurals name="archive_banner_title">
+        <item quantity="one">%d niedawno zamknięta karta</item>
+        <item quantity="few">%d niedawno zamknięte karty</item>
+        <item quantity="many">%d niedawno zamkniętych kart</item>
+        <item quantity="other">%d niedawno zamkniętych kart</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">%d karta zarchiwizowana dzisiaj</item>
+        <item quantity="few">%d karty zarchiwizowane dzisiaj</item>
+        <item quantity="many">%d kart zarchiwizowanych dzisiaj</item>
+        <item quantity="other">%d kart zarchiwizowanych dzisiaj</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">%d karta zarchiwizowana w tym tygodniu</item>
+        <item quantity="few">%d karty zarchiwizowane w tym tygodniu</item>
+        <item quantity="many">%d kart zarchiwizowanych w tym tygodniu</item>
+        <item quantity="other">%d kart zarchiwizowanych w tym tygodniu</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">%d karta zarchiwizowana w tym miesiącu</item>
+        <item quantity="few">%d karty zarchiwizowane w tym miesiącu</item>
+        <item quantity="many">%d kart zarchiwizowanych w tym miesiącu</item>
+        <item quantity="other">%d kart zarchiwizowanych w tym miesiącu</item>
+    </plurals>
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d zapisany element</item>
+        <item quantity="other">%d zapisanych elementów</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d zapisany plik</item>
+        <item quantity="other">%d zapisanych plików</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d otwarta karta prywatna</item>
+        <item quantity="few">%d otwarte karty prywatne</item>
+        <item quantity="many">%d otwartych kart prywatnych</item>
+        <item quantity="other">%d otwartych kart prywatnych</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Udostępniono · otwarte jeszcze przez %d minutę.</item>
+        <item quantity="few">Udostępniono · otwarte jeszcze przez %d minuty.</item>
+        <item quantity="many">Udostępniono · otwarte jeszcze przez %d minut.</item>
+        <item quantity="other">Udostępniono · otwarte jeszcze przez %d minuty.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d dozwolone</item>
+        <item quantity="few">%d dozwolone</item>
+        <item quantity="many">%d dozwolonych</item>
+        <item quantity="other">%d dozwolonych</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d zablokowane</item>
+        <item quantity="few">%d zablokowane</item>
+        <item quantity="many">%d zablokowanych</item>
+        <item quantity="other">%d zablokowanych</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Dozwolone na %1$d z %2$d strony</item>
+        <item quantity="few">Dozwolone na %1$d z %2$d stron</item>
+        <item quantity="many">Dozwolone na %1$d z %2$d stron</item>
+        <item quantity="other">Dozwolone na %1$d z %2$d stron</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Dozwolone na %d stronie</item>
+        <item quantity="few">Dozwolone na %d stronach</item>
+        <item quantity="many">Dozwolone na %d stronach</item>
+        <item quantity="other">Dozwolone na %d stronach</item>
+    </plurals>
+</resources>

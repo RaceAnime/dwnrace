@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translations sub-screen (TranslationsFragment) — Gecko's built-in
+     translator. Two switches (the master pref and the offer card), then
+     FOUR DYNAMIC lists the fragment fills from GeckoView's RuntimeTranslation
+     API: the languages marked "always translate" and "never translate"
+     (Gecko's own per-language store, the same one the offer card's ⋮ and
+     the sheet's switches write — tap a row to un-mark, "Add language" to
+     mark one from the supported list), the language models downloaded to
+     the device (tap to delete — they are the feature's only storage cost,
+     tens of MB per language) and the sites marked "never translate" (tap
+     to un-mark). No category header over the switches: two rows don't
+     earn one. The list categories keep theirs because a bare list of
+     language names needs a label to read as anything. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="com.solarized.firedown.preferences.translations.enabled"
+        android:summary="@string/settings_translations_enabled_summary"
+        android:title="@string/settings_translations_enabled"
+        app:icon="@drawable/translate_24"
+        app:singleLineTitle="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:dependency="com.solarized.firedown.preferences.translations.enabled"
+        android:key="com.solarized.firedown.preferences.translations.offer"
+        android:summary="@string/settings_translations_offer_summary"
+        android:title="@string/settings_translations_offer"
+        app:iconSpaceReserved="true"
+        app:singleLineTitle="false" />
+
+    <!-- The one honest disclosure: the per-language model download from
+         Mozilla is the feature's ONLY network touch. It lives HERE as a
+         static notice row (the settings_tabs archive-retention footnote
+         shape), not in the root Settings row's summary — a root summary is
+         a one-line label for the door, and it carried two sentences. A
+         FootnotePreference: flat under the switch card, not a card itself. -->
+    <com.solarized.firedown.settings.ui.FootnotePreference
+        android:key="com.solarized.firedown.preferences.translations.notice"
+        android:persistent="false"
+        android:selectable="false"
+        android:summary="@string/settings_translations_notice"
+        app:iconSpaceReserved="true" />
+
+    <PreferenceCategory
+        android:key="com.solarized.firedown.preferences.translations.always.category"
+        android:title="@string/settings_translations_always_title"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.always.empty"
+            android:selectable="false"
+            android:summary="@string/settings_translations_languages_empty"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.always.add"
+            android:title="@string/settings_translations_add_language"
+            app:icon="@drawable/add_24" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="com.solarized.firedown.preferences.translations.never.category"
+        android:title="@string/settings_translations_never_title"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.never.empty"
+            android:selectable="false"
+            android:summary="@string/settings_translations_languages_empty"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.never.add"
+            android:title="@string/settings_translations_add_language"
+            android:summary="@string/settings_translations_never_summary"
+            app:icon="@drawable/add_24"
+            app:singleLineTitle="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="com.solarized.firedown.preferences.translations.models.category"
+        android:title="@string/settings_translations_models_title"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.models.empty"
+            android:selectable="false"
+            android:summary="@string/settings_translations_models_empty"
+            app:iconSpaceReserved="false" />
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.models.clear"
+            android:title="@string/settings_translations_models_delete_all"
+            app:icon="@drawable/ic_baseline_delete_24" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="com.solarized.firedown.preferences.translations.sites.category"
+        android:title="@string/settings_translations_sites_title"
+        app:iconSpaceReserved="false">
+
+        <Preference
+            android:key="com.solarized.firedown.preferences.translations.sites.empty"
+            android:selectable="false"
+            android:summary="@string/settings_translations_sites_empty"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

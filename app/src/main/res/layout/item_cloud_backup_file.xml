@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One backed-up file row (CloudBackupFileAdapter). Faithfully mirrors the
+  Downloads list row (fragment_download_item.xml): a MaterialCardView root with
+  no stroke / no elevation, an 8dp-inset ConstraintLayout, the same
+  list_download_image thumbnail (mask_image_rounded, centerCrop) on the left, and
+  a vertical text column — filename (TitleSmall) + a 'MIME · size · date' meta
+  line (the mime chip uses MimePrimaryLabel and carries its own trailing ' · ',
+  exactly like Downloads). The right edge holds a ⋮ action button that opens the
+  per-item bottom sheet (Restore / Remove); in multi-select the adapter swaps it
+  for the selection check IN THE SAME SLOT (button INVISIBLE, check VISIBLE) so the
+  row never reflows — identical to the Downloads list selection chrome.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cb_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:minHeight="@dimen/list_download_image_height">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/cb_thumb"
+            android:layout_width="@dimen/list_download_image_width"
+            android:layout_height="@dimen/list_download_image_height"
+            android:background="@drawable/mask_image_rounded"
+            android:contentDescription="@null"
+            android:duplicateParentState="true"
+            android:outlineProvider="background"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Action button (⋮): opens the per-item sheet; the adapter swaps it for
+             the selection check in multi-select. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cb_action"
+            style="@style/Theme.FireDown.More.Button"
+            app:icon="@drawable/ic_baseline_more_vert_24"
+            app:iconTint="?attr/colorOnSurfaceVariant"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Selection check — sits in the SAME slot as the action button (the
+             adapter flips them on the multi-select toggle), so the row geometry is
+             stable. GONE outside selection; the card also takes a tonal wash when
+             selected (set in the adapter). -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/cb_selected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/cb_action"
+            app:layout_constraintEnd_toEndOf="@id/cb_action"
+            app:layout_constraintStart_toStartOf="@id/cb_action"
+            app:layout_constraintTop_toTopOf="@id/cb_action"
+            app:srcCompat="@drawable/ic_baseline_check_circle_24"
+            app:tint="?attr/brandInk" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/list_margin"
+            android:paddingEnd="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/cb_action"
+            app:layout_constraintStart_toEndOf="@id/cb_thumb"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/cb_name"
+                style="@style/TextAppearance.Material3.TitleSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="The Knight Who Chose the Dawn" />
+
+            <!-- Meta line: mime label · size. The mime label carries its own
+                 trailing ' · ' (appended by the adapter), so it doubles as the
+                 separator — same pattern as the Downloads row's mime · domain. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/cb_mime"
+                    style="@style/MimePrimaryLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="VÍDEO · " />
+
+                <TextView
+                    android:id="@+id/cb_size"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="11sp"
+                    tools:text="56 MB" />
+
+            </LinearLayout>
+
+            <!-- Third line: the backed-up date — mirrors the Downloads row's
+                 status line, so a 64dp thumbnail row reads as three balanced
+                 lines instead of two centred ones with dead space. -->
+            <TextView
+                android:id="@+id/cb_date"
+                style="@style/TextAppearance.Material3.BodySmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="2 minutes ago" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

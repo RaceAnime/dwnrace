@@ -1,0 +1,60 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="other">%d thẻ đã đóng gần đây</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="other">%d thẻ đã được lưu trữ hôm nay</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="other">%d thẻ đã được lưu trữ tháng này</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="other">%d thẻ đã được lưu trữ tuần này</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Đã xóa %1$d tệp</item>
+        <item quantity="one">Đã xóa %1$d tệp</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">Đã chuyển %1$d tệp</item>
+        <item quantity="one">Đã chuyển %1$d tệp</item>
+    </plurals>
+    <plurals name="downloads_group_files">
+        <item quantity="other">%d tệp</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Không thể chuyển các tệp. %1$s</item>
+        <item quantity="one">Không thể chuyển tệp. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="other">%1$dg</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">Đã lưu %d mục</item>
+        <item quantity="other">Đã lưu %d mục</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">Đã lưu %d tệp</item>
+        <item quantity="other">Đã lưu %d tệp</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="other">%d thẻ riêng tư đang mở</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="other">Đã chia sẻ · còn mở %d phút nữa.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="other">%d được cho phép</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="other">%d bị chặn</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="other">Được phép trên %1$d/%2$d trang web</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="other">Được phép trên %d trang web</item>
+    </plurals>
+</resources>

@@ -1,0 +1,72 @@
+Firedown
+Copyright (c) 2026 solarizeddev
+
+Firedown's own source code is licensed under the MIT License.
+See LICENSE for full terms.
+
+================================================================================
+Third-party components
+================================================================================
+
+This software bundles or links the following third-party components. Each
+component remains under its own license. The combined binary distribution
+(the APK) is governed by the most restrictive license among bundled
+components, which is currently GPL-3.0 (from uBlock Origin).
+
+--------------------------------------------------------------------------------
+GeckoView
+  Copyright (c) Mozilla Foundation
+  License: Mozilla Public License 2.0
+  https://mozilla.github.io/geckoview/
+
+--------------------------------------------------------------------------------
+Firefox webcompat interventions
+  Copyright (c) Mozilla Foundation
+  License: Mozilla Public License 2.0
+  https://github.com/mozilla-firefox/firefox (browser/extensions/webcompat)
+
+  Ported, each in its own file with its MPL header:
+  app/src/main/assets/youtube/pip-fix.js and webcompat.js.
+
+--------------------------------------------------------------------------------
+XZ for Java
+  Lasse Collin and contributors
+  License: BSD Zero Clause License (0BSD)
+  https://tukaani.org/xz/java.html
+
+  Unpacks the compressed update APK and the streams of an update patch.
+
+--------------------------------------------------------------------------------
+bsdiff (algorithm, release tooling only)
+  Copyright 2003-2005 Colin Percival
+  License: BSD 2-Clause
+  https://www.daemonology.net/bsdiff/
+
+  app/src/updatetool/.../UpdateDiff.java ports bsdiff 4.3 to make update
+  patches at release time; it is not part of the APK.
+
+--------------------------------------------------------------------------------
+uBlock Origin
+  Copyright (c) Raymond Hill
+  License: GNU General Public License v3.0
+  https://github.com/gorhill/uBlock
+
+--------------------------------------------------------------------------------
+FFmpeg
+  Copyright (c) FFmpeg developers
+  License: GNU Lesser General Public License v2.1 or later
+  https://ffmpeg.org/
+
+  Firedown links a build of FFmpeg with project-specific patches. The
+  patches and build configuration are maintained in a separate repository:
+
+    https://github.com/solarizeddev/firedown-ffmpeg
+
+  Per LGPL-2.1, users have the right to replace the bundled FFmpeg library
+  with a modified version. Build instructions for producing a compatible
+  libavformat from source are documented in that repository.
+
+--------------------------------------------------------------------------------
+
+For a complete list of build-time dependencies and their licenses, see the
+build manifest (app/build.gradle and the generated dependency report).

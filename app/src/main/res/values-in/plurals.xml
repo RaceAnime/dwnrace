@@ -1,0 +1,62 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="other">%d tab yang baru saja ditutup</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="other">%d tab diarsipkan hari ini</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="other">%d tab diarsipkan bulan ini</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="other">%d tab diarsipkan pekan ini</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="one">%1$d file dihapus</item>
+        <item quantity="other">%1$d file dihapus</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="one">%1$d file dipindahkan</item>
+        <item quantity="other">%1$d file dipindahkan</item>
+    </plurals>
+    <plurals name="downloads_group_files">
+        <item quantity="other">%d berkas</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="one">Tidak dapat memindahkan file. %1$s</item>
+        <item quantity="other">Tidak dapat memindahkan file. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="other">%1$djam</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d item disimpan</item>
+        <item quantity="other">%d item disimpan</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d file disimpan</item>
+        <item quantity="other">%d file disimpan</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="other">%d tab pribadi terbuka</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="other">Dibagikan · terbuka %d menit lagi.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d diizinkan</item>
+        <item quantity="other">%d diizinkan</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d diblokir</item>
+        <item quantity="other">%d diblokir</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="other">Diizinkan di %1$d dari %2$d situs web</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="other">Diizinkan di %d situs web</item>
+    </plurals>
+</resources>

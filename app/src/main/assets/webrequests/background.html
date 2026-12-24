@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WebRequests Interceptor Page</title>
+</head>
+<body>
+<script src="js/regex.js" type="module"></script>
+<script src="js/parser-blocklist.js" type="module"></script>
+<script src="js/requests.js" type="module"></script>
+<script src="js/cookies.js" type="module"></script>
+<!-- The per-site parsers (the former monolithic parser-background.js, once a
+     classic script): now ES modules under js/parsers/, entered through
+     index.js. Everything is a module, so the old classic-vs-deferred
+     execution-order trap (and its typeof-guarded globalThis reads) is gone —
+     cross-module access is explicit imports, and tag order no longer
+     matters beyond aesthetics. -->
+<script src="js/parsers/index.js" type="module"></script>
+</body>
+</html>

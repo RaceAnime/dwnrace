@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Downloads list row. Three logical layers inside the MaterialCardView:
+  thumbnail on the left, text column in the middle, action button on
+  the right edge. The text column is a vertical LinearLayout
+  (gravity=center_vertical) so its three lines — filename,
+  mime · domain, status — distribute evenly inside the row and stay
+  visually balanced regardless of which status variant is showing.
+
+  mime_text is the list-mode plain-text label (style
+  MimePrimaryLabel); the adapter appends ' · ' so the line reads as
+  'VÍDEO · youtube.com'. Grid uses the filled chip style in its own
+  layout — see fragment_download_item_grid.xml.
+
+  status_text is a single TextView whose text + color are set by the
+  adapter for finished / queued / error states. Progress is its own
+  row because it pairs percent text with a LinearProgressIndicator,
+  which doesn't compose with a single TextView. Previously each state
+  was a separate TextView with mutual VISIBLE/GONE toggling — three
+  views per row that the layout pass had to measure even though only
+  one was ever shown.
+
+  Selection checkmark (item_download_selected) lives as an overlay
+  inside the card. When action mode is on, the adapter flips it
+  VISIBLE; it sits on top of the thumbnail's top-left corner rather
+  than pushing the whole card right. Previously the card was wrapped
+  in an outer LinearLayout next to the checkmark; that wrapper is
+  gone — the MaterialCardView is the root, so the recycler builds one
+  fewer ViewGroup per row.
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <!-- Files-by-Google pattern: card has no stroke and (per the
+         adapter) a transparent default background, so the only thing
+         that ever paints is the selected wash. The 8dp horizontal
+         margin insets the thumbnail from the card edge so the wash
+         reads as a pill around the row rather than a flush band.
+         Combined with the row decoration's 8dp gutter, the thumbnail
+         starts 16dp from the screen edge — same column as the
+         section header (which has its own 8dp internal padding).
+         Vertical 4dp top + 4dp bottom keeps the row at the M3
+         three-line metric (64dp thumb + 8dp = 72dp). -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:minHeight="@dimen/list_download_image_height">
+
+        <!-- Thumbnail. Landscape aspect picked to match captured
+             media (16:9 video, magazine imagery). Sizing comes from
+             list_download_image_width / _height — overridden per
+             device class under res/values-sw600dp and -sw720dp so
+             tablets and foldable inner displays get a larger
+             thumbnail without rewriting the row layout. The same
+             dimens drive fragment_tabs_item_list, so both 'list row
+             with thumbnail' surfaces scale together. -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/image"
+            android:layout_width="@dimen/list_download_image_width"
+            android:layout_height="@dimen/list_download_image_height"
+            android:background="@drawable/mask_image_rounded"
+            android:contentDescription="@null"
+            android:duplicateParentState="true"
+            android:outlineProvider="background"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Progress overlay on thumbnail (PROGRESS only) -->
+        <com.solarized.firedown.ui.ProgressOverlayView
+            android:id="@+id/image_progress"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/image"
+            app:layout_constraintEnd_toEndOf="@id/image"
+            app:layout_constraintStart_toStartOf="@id/image"
+            app:layout_constraintTop_toTopOf="@id/image" />
+
+        <!-- NO cloud badge on the thumbnail in the LIST — the mark leads
+             the FACTS line instead (see DownloadItemAdapter's statusText bind
+             for the placement and the Drive precedent behind it). The GRID tile
+             keeps its corner overlay: its caption has no facts line with room
+             to prefix, and the tile sits on artwork where an overlay reads
+             cleanly. Two surfaces, two placements, on purpose.
+
+             History worth not repeating: three attempts put the mark in the
+             META line above — leading it indented the all-caps VIDEO column,
+             trailing it sat behind ellipsize="end" where a long domain
+             truncates the mark away, and its own ' · ' put one character in two
+             inks because the two middots live in different TextViews. The facts
+             line has none of those problems: it opens with a duration, already
+             a different width on every row, so there is no column to break, and
+             nothing follows the mark that could ellipsize it out. -->
+
+        <!-- Selection checkmark — sits in the same slot as the more
+             button on the right edge; the adapter swaps them on the
+             action-mode toggle (action button INVISIBLE, this VISIBLE).
+             That keeps the row geometry stable (no reflow when
+             entering/leaving action mode) and gives the check icon a
+             plain surface to render against instead of overlaying it
+             on arbitrary thumbnail content. -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/item_download_selected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/item_download_action"
+            app:layout_constraintEnd_toEndOf="@id/item_download_action"
+            app:layout_constraintStart_toStartOf="@id/item_download_action"
+            app:layout_constraintTop_toTopOf="@id/item_download_action"
+            app:srcCompat="@drawable/ic_baseline_check_circle_24" />
+
+        <!-- Text column: filename / meta line / status. wrap_content
+             with top+bottom parent constraints — centred when the
+             column is shorter than the thumbnail, but the row
+             expands when it's taller (large font scales). Letting
+             the row grow instead of capping at 64dp keeps the
+             meta / status lines from clipping at accessibility
+             font scales. -->
+        <LinearLayout
+            android:id="@+id/text_column"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/list_margin"
+            android:paddingEnd="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/item_download_action"
+            app:layout_constraintStart_toEndOf="@id/image"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/file_name"
+                style="@style/TextAppearance.Material3.TitleSmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="The Knight Who Chose the Dawn" />
+
+            <!-- Meta line: mime label · domain — TEXT ONLY. The mime label
+                 carries its own trailing ' · ' (appended by the adapter), so
+                 it doubles as the separator — no globe icon between the two
+                 (it was decoration: identical on every row and redundant
+                 with both the domain text and that separator), and no cloud
+                 badge either — that lives on the thumbnail corner now, see
+                 its comment above for the two rejected inline placements. -->
+            <LinearLayout
+                android:id="@+id/row_meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mime_text"
+                    style="@style/MimePrimaryLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="VÍDEO · " />
+
+                <TextView
+                    android:id="@+id/file_url"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textSize="11sp"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="youtube.com" />
+
+            </LinearLayout>
+
+            <!-- Status row: one of progress / unified status visible at
+                 a time. The unified status_text covers FINISHED ('size ·
+                 date'), QUEUED ('Pending…'), and ERROR (red message) —
+                 the adapter sets text + color based on state. PROGRESS
+                 stays its own row because it pairs a percent label with
+                 a LinearProgressIndicator. -->
+
+            <!-- PROGRESS: percent + bar inline. -->
+            <LinearLayout
+                android:id="@+id/progress_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/progress_text"
+                    style="@style/TextAppearance.Material3.BodySmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="80%" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_bar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:indeterminate="true"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorTrackGapSize="0dp"
+                    app:trackCornerRadius="50%"
+                    app:trackStopIndicatorSize="0dp"
+                    app:trackThickness="5dp" />
+
+            </LinearLayout>
+
+            <!-- FINISHED ('size · date') / QUEUED ('Pending…') /
+                 ERROR (red message). The adapter swaps text and
+                 textColor based on the entity's status. -->
+            <TextView
+                android:id="@+id/status_text"
+                style="@style/TextAppearance.Material3.BodySmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone"
+                tools:text="11.6 MB · 20 may 2026" />
+
+        </LinearLayout>
+
+        <!-- Action button (more / remove) -->
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/item_download_action"
+            style="@style/Theme.FireDown.More.ImageButton"
+            app:srcCompat="@drawable/ic_baseline_more_vert_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

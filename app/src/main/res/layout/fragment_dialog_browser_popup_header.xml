@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Browser popup quick-row, ROW 1 of 2: transient chrome controls —
+    Back · Forward · Bookmark · Refresh. Row 2 is the page-actions icon
+    row (Find · Desktop · Share · Save), inlined in the parent layout
+    (fragment_dialog_browser_popup) right below this include with NO
+    divider between them — the two rows read as one action block. New-tab
+    actions stay in the text list.
+
+    The Bookmark STAR sits in position 3 of 4 — promoted here from a
+    buried "Bookmark page" list row so the single most-frequent quick
+    action is one tap away and self-identifying (outline → filled amber
+    "Saved"). The star toggles IN PLACE (it does not dismiss the sheet
+    like the other buttons) and is the only column that repaints on
+    state; its icon/label/tint + the confirmation toast (Edit/Undo) are
+    driven from PopupBrowserSheetDialogFragment.
+
+    Four EVEN columns (minWidth 0 so weight fully controls the width —
+    no off-centre gaps), inset from the sheet edges by
+    quick_row_horizontal_padding. All buttons share
+    Firedown.Widget.PopupQuickRowButton — zero inset + 0dp inner
+    horizontal padding — single line.
+
+    Long localised labels: the fragment drops BOTH rows to icon-only
+    together rather than wrapping, scrolling or truncating. The decision
+    is two-stage: a pre-layout estimate (QuickRowLabels.iconOnly, from
+    width + font scale) picks the initial mode with no flicker, then a
+    post-measure check drops to icon-only if ANY translated label in
+    either row would still ellipsize at its real column width — so a
+    locale with wider labels than the English calibration degrades
+    cleanly. The icons never move, so the star never re-hides; row-2
+    buttons carry a short visible label plus the FULL name as
+    contentDescription + a long-press tooltip, so icon-only stays
+    accessible.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/popup_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/quick_row_horizontal_padding">
+
+
+    <com.solarized.firedown.ui.browser.BackwardBrowserButton
+        android:id="@+id/popup_go_backward"
+        style="@style/Firedown.Widget.PopupQuickRowButton"
+        app:icon="@drawable/ic_chevron_back_24"
+        android:text="@string/browser_menu_back" />
+
+
+    <com.solarized.firedown.ui.browser.ForwardBrowserButton
+        android:id="@+id/popup_go_forward"
+        style="@style/Firedown.Widget.PopupQuickRowButton"
+        app:icon="@drawable/ic_chevron_right_24"
+        android:text="@string/browser_menu_forward" />
+
+
+    <!-- Bookmark star (position 3 of 4). Toggles in place — icon
+         (border → filled), label (Bookmark → Saved) and tint (amber
+         colorPrimary when saved) are repainted by applyStarState().
+         The XML defaults render the unsaved state. -->
+    <com.solarized.firedown.ui.browser.BookmarkBrowserButton
+        android:id="@+id/popup_bookmark_star"
+        style="@style/Firedown.Widget.PopupQuickRowButton"
+        app:icon="@drawable/bookmark_light_24"
+        android:text="@string/browser_menu_bookmark_short" />
+
+
+    <com.solarized.firedown.ui.browser.ReloadBrowserButton
+        android:id="@+id/popup_reload"
+        style="@style/Firedown.Widget.PopupQuickRowButton"
+        app:icon="@drawable/refresh_light_24"
+        android:text="@string/browser_menu_refresh" />
+
+
+</LinearLayout>

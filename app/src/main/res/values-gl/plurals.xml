@@ -1,0 +1,28 @@
+<resources>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Elimináronse %1$d ficheiros</item>
+        <item quantity="one">Eliminouse %1$d ficheiro</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">Movéronse %1$d ficheiros</item>
+        <item quantity="one">Moveuse %1$d ficheiro</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Non se puideron mover os ficheiros. %1$s</item>
+        <item quantity="one">Non se puido mover o ficheiro. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="other">%1$dh</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d elemento gardado</item>
+        <item quantity="other">%d elementos gardados</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d ficheiro gardado</item>
+        <item quantity="other">%d ficheiros gardados</item>
+    </plurals>
+</resources>

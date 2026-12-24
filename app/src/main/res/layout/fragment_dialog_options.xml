@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <include layout="@layout/dialog_drag_handle" />
+
+    <!-- Quick-action header: the universal verbs (Share / Open with /
+         Rename / Send) lifted out of the list so finished-file sheets stay
+         short. GONE by default; DownloadsOptionDialogFragment shows it for
+         the finished-file cases (the Media tools sub-sheet hides it). Icon-
+         over-label buttons reuse the browser popup's quick-row style.
+
+         It is ONE non-clickable card (the groups' inset, Single shape) —
+         the same ground as the rows under it, so a flat icon strip no
+         longer floats above the grouped cards as a second menu (on-device
+         review of the card conversion: "the top buttons should be in a
+         card"). Between the buttons sit hairline VERTICAL dividers: a four-
+         up strip of equal weighted columns has no other cue to where one
+         target ends and the next begins once it sits on a shared ground
+         (the Browser popup's quick card has none — its two stacked rows
+         already read as a grid). The card is a ground, not a row: no click,
+         no ripple of its own; each button keeps its own. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/options_quick_row"
+        style="@style/Firedown.Widget.SheetRowCard"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="10dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FireDown.SheetGroupSingle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/qa_share"
+                style="@style/Firedown.Widget.PopupQuickRowButton"
+                app:icon="@drawable/ic_share_24"
+                android:text="@string/share" />
+
+            <View
+                style="@style/Firedown.Widget.SheetQuickRowDivider" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/qa_open_with"
+                style="@style/Firedown.Widget.PopupQuickRowButton"
+                app:icon="@drawable/ic_web_24"
+                android:text="@string/open_with" />
+
+            <View
+                style="@style/Firedown.Widget.SheetQuickRowDivider" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/qa_rename"
+                style="@style/Firedown.Widget.PopupQuickRowButton"
+                app:icon="@drawable/ic_edit_24"
+                android:text="@string/rename" />
+
+            <View
+                style="@style/Firedown.Widget.SheetQuickRowDivider" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/qa_send"
+                style="@style/Firedown.Widget.PopupQuickRowButton"
+                app:icon="@drawable/ic_p2p_send_24"
+                android:text="@string/p2p_send" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- The option rows: grouped sheet cards (fragment_dialog_options_item),
+         inset 16dp by the recycler's own padding (clipToPadding off so the
+         ripple and the cards' corners are never clipped). The recycler adds
+         NO top margin of its own: the first card's 2dp lands on the handle
+         include's 10dp under the pill (12dp, the rhythm of every sheet),
+         and when the quick row is shown ITS 10dp bottom margin plus that
+         2dp make the 12dp group gap. A 10dp margin here used to stack on
+         the handle's 10dp whenever the quick row was GONE — the History /
+         Bookmarks ⋮ sheets opened 22dp under the pill while the Home
+         popup opened 12dp (issue #306's follow-up). OptionsAdapter sets
+         each card's group corners from its position. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+
+
+</LinearLayout>

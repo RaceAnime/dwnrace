@@ -1,0 +1,96 @@
+<resources>
+    <plurals name="archive_banner_title">
+        <item quantity="one">%d nedávno zavřená karta</item>
+        <item quantity="few">%d nedávno zavřené karty</item>
+        <item quantity="many">%d nedávno zavřené karty</item>
+        <item quantity="other">%d nedávno zavřených karet</item>
+    </plurals>
+    <plurals name="archive_banner_title_day">
+        <item quantity="one">Dnes archivována %d karta</item>
+        <item quantity="few">Dnes archivovány %d karty</item>
+        <item quantity="many">Dnes archivováno %d karty</item>
+        <item quantity="other">Dnes archivováno %d karet</item>
+    </plurals>
+    <plurals name="archive_banner_title_month">
+        <item quantity="one">Tento měsíc archivována %d karta</item>
+        <item quantity="few">Tento měsíc archivovány %d karty</item>
+        <item quantity="many">Tento měsíc archivováno %d karty</item>
+        <item quantity="other">Tento měsíc archivováno %d karet</item>
+    </plurals>
+    <plurals name="archive_banner_title_week">
+        <item quantity="one">Tento týden archivována %d karta</item>
+        <item quantity="few">Tento týden archivovány %d karty</item>
+        <item quantity="many">Tento týden archivováno %d karty</item>
+        <item quantity="other">Tento týden archivováno %d karet</item>
+    </plurals>
+    <plurals name="complete_delete_files_text">
+        <item quantity="other">Bylo smazáno %1$d souborů</item>
+        <item quantity="one">Byl smazán %1$d soubor</item>
+        <item quantity="few">Byly smazány %1$d soubory</item>
+        <item quantity="many">Bylo smazáno %1$d souboru</item>
+    </plurals>
+    <plurals name="complete_move_files_text">
+        <item quantity="other">%1$d souborů bylo přesunuto</item>
+        <item quantity="one">%1$d soubor byl přesunut</item>
+        <item quantity="few">%1$d soubory byly přesunuty</item>
+        <item quantity="many">%1$d souboru bylo přesunuto</item>
+    </plurals>
+    <plurals name="move_file_fail">
+        <item quantity="other">Soubory nelze přesunout. %1$s</item>
+        <item quantity="one">Soubor nelze přesunout. %1$s</item>
+        <item quantity="few">Soubory nelze přesunout. %1$s</item>
+        <item quantity="many">Soubory nelze přesunout. %1$s</item>
+    </plurals>
+<plurals name="hours_ago">
+        <item quantity="one">%1$dh</item>
+        <item quantity="few">%1$dh</item>
+        <item quantity="many">%1$dh</item>
+        <item quantity="other">%1$dh</item>
+    </plurals>
+
+    
+    <plurals name="home_vault_item_count">
+        <item quantity="one">%d uložená položka</item>
+        <item quantity="other">%d uložených položek</item>
+    </plurals>
+    <plurals name="home_downloads_file_count">
+        <item quantity="one">%d uložený soubor</item>
+        <item quantity="other">%d uložených souborů</item>
+    </plurals>
+    <plurals name="incognito_notification_title">
+        <item quantity="one">%d otevřená anonymní karta</item>
+        <item quantity="few">%d otevřené anonymní karty</item>
+        <item quantity="many">%d otevřené anonymní karty</item>
+        <item quantity="other">%d otevřených anonymních karet</item>
+    </plurals>
+    <plurals name="p2p_link_open_for">
+        <item quantity="one">Sdíleno · otevřeno ještě %d minutu.</item>
+        <item quantity="few">Sdíleno · otevřeno ještě %d minuty.</item>
+        <item quantity="many">Sdíleno · otevřeno ještě %d minuty.</item>
+        <item quantity="other">Sdíleno · otevřeno ještě %d minut.</item>
+    </plurals>
+    <plurals name="site_permissions_allowed">
+        <item quantity="one">%d povoleno</item>
+        <item quantity="few">%d povolena</item>
+        <item quantity="many">%d povoleno</item>
+        <item quantity="other">%d povoleno</item>
+    </plurals>
+    <plurals name="site_permissions_blocked">
+        <item quantity="one">%d zablokováno</item>
+        <item quantity="few">%d zablokována</item>
+        <item quantity="many">%d zablokováno</item>
+        <item quantity="other">%d zablokováno</item>
+    </plurals>
+    <plurals name="addon_site_access_count">
+        <item quantity="one">Povoleno na %1$d z %2$d webu</item>
+        <item quantity="few">Povoleno na %1$d z %2$d webů</item>
+        <item quantity="many">Povoleno na %1$d z %2$d webu</item>
+        <item quantity="other">Povoleno na %1$d z %2$d webů</item>
+    </plurals>
+    <plurals name="addon_site_access_granted">
+        <item quantity="one">Povoleno na %d webu</item>
+        <item quantity="few">Povoleno na %d webech</item>
+        <item quantity="many">Povoleno na %d webu</item>
+        <item quantity="other">Povoleno na %d webech</item>
+    </plurals>
+</resources>
