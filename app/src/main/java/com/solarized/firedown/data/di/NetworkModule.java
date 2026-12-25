@@ -20,8 +20,6 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.hilt.InstallIn;
 import dagger.hilt.components.SingletonComponent;
-import okhttp3.ConnectionPool;
-import okhttp3.Dispatcher;
 import okhttp3.OkHttpClient;
 import okhttp3.Protocol;
 
@@ -85,13 +83,7 @@ public class NetworkModule {
          *   - RateLimitInterceptor is innermost so it retries the fully
          *     prepared request and only fires once per physical call.
          */
-        Dispatcher dispatcher = new Dispatcher();
-        dispatcher.setMaxRequests(64);
-        dispatcher.setMaxRequestsPerHost(12);
-
         OkHttpClient client = new OkHttpClient.Builder()
-                .dispatcher(dispatcher)
-                .connectionPool(new ConnectionPool(20, 5, TimeUnit.MINUTES))
                 .dns(dns)
                 .addInterceptor(userAgent)
                 .addInterceptor(new OriginInterceptor())
@@ -100,9 +92,9 @@ public class NetworkModule {
                 .addInterceptor(new RateLimitInterceptor())
                 .retryOnConnectionFailure(true)
                 .protocols(protocols)
-                // Tuned for fast download startup & concurrent HLS segments:
-                // larger pool + higher per-host concurrency avoid queuing probes
-                // and segment fetches behind OkHttp's default limit of 5/host.
+                // Tuned for video streaming: generous read timeout so slow
+                // segments don't abort mid-download; no overall call timeout
+                // so long downloads can complete.
                 .connectTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS)

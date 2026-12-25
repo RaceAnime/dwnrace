@@ -228,7 +228,7 @@ public class GeckoRuntimeHelper {
                         .queryParameterStrippingStripList(Preferences.getQueryParameterStripList(sharedPreferences))
                         .build())
                 .fontSizeFactor(1.0f)
-                .fissionEnabled(false)
+                .fissionEnabled(true)
                 .setLnaBlocking(true)
                 .setLnaEnabled(true)
                 .javaScriptEnabled(Preferences.getJavascriptEnabled(sharedPreferences))
@@ -1644,19 +1644,14 @@ public class GeckoRuntimeHelper {
                 "network.connectivity-service.enabled", false, GeckoPreferenceController.PREF_BRANCH_USER));
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
                 "network.captive-portal-service.enabled", false, GeckoPreferenceController.PREF_BRANCH_USER));
-        // Re-enabled for responsive mobile browsing & video CDN startup:
-        // disabling DNS prefetch + HTTP predictor caused cold DNS/TLS stalls
-        // on every new host and video fragment CDN.
+        // DNS / link / predictor prefetch — speculative connections leak
+        // visited sites to the resolver before the user actually clicks
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
-                "network.dns.disablePrefetch", false, GeckoPreferenceController.PREF_BRANCH_USER));
+                "network.dns.disablePrefetch", true, GeckoPreferenceController.PREF_BRANCH_USER));
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
-                "network.predictor.enabled", true, GeckoPreferenceController.PREF_BRANCH_USER));
+                "network.predictor.enabled", false, GeckoPreferenceController.PREF_BRANCH_USER));
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
-                "network.prefetch-next", true, GeckoPreferenceController.PREF_BRANCH_USER));
-        prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
-                "network.http.speculative-parallel-enabled", true, GeckoPreferenceController.PREF_BRANCH_USER));
-        prefs.add(GeckoPreferenceController.SetGeckoPreference.setIntPref(
-                "network.http.max-persistent-connections-per-server", 6, GeckoPreferenceController.PREF_BRANCH_USER));
+                "network.prefetch-next", false, GeckoPreferenceController.PREF_BRANCH_USER));
         // sendBeacon — fire-and-forget analytics on page leave
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
                 "beacon.enabled", false, GeckoPreferenceController.PREF_BRANCH_USER));
