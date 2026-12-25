@@ -87,11 +87,11 @@ public class NetworkModule {
          */
         Dispatcher dispatcher = new Dispatcher();
         dispatcher.setMaxRequests(64);
-        dispatcher.setMaxRequestsPerHost(6);
+        dispatcher.setMaxRequestsPerHost(12);
 
         OkHttpClient client = new OkHttpClient.Builder()
                 .dispatcher(dispatcher)
-                .connectionPool(new ConnectionPool(12, 5, TimeUnit.MINUTES))
+                .connectionPool(new ConnectionPool(20, 5, TimeUnit.MINUTES))
                 .dns(dns)
                 .addInterceptor(userAgent)
                 .addInterceptor(new OriginInterceptor())
