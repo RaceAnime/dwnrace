@@ -7,8 +7,10 @@ import androidx.annotation.NonNull;
 
 import com.solarized.firedown.Preferences;
 
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 import java.util.List;
 
 import okhttp3.Dns;
@@ -74,7 +76,7 @@ public final class DohDns implements Dns {
         DnsOverHttps doh = currentResolver();
         if (doh != null) {
             try {
-                return doh.lookup(hostname);
+                return preferIpv4(doh.lookup(hostname));
             } catch (Exception e) {
                 // TRR_MODE_FIRST semantics: any DoH failure (unreachable
                 // provider, blocked endpoint, malformed response) falls back
@@ -83,7 +85,35 @@ public final class DohDns implements Dns {
                         + " — falling back to system DNS: " + e.getMessage());
             }
         }
-        return Dns.SYSTEM.lookup(hostname);
+        return preferIpv4(Dns.SYSTEM.lookup(hostname));
+    }
+
+    /**
+     * Place IPv4 addresses ahead of IPv6 while keeping every IPv6 address as
+     * fallback. On dual-stack mobile hotspots (e.g. Jio 5G), IPv4 routes often
+     * deliver 2x+ higher throughput to overseas CDNs than IPv6.
+     */
+    @NonNull
+    private static List<InetAddress> preferIpv4(@NonNull List<InetAddress> addresses) {
+        if (addresses.size() <= 1) {
+            return addresses;
+        }
+        List<InetAddress> v4 = null;
+        List<InetAddress> v6 = null;
+        for (InetAddress addr : addresses) {
+            if (addr instanceof Inet4Address) {
+                if (v4 == null) v4 = new ArrayList<>(addresses.size());
+                v4.add(addr);
+            } else {
+                if (v6 == null) v6 = new ArrayList<>(addresses.size());
+                v6.add(addr);
+            }
+        }
+        if (v4 == null || v6 == null) {
+            return addresses;
+        }
+        v4.addAll(v6);
+        return v4;
     }
 
     /**

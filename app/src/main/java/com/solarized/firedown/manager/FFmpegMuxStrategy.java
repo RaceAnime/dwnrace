@@ -54,6 +54,7 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
     private static final long VARIANT_FETCH_TIMEOUT_S = 10;
 
     private volatile FFmpegDownloader downloader;
+    private volatile ParallelHlsDownloader parallelHls;
     private DownloadCallback callback;
     private volatile boolean stopped;
 
@@ -210,6 +211,82 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
             // output open truncates the partial file).
             Map<String, String> tags = MediaTags.of(request.getTitle(), request.getDescription(),
                     file.getAbsolutePath());
+
+            // Turbo parallel HLS VOD fast-path (12 HTTP/1.1 TCP sockets):
+            // Bypasses single-segment native FFmpeg fetching on throttled CDNs.
+            // Falls through seamlessly to native FFmpeg for live, fMP4, byte-range,
+            // separate audio groups, non-AES-128, or explicit stream selections.
+            boolean isHlsCandidate = videoStream < 0 && audioStream < 0
+                    && (contentAddress.toLowerCase(Locale.ROOT).contains(".m3u8")
+                    || (mimeType != null && mimeType.toLowerCase(Locale.ROOT).contains("mpegurl")));
+            if (isHlsCandidate && !stopped && !context.isInterrupted()) {
+                File tempTs = new File(file.getParent(),
+                        FileUriHelper.baseNameOf(file.getName()) + ".ts");
+                String prevPath = file.getAbsolutePath();
+                String activeTsPath = callback.onFilePathResolved(tempTs.getAbsolutePath());
+                tempTs = new File(activeTsPath);
+                ParallelHlsDownloader phls = new ParallelHlsDownloader();
+                parallelHls = phls;
+                final File finalTs = tempTs;
+                boolean hlsDone = phls.downloadToTs(
+                        client,
+                        contentAddress,
+                        null,
+                        context.getHeaders(),
+                        finalTs,
+                        new ParallelHlsDownloader.ProgressHook() {
+                            @Override
+                            public void onProgress(int percent, long downloadedBytes, long done, long total) {
+                                callback.onByteProgress(percent, downloadedBytes, total);
+                            }
+
+                            @Override
+                            public boolean isStopped() {
+                                return stopped || context.isInterrupted();
+                            }
+                        }
+                );
+                parallelHls = null;
+                if (stopped || context.isInterrupted()) {
+                    return;
+                }
+                if (hlsDone && finalTs.exists() && finalTs.length() > 0) {
+                    callback.onProgress(Download.PROCESSING_PROGRESS, finalTs.length(), finalTs.length());
+                    File mp4Out = new File(prevPath);
+                    int remuxErr;
+                    downloader = new FFmpegDownloader();
+                    downloader.addListener(this);
+                    if (stopped) {
+                        if (context.isDeleted()) downloader.discard(); else downloader.stop();
+                    }
+                    // Run outside ffmpegLock so stop() cannot deadlock.
+                    remuxErr = downloader.start(
+                            new java.util.HashMap<>(), tags,
+                            finalTs.getAbsolutePath(), mp4Out.getAbsolutePath(),
+                            -1, -1, -1);
+                    synchronized (ffmpegLock) {
+                        downloader.free();
+                        downloader = null;
+                    }
+                    if (remuxErr >= 0 && mp4Out.exists() && mp4Out.length() > 0) {
+                        finalTs.delete();
+                        String resolvedMp4 = callback.onFilePathResolved(mp4Out.getAbsolutePath());
+                        File doneFile = new File(resolvedMp4);
+                        callback.onImgResolved(doneFile.getAbsolutePath());
+                        callback.onFileSizeKnown(doneFile.length());
+                        callback.onStatusChanged(Download.FINISHED);
+                        return;
+                    }
+                    Log.w(TAG, "Local TS->MP4 remux returned " + remuxErr + "; keeping .ts");
+                    callback.onMimeResolved("video/mp2t");
+                    callback.onImgResolved(finalTs.getAbsolutePath());
+                    callback.onFileSizeKnown(finalTs.length());
+                    callback.onStatusChanged(Download.FINISHED);
+                    return;
+                }
+                finalTs.delete();
+                file = new File(callback.onFilePathResolved(prevPath));
+            }
             int error;
             while (true) {
                 downloader = new FFmpegDownloader();
@@ -309,6 +386,10 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
     @Override
     public void stop() {
         stopped = true;
+        ParallelHlsDownloader phls = parallelHls;
+        if (phls != null) {
+            phls.cancel();
+        }
         synchronized (ffmpegLock) {
             FFmpegDownloader d = downloader;
             if (d != null) {

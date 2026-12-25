@@ -10,6 +10,15 @@ public interface DownloadCallback {
     void onProgress(int percent, long downloaded, long total);
 
     /**
+     * Exact byte-count progress for parallel HTTP/HLS strategies whose on-disk
+     * file length may be preallocated or waiting on out-of-order segments.
+     * Falls back to {@link #onProgress(int, long, long)} if not overridden.
+     */
+    default void onByteProgress(int percent, long downloadedBytes, long totalBytes) {
+        onProgress(percent, downloadedBytes, totalBytes);
+    }
+
+    /**
      * Signals that the byte download is done and a post-download mux/finishing
      * pass has started. Drives the transient "Finishing…" row state. Honoured
      * even when the task is sealed — the user-finish path seals to FINISHED

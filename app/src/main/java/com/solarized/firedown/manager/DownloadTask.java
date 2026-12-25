@@ -462,6 +462,29 @@ public class DownloadTask implements DownloadCallback {
         }
     }
 
+    @Override
+    public void onByteProgress(int percent, long downloadedBytes, long totalBytes) {
+        if (sealed.get()) return;
+        percent = ProgressGate.sanePercent(percent);
+        entity.setFileProgress(percent);
+        ProgressGate.Decision decision = progressGate.onReport(percent, totalBytes, entity.getFileIsLive());
+        if (decision == ProgressGate.Decision.DROP) return;
+        if (decision == ProgressGate.Decision.PUBLISH_AND_MARK_LIVE) entity.setFilelive(true);
+        setBarProgress(entity.getFileIsLive() ? DownloadProgressGroup.UNKNOWN : clampPercent(percent));
+        // Use the exact transferred byte count reported by parallel HTTP/HLS
+        // strategies (never preallocated file.length() or delayed segment flush).
+        if (downloadedBytes > 0) {
+            entity.setFileSize(downloadedBytes);
+        }
+        repository.liveProgress().put(entity.getId(), new LiveProgressStore.Live(
+                entity.getFileProgress(), entity.getFileSize(), entity.getFileIsLive()));
+        if (decision == ProgressGate.Decision.PUBLISH_AND_MARK_LIVE) {
+            repository.markLive(entity.getId(), entity.getFileProgress(), entity.getFileSize());
+        } else if (decision == ProgressGate.Decision.PUBLISH_AND_CHECKPOINT) {
+            repository.checkpointProgress(entity.getId(), entity.getFileProgress(), entity.getFileSize());
+        }
+    }
+
     /** The cadence policy of {@link #onProgress} (see ProgressGate). */
     private final ProgressGate progressGate = new ProgressGate();
 
