@@ -45,12 +45,12 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
 
     private static final String TAG = FFmpegMuxStrategy.class.getSimpleName();
     private static final int BYTE_SIZE = 65536;
-    /** Cap playlist liveness scan at 2 MB so large manifests don't stall download startup. */
-    private static final long PLAYLIST_MAX_BYTES = 2L * 1024 * 1024;
+    /** Cap playlist liveness scan at 8 MB so long 1080p VOD manifests aren't misread. */
+    private static final long PLAYLIST_MAX_BYTES = 8L * 1024 * 1024;
     /** How much of a DASH manifest is read: its MPD element opens it. */
     private static final long DASH_HEAD_BYTES = 64 * 1024;
-    /** Tight bound on the extra fetch of a master's first rendition so startup stays snappy. */
-    private static final long VARIANT_FETCH_TIMEOUT_S = 3;
+    /** Bound on the extra fetch of a master's first rendition. */
+    private static final long VARIANT_FETCH_TIMEOUT_S = 10;
 
     private volatile FFmpegDownloader downloader;
     private DownloadCallback callback;
@@ -83,16 +83,13 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
 
             OkHttpClient client = context.getOkHttpClient();
 
-            // Probe with a bounded startup timeout so a stalled probe fails fast
-            // instead of blocking FFmpeg initialization for 15-30 seconds.
+            // Probe (no aggressive call timeout so RateLimitInterceptor retries & slow CDNs succeed)
             Request httpRequest = new Request.Builder()
                     .url(contentAddress)
                     .headers(SafeHeaders.of(context.getHeaders()))
                     .build();
 
-            Call probeCall = client.newCall(httpRequest);
-            probeCall.timeout().timeout(8, TimeUnit.SECONDS);
-            httpResponse = probeCall.execute();
+            httpResponse = client.newCall(httpRequest).execute();
 
             int status = httpResponse.code();
             if (status >= HttpURLConnection.HTTP_BAD_REQUEST

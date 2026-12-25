@@ -57,7 +57,7 @@ public class NetworkModule {
                 new UserAgentInterceptor(BrowserHeaders.getDefaultUserAgentString());
         OkHttpClient bootstrapClient = new OkHttpClient.Builder()
                 .addInterceptor(userAgent)
-                .connectTimeout(10, TimeUnit.SECONDS)
+                .connectTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS)
                 .build();
 
@@ -87,11 +87,11 @@ public class NetworkModule {
          */
         Dispatcher dispatcher = new Dispatcher();
         dispatcher.setMaxRequests(64);
-        dispatcher.setMaxRequestsPerHost(16);
+        dispatcher.setMaxRequestsPerHost(6);
 
         OkHttpClient client = new OkHttpClient.Builder()
                 .dispatcher(dispatcher)
-                .connectionPool(new ConnectionPool(16, 5, TimeUnit.MINUTES))
+                .connectionPool(new ConnectionPool(12, 5, TimeUnit.MINUTES))
                 .dns(dns)
                 .addInterceptor(userAgent)
                 .addInterceptor(new OriginInterceptor())
@@ -103,7 +103,7 @@ public class NetworkModule {
                 // Tuned for fast download startup & concurrent HLS segments:
                 // larger pool + higher per-host concurrency avoid queuing probes
                 // and segment fetches behind OkHttp's default limit of 5/host.
-                .connectTimeout(10, TimeUnit.SECONDS)
+                .connectTimeout(15, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS)
                 .callTimeout(0, TimeUnit.MILLISECONDS)

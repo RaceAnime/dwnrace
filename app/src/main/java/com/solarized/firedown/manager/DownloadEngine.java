@@ -118,7 +118,7 @@ public class DownloadEngine {
 	 * than the total number of cores. The total number of cores is not
 	 * available in current Android implementations.
 	 */
-	private static final int NUMBER_OF_CORES = Math.min(6, Math.max(2, Runtime.getRuntime().availableProcessors()));
+	private static final int NUMBER_OF_CORES = Math.min(4, Math.max(2, Runtime.getRuntime().availableProcessors() / 2));
 
 	/**
 	 * What the engine needs from whatever hosts it. All three are invoked on

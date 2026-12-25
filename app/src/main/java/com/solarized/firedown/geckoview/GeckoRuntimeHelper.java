@@ -1656,7 +1656,7 @@ public class GeckoRuntimeHelper {
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
                 "network.http.speculative-parallel-enabled", true, GeckoPreferenceController.PREF_BRANCH_USER));
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setIntPref(
-                "network.http.max-persistent-connections-per-server", 10, GeckoPreferenceController.PREF_BRANCH_USER));
+                "network.http.max-persistent-connections-per-server", 6, GeckoPreferenceController.PREF_BRANCH_USER));
         // sendBeacon — fire-and-forget analytics on page leave
         prefs.add(GeckoPreferenceController.SetGeckoPreference.setBoolPref(
                 "beacon.enabled", false, GeckoPreferenceController.PREF_BRANCH_USER));
