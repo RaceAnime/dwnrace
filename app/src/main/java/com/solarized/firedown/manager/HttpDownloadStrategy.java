@@ -47,7 +47,7 @@ public class HttpDownloadStrategy implements DownloadStrategy {
     private static final String TRACE_TAG = "DownloadTrace";
     private static final boolean TRACE = BuildConfig.DEBUG || BuildConfig.DIAGNOSTIC;
     private static final long TRACE_BODY_BYTES = 512;
-    private static final int BYTE_SIZE = 8192;
+    private static final int BYTE_SIZE = 65536;
     private volatile boolean stopped;
     private long downloadedLength;
     // Set when the response turns out to be an HLS/DASH manifest and we hand off

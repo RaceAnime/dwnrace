@@ -44,14 +44,13 @@ import okio.BufferedSource;
 public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
 
     private static final String TAG = FFmpegMuxStrategy.class.getSimpleName();
-    private static final int BYTE_SIZE = 8192;
-    /** A playlist larger than this is not read for liveness (a long EVENT
-     *  playlist is a few hundred KB). */
-    private static final long PLAYLIST_MAX_BYTES = 8L * 1024 * 1024;
+    private static final int BYTE_SIZE = 65536;
+    /** Cap playlist liveness scan at 2 MB so large manifests don't stall download startup. */
+    private static final long PLAYLIST_MAX_BYTES = 2L * 1024 * 1024;
     /** How much of a DASH manifest is read: its MPD element opens it. */
     private static final long DASH_HEAD_BYTES = 64 * 1024;
-    /** Bound on the extra fetch of a master's first rendition. */
-    private static final long VARIANT_FETCH_TIMEOUT_S = 10;
+    /** Tight bound on the extra fetch of a master's first rendition so startup stays snappy. */
+    private static final long VARIANT_FETCH_TIMEOUT_S = 3;
 
     private volatile FFmpegDownloader downloader;
     private DownloadCallback callback;
@@ -84,13 +83,16 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
 
             OkHttpClient client = context.getOkHttpClient();
 
-            // Probe
+            // Probe with a bounded startup timeout so a stalled probe fails fast
+            // instead of blocking FFmpeg initialization for 15-30 seconds.
             Request httpRequest = new Request.Builder()
                     .url(contentAddress)
                     .headers(SafeHeaders.of(context.getHeaders()))
                     .build();
 
-            httpResponse = client.newCall(httpRequest).execute();
+            Call probeCall = client.newCall(httpRequest);
+            probeCall.timeout().timeout(8, TimeUnit.SECONDS);
+            httpResponse = probeCall.execute();
 
             int status = httpResponse.code();
             if (status >= HttpURLConnection.HTTP_BAD_REQUEST
@@ -108,18 +110,12 @@ public class FFmpegMuxStrategy implements DownloadStrategy, FFmpegListener {
                 totalLength = -1;
                 callback.onLiveStream(true);
             } else if (isLivePlaylist(client, httpResponse, body)) {
-                // Said from the playlist text before FFmpeg opens it: the
-                // native downloader can only infer it, and not at all for a
-                // live EVENT stream downloaded through its master at a quality
-                // other than the first (see PlaylistLiveness).
+                // Only media playlists (Twitch etc.) can carry a stitched preroll;
+                // read the body once and skip unnecessary re-peeks.
                 callback.onLiveStream(true);
-                // A stitched preroll at the live edge (Twitch serves one to
-                // every anonymous viewer) is waited out, so the recording
-                // starts on the stream, not on 30 s of ad in the ad's own
-                // resolution. Only for a MEDIA playlist: its URL is the
-                // session FFmpeg opens next (a master would start a new one,
-                // with a new preroll). Fails open (PrerollWait).
-                String media = livePlaylistText(body);
+                String host = httpResponse.request().url().host();
+                boolean mayHaveStitchedPreroll = host.contains("twitch") || host.contains("ttvnw");
+                String media = mayHaveStitchedPreroll ? livePlaylistText(body) : null;
                 if (media != null) {
                     Request again = httpResponse.request();
                     PrerollWait.Result waited = PrerollWait.await(media,

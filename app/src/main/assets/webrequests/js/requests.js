@@ -1484,7 +1484,7 @@ const SNIFF_MAX_BYTES = 1024;
 // larger than any manifest, so we don't write-through a big text/html /
 // octet-stream body just to read its first KB. (Chunked / unknown-length still
 // arms — those are usually small, and the inspection itself is capped anyway.)
-const SNIFF_MAX_DECLARED_BYTES = 4 * 1024 * 1024;
+const SNIFF_MAX_DECLARED_BYTES = 512 * 1024;
 
 // Debug-only running tally so an on-device logcat (`adb logcat -s GeckoConsole:*`,
 // grep `manifest-sniff`) shows how often the filter arms and its hit/miss split.
@@ -1515,6 +1515,12 @@ function isManifestSniffCandidate(data) {
   const declaredLen = parseInt(getHeader(data.responseHeaders, 'content-length') || '', 10);
   if (Number.isFinite(declaredLen) && declaredLen > SNIFF_MAX_DECLARED_BYTES) return false;
   const ct = (getHeader(data.responseHeaders, 'content-type') || '').toLowerCase();
+  // Never run write-through sniffing on obvious non-manifest binary/text types
+  if (ct.startsWith('video/') || ct.startsWith('audio/') || ct.startsWith('image/')
+      || ct.startsWith('font/') || ct.includes('json') || ct.includes('javascript')
+      || ct.includes('text/css') || ct.includes('wasm')) {
+    return false;
+  }
   if (ct.includes('text/html')) {
     // A server asserting nosniff on text/html means "this really is HTML" — the
     // classifier hard-rejects it too; don't bother sniffing.
@@ -1551,6 +1557,11 @@ function decideManifest(text) {
 
 browser.webRequest.onHeadersReceived.addListener(
   (data) => {
+    const quickCt = (getHeader(data.responseHeaders, 'content-type') || '').toLowerCase();
+    // Fast-path: real video/audio/binary media streams never need JS response filtering.
+    if (quickCt.startsWith('video/') || quickCt.startsWith('audio/') || quickCt.startsWith('image/')) {
+      return;
+    }
     if (isHlsPlaylistResponse(data)) {
       armHlsMasterReader(data);
       return; // a real playlist never needs the obfuscated-manifest sniff
@@ -1700,6 +1711,12 @@ function isHlsPlaylistResponse(data) {
   if (data.type !== 'xmlhttprequest' && data.type !== 'other' && data.type !== 'media') return false;
   if (isRedirectStatus(data.statusCode)) return false;
   const ct = (getHeader(data.responseHeaders, 'content-type') || '').toLowerCase();
+  // Never run write-through sniffing on obvious non-manifest binary/text types
+  if (ct.startsWith('video/') || ct.startsWith('audio/') || ct.startsWith('image/')
+      || ct.startsWith('font/') || ct.includes('json') || ct.includes('javascript')
+      || ct.includes('text/css') || ct.includes('wasm')) {
+    return false;
+  }
   const byUrl = /^https?:\/\/[^/]+\/[^?#]*\.m3u8?(?:[?#]|$)/i.test(data.url);
   if (!byUrl && !ct.includes('mpegurl') && !ct.includes('m3u')) return false;
   const declaredLen = parseInt(getHeader(data.responseHeaders, 'content-length') || '', 10);
@@ -2440,17 +2457,44 @@ function blobToDataUri(blob) {
 // resource cache) can fetch the same font or sheet concurrently, and the first
 // to finish must not strip the entry from under the second.
 const snapshotReferers = new Map();
+let snapshotRefererListenerAttached = false;
+
+function snapshotRefererBeforeSend(details) {
+  if (snapshotReferers.size === 0) return {};
+  const referer = snapshotReferers.get(details.url)?.referer;
+  if (!referer) return {};
+  // Only the extension's own fetch — a page request for the same URL keeps
+  // its own headers.
+  if (!(details.originUrl || '').startsWith('moz-extension://')) return {};
+  const headers = (details.requestHeaders || []).filter(
+    (h) => h.name.toLowerCase() !== 'referer'
+  );
+  headers.push({ name: 'Referer', value: referer });
+  return { requestHeaders: headers };
+}
 
 function holdSnapshotReferer(url, referer) {
   const e = snapshotReferers.get(url);
   if (e) e.count++;
   else snapshotReferers.set(url, { referer, count: 1 });
+  if (!snapshotRefererListenerAttached) {
+    browser.webRequest.onBeforeSendHeaders.addListener(
+      snapshotRefererBeforeSend,
+      { urls: ['<all_urls>'], types: ['xmlhttprequest'] },
+      ['blocking', 'requestHeaders']
+    );
+    snapshotRefererListenerAttached = true;
+  }
 }
 
 function releaseSnapshotReferer(url) {
   const e = snapshotReferers.get(url);
   if (!e) return;
   if (--e.count <= 0) snapshotReferers.delete(url);
+  if (snapshotReferers.size === 0 && snapshotRefererListenerAttached) {
+    browser.webRequest.onBeforeSendHeaders.removeListener(snapshotRefererBeforeSend);
+    snapshotRefererListenerAttached = false;
+  }
 }
 
 // Live captures by tab. Armed when the popup trigger is relayed into the tab,
@@ -2525,23 +2569,9 @@ function snapshotRefererFor(resourceUrl, pageUrl) {
   }
 }
 
-browser.webRequest.onBeforeSendHeaders.addListener(
-  (details) => {
-    if (snapshotReferers.size === 0) return {};
-    const referer = snapshotReferers.get(details.url)?.referer;
-    if (!referer) return {};
-    // Only the extension's own fetch — a page request for the same URL keeps
-    // its own headers.
-    if (!(details.originUrl || '').startsWith('moz-extension://')) return {};
-    const headers = (details.requestHeaders || []).filter(
-      (h) => h.name.toLowerCase() !== 'referer'
-    );
-    headers.push({ name: 'Referer', value: referer });
-    return { requestHeaders: headers };
-  },
-  { urls: ['<all_urls>'], types: ['xmlhttprequest'] },
-  ['blocking', 'requestHeaders']
-);
+// onBeforeSendHeaders listener is attached dynamically only while a snapshot
+// capture holds entries in snapshotReferers, avoiding a blocking IPC hop on
+// every XHR during normal browsing.
 
 // Per-fetch ceiling. The body is read THROUGH the cap and under a timeout:
 // it used to be resp.text() / resp.blob() with the size checked afterwards
