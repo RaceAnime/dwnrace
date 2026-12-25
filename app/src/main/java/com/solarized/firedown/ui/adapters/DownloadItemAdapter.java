@@ -1338,15 +1338,12 @@ public class DownloadItemAdapter extends PagingDataAdapter<Object, RecyclerView.
             // exist in the grid layout any more; null-safe either way.)
             if (holder.imageProgress != null) {
                 holder.imageProgress.setVisibility(View.VISIBLE);
-                holder.imageProgress.setIndeterminate(retrieving);
-                // No percentage (a live recording, an unknown length): the
-                // ring states the size as it grows, where a percentage goes,
-                // or an endless ring says nothing. Not as a caption line: it
-                // pushed the title up into the ring.
+                boolean showSizeRing = retrieving || (entity.getFileProgress() == 0 && entity.getFileSize() > 0);
+                holder.imageProgress.setIndeterminate(showSizeRing);
                 holder.imageProgress.setIndeterminateLabel(
-                        retrieving && !processing && entity.getFileSize() > 0
+                        showSizeRing && !processing && entity.getFileSize() > 0
                                 ? Utils.readableFileSize(entity.getFileSize()) : null);
-                if (!retrieving) {
+                if (!showSizeRing) {
                     holder.imageProgress.setProgress(entity.getFileProgress());
                 }
             }
@@ -1405,15 +1402,31 @@ public class DownloadItemAdapter extends PagingDataAdapter<Object, RecyclerView.
                 holder.progressBar.setIndicatorColor(mProgressIndicator);
                 holder.progressBar.setTrackColor(mDefaultPrimaryAlpha);
             }
-            if(holder.progressText != null){
-                holder.progressText.setText(
-                        processing ? holder.itemView.getContext().getString(R.string.download_finishing)
-                        : retrieving ? Utils.readableFileSize(entity.getFileSize())
-                        : String.format(Locale.US, "%d%%", entity.getFileProgress()));
+            long speedBps = mLiveProgress != null ? mLiveProgress.speedBytesPerSec(entity.getId()) : 0L;
+            String speedLabel = speedBps > 0 ? Utils.readableFileSize(speedBps) + "/s" : "";
+            long fileBytes = entity.getFileSize();
+            String sizeLabel = fileBytes > 0 ? Utils.readableFileSize(fileBytes) : "";
+            int pct = entity.getFileProgress();
+            boolean unknownPct = !processing && (retrieving || (pct == 0 && fileBytes > 0));
+            if (holder.progressText != null) {
+                if (processing) {
+                    holder.progressText.setText(R.string.download_finishing);
+                } else if (unknownPct) {
+                    String text = !sizeLabel.isEmpty() && !speedLabel.isEmpty()
+                            ? sizeLabel + " · " + speedLabel
+                            : (!sizeLabel.isEmpty() ? sizeLabel : "0%");
+                    holder.progressText.setText(text);
+                } else {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(String.format(Locale.US, "%d%%", pct));
+                    if (!sizeLabel.isEmpty()) sb.append(" · ").append(sizeLabel);
+                    if (!speedLabel.isEmpty()) sb.append(" · ").append(speedLabel);
+                    holder.progressText.setText(sb.toString());
+                }
             }
-            if(holder.progressBar != null){
-                holder.progressBar.setIndeterminate(retrieving);
-                if (!retrieving) holder.progressBar.setProgress(entity.getFileProgress());
+            if (holder.progressBar != null) {
+                holder.progressBar.setIndeterminate(retrieving || unknownPct);
+                if (!retrieving && !unknownPct) holder.progressBar.setProgress(pct);
             }
             Tracing.begin("Glide.loadFallback");
             try { GlideHelper.loadFallback(entity, holder.image); }

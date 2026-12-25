@@ -58,18 +58,59 @@ public final class LiveProgressStore {
         }
     }
 
+    private static final class SpeedSample {
+        final long bytes;
+        final long timeMs;
+        final long bytesPerSec;
+
+        SpeedSample(long bytes, long timeMs, long bytesPerSec) {
+            this.bytes = bytes;
+            this.timeMs = timeMs;
+            this.bytesPerSec = bytesPerSec;
+        }
+    }
+
     private final ConcurrentHashMap<Integer, Live> mLive = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Integer, SpeedSample> mSpeeds = new ConcurrentHashMap<>();
     private final AtomicLong mVersion = new AtomicLong();
     /** Bumped on every change; observers re-read the entries they show
      *  (postValue coalesces a burst into one delivery). */
     private final MutableLiveData<Long> mChanges = new MutableLiveData<>(0L);
 
     public void put(int uid, @NonNull Live value) {
+        updateSpeed(uid, value.bytes);
         Live old = mLive.put(uid, value);
         if (!value.equals(old)) mChanges.postValue(mVersion.incrementAndGet());
     }
 
+    private void updateSpeed(int uid, long bytes) {
+        if (bytes <= 0) return;
+        long now = android.os.SystemClock.elapsedRealtime();
+        SpeedSample prev = mSpeeds.get(uid);
+        if (prev == null || bytes < prev.bytes) {
+            mSpeeds.put(uid, new SpeedSample(bytes, now, 0L));
+            return;
+        }
+        long dt = now - prev.timeMs;
+        if (dt >= 750L) {
+            long instant = ((bytes - prev.bytes) * 1000L) / dt;
+            long smoothed = prev.bytesPerSec > 0
+                    ? (prev.bytesPerSec * 3L + instant * 7L) / 10L
+                    : instant;
+            mSpeeds.put(uid, new SpeedSample(bytes, now, Math.max(0L, smoothed)));
+        }
+    }
+
+    /** Smoothed live transfer speed in bytes/sec (0 if unknown / starting). */
+    public long speedBytesPerSec(int uid) {
+        SpeedSample s = mSpeeds.get(uid);
+        if (s == null) return 0L;
+        long age = android.os.SystemClock.elapsedRealtime() - s.timeMs;
+        return age > 10_000L ? 0L : s.bytesPerSec;
+    }
+
     public void remove(int uid) {
+        mSpeeds.remove(uid);
         if (mLive.remove(uid) != null) mChanges.postValue(mVersion.incrementAndGet());
     }
 
@@ -105,7 +146,10 @@ public final class LiveProgressStore {
                 removed[0] = true;
                 return null;
             });
-            if (removed[0]) mChanges.postValue(mVersion.incrementAndGet());
+            if (removed[0]) {
+                mSpeeds.remove(uid);
+                mChanges.postValue(mVersion.incrementAndGet());
+            }
         }, REMOVE_AFTER_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
     }
 

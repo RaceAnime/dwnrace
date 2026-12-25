@@ -21,13 +21,22 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 import com.solarized.firedown.okhttp.SafeHeaders;
+import okhttp3.Call;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
@@ -48,8 +57,10 @@ public class HttpDownloadStrategy implements DownloadStrategy {
     private static final boolean TRACE = BuildConfig.DEBUG || BuildConfig.DIAGNOSTIC;
     private static final long TRACE_BODY_BYTES = 512;
     private static final int BYTE_SIZE = 65536;
+    private static final long PARALLEL_MIN_BYTES = 2L * 1024 * 1024;
     private volatile boolean stopped;
     private long downloadedLength;
+    private final CopyOnWriteArrayList<Call> mActiveCalls = new CopyOnWriteArrayList<>();
     // Set when the response turns out to be an HLS/DASH manifest and we hand off
     // to ffmpeg mid-execute; stop() must forward cancellation to it.
     private volatile DownloadStrategy mDelegate;
@@ -212,6 +223,52 @@ public class HttpDownloadStrategy implements DownloadStrategy {
                     + " startAt=" + downloadedLength
                     + " totalLength=" + totalLength);
 
+            // Multi-connection parallel ranged download (IDM/1DM style):
+            // Dramatically speeds up servers that throttle single HTTP connections.
+            String acceptRanges = httpResponse.header("Accept-Ranges");
+            String contentEnc = httpResponse.header("Content-Encoding");
+            boolean canParallel = !isResume
+                    && downloadedLength == 0
+                    && totalLength >= PARALLEL_MIN_BYTES
+                    && acceptRanges != null && acceptRanges.toLowerCase(Locale.ROOT).contains("bytes")
+                    && (contentEnc == null || contentEnc.equalsIgnoreCase("identity"))
+                    && !isIcyStream(httpResponse);
+            if (canParallel) {
+                int connections = totalLength >= 16L * 1024 * 1024 ? 6 : 4;
+                Log.i(TAG, "execute: attempting parallel download (" + connections
+                        + " connections) totalLength=" + totalLength);
+                closeQuietly(null, null, body, httpResponse);
+                body = null;
+                httpResponse = null;
+                boolean ok = downloadParallel(context, downloadUrl, file, totalLength, connections, callback);
+                if (stopped || context.isInterrupted()) {
+                    return;
+                }
+                if (ok) {
+                    long onDiskLen = file.length();
+                    String fileMime = request.getMimeType();
+                    if (FileUriHelper.isVideo(fileMime) || FileUriHelper.isImage(fileMime)) {
+                        callback.onImgResolved(file.getAbsolutePath());
+                    }
+                    callback.onFileSizeKnown(onDiskLen);
+                    callback.onStatusChanged(Download.FINISHED);
+                    return;
+                }
+                // Server refused parallel ranges or a chunk failed — cleanly fall back to single stream.
+                Log.w(TAG, "execute: parallel download fell back to single-stream");
+                file.delete();
+                downloadedLength = 0;
+                httpResponse = makeRequest(context, downloadUrl, false, false);
+                int fbStatus = httpResponse.code();
+                if (fbStatus >= HttpURLConnection.HTTP_BAD_REQUEST
+                        && fbStatus <= HttpURLConnection.HTTP_VERSION) {
+                    callback.onError(fbStatus);
+                    return;
+                }
+                body = httpResponse.body();
+                totalLength = body.contentLength();
+            }
+
             output = new BufferedOutputStream(new FileOutputStream(file, downloadedLength > 0));
 
             final boolean knownLength = totalLength > 0;
@@ -341,12 +398,119 @@ public class HttpDownloadStrategy implements DownloadStrategy {
         Log.d(TAG, "stop: invoked at downloadedLength=" + downloadedLength
                 + " by " + Thread.currentThread().getName(), new Throwable("stop trace"));
         stopped = true;
+        for (Call c : mActiveCalls) {
+            try { c.cancel(); } catch (Exception ignored) {}
+        }
         // If we handed the download off to ffmpeg (manifest backstop), forward
         // the cancellation — DownloadRunnable only holds this strategy.
         DownloadStrategy delegate = mDelegate;
         if (delegate != null) {
             delegate.stop();
         }
+    }
+
+    /**
+     * Splits a range-capable file across multiple parallel HTTP connections
+     * writing directly to disjoint offsets in the destination file.
+     * Returns true when all chunks complete successfully, false to fall back
+     * to standard single-stream download.
+     */
+    private boolean downloadParallel(
+            DownloadContext context,
+            String url,
+            File destFile,
+            long totalLength,
+            int connections,
+            DownloadCallback callback
+    ) {
+        try (RandomAccessFile pre = new RandomAccessFile(destFile, "rw")) {
+            pre.setLength(totalLength);
+        } catch (IOException e) {
+            Log.w(TAG, "downloadParallel: preallocate failed", e);
+            return false;
+        }
+
+        OkHttpClient client = context.getOkHttpClient();
+        Map<String, String> baseHeaders = new HashMap<>(context.getHeaders());
+        baseHeaders.remove(BrowserHeaders.RANGES);
+
+        long chunkSize = (totalLength + connections - 1) / connections;
+        AtomicLong totalDone = new AtomicLong(0);
+        AtomicBoolean failed = new AtomicBoolean(false);
+        ExecutorService pool = Executors.newFixedThreadPool(connections);
+        List<Future<?>> futures = new ArrayList<>(connections);
+
+        for (int i = 0; i < connections; i++) {
+            final long start = i * chunkSize;
+            if (start >= totalLength) break;
+            final long end = Math.min(totalLength - 1, start + chunkSize - 1);
+            futures.add(pool.submit(() -> {
+                long written = 0;
+                long expected = end - start + 1;
+                int retries = 0;
+                while (written < expected && !stopped && !context.isInterrupted() && !failed.get()) {
+                    long curStart = start + written;
+                    Map<String, String> hdrs = new HashMap<>(baseHeaders);
+                    hdrs.put(BrowserHeaders.RANGES, "bytes=" + curStart + "-" + end);
+                    Request req = new Request.Builder()
+                            .url(url)
+                            .headers(SafeHeaders.of(hdrs))
+                            .build();
+                    Call call = client.newCall(req);
+                    mActiveCalls.add(call);
+                    try (Response resp = call.execute()) {
+                        if (resp.code() != HttpURLConnection.HTTP_PARTIAL || resp.body() == null) {
+                            Log.w(TAG, "downloadParallel: unexpected status=" + resp.code() + " for range " + curStart + "-" + end);
+                            failed.set(true);
+                            return;
+                        }
+                        try (InputStream in = resp.body().byteStream();
+                             RandomAccessFile raf = new RandomAccessFile(destFile, "rw")) {
+                            raf.seek(curStart);
+                            byte[] buf = new byte[BYTE_SIZE];
+                            int n;
+                            while ((n = in.read(buf)) != -1) {
+                                if (stopped || context.isInterrupted() || failed.get()) return;
+                                raf.write(buf, 0, n);
+                                written += n;
+                                long combined = totalDone.addAndGet(n);
+                                downloadedLength = combined;
+                                reportProgress(callback, combined, totalLength);
+                            }
+                        }
+                    } catch (IOException e) {
+                        if (stopped || context.isInterrupted()) return;
+                        if (++retries > 3) {
+                            Log.w(TAG, "downloadParallel: chunk failed permanently at " + curStart + "-" + end, e);
+                            failed.set(true);
+                            return;
+                        }
+                        Log.w(TAG, "downloadParallel: retrying chunk " + curStart + "-" + end + " attempt=" + retries);
+                    } finally {
+                        mActiveCalls.remove(call);
+                    }
+                }
+                if (written < expected && !stopped && !context.isInterrupted()) {
+                    failed.set(true);
+                }
+            }));
+        }
+
+        pool.shutdown();
+        for (Future<?> f : futures) {
+            try {
+                f.get();
+            } catch (Exception e) {
+                failed.set(true);
+            }
+        }
+        if (stopped || context.isInterrupted()) {
+            for (Call c : mActiveCalls) {
+                try { c.cancel(); } catch (Exception ignored) {}
+            }
+            return false;
+        }
+        return !failed.get() && totalDone.get() >= totalLength;
     }
 
     /**

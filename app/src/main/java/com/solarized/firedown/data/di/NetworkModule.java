@@ -57,7 +57,7 @@ public class NetworkModule {
                 new UserAgentInterceptor(BrowserHeaders.getDefaultUserAgentString());
         OkHttpClient bootstrapClient = new OkHttpClient.Builder()
                 .addInterceptor(userAgent)
-                .connectTimeout(15, TimeUnit.SECONDS)
+                .connectTimeout(10, TimeUnit.SECONDS)
                 .readTimeout(10, TimeUnit.SECONDS)
                 .build();
 
